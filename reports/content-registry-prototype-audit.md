@@ -1,6 +1,6 @@
 # Content registry prototype audit
 
-Theatre editions were updated incrementally on 2026-11-24. Other series retain their prior snapshot records and diagnostics; this is not a new all-site audit.
+Theatre editions were updated incrementally on 2026-11-29. Other series retain their prior snapshot records and diagnostics; this is not a new all-site audit.
 
 Generated from the public HTML snapshot dated 2026-09-05. The scanner is
 read-only with respect to published pages.
@@ -9,7 +9,7 @@ read-only with respect to published pages.
 
 | Measure | Count |
 | --- | ---: |
-| Scanned HTML pages | 1433 |
+| Scanned HTML pages | 1448 |
 | Canonical candidate records | 499 |
 | Library categories parsed | 18 |
 | Library series cards parsed | 394 |
@@ -31,12 +31,12 @@ HTML files.
 
 | Language | Records |
 | --- | ---: |
-| de | 190 |
-| en | 355 |
-| es | 190 |
-| fr | 190 |
-| ja | 190 |
-| ko | 190 |
+| de | 193 |
+| en | 358 |
+| es | 193 |
+| fr | 193 |
+| ja | 193 |
+| ko | 193 |
 | zh-Hans | 365 |
 | zh-Hant | 370 |
 
@@ -45,10 +45,10 @@ HTML files.
 | Edition count | Records |
 | ---: | ---: |
 | 1 | 137 |
-| 2 | 9 |
+| 2 | 6 |
 | 3 | 167 |
 | 7 | 104 |
-| 8 | 82 |
+| 8 | 85 |
 
 ## Missing canonical links
 

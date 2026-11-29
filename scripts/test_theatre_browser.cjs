@@ -6,8 +6,8 @@ const path = require('node:path');
 const works = JSON.parse(fs.readFileSync(path.join(__dirname,'../data/theatre/catalog.json'),'utf8')).works;
 const sharedLanguages = ['en','zh','zh-hant'];
 const foreignLanguages = ['ja','fr','de','es','ko'];
-const expanded = works.filter(w => w.editions_added === '2026-11-22').map(w => w.slug);
-assert.equal(expanded.length, 3);
+const expanded = works.filter(w => w.editions_added).map(w => w.slug);
+assert.equal(expanded.length, 9);
 const base = process.argv[2] || 'http://127.0.0.1:8788';
 const shots = process.env.THEATRE_SCREENSHOTS;
 (async () => {
@@ -51,7 +51,7 @@ const shots = process.env.THEATRE_SCREENSHOTS;
       for (const lang of foreignLanguages) {
         const response = await page.goto(`${base}/essays/theatre/${lang}/index.html`);
         assert.ok(response.ok());
-        assert.equal(await page.locator('.essay-card').count(),26);
+        assert.equal(await page.locator('.essay-card').count(),20 + expanded.length);
         for (const slug of expanded) {
           await page.locator(`.essay-card[href="${slug}.html"]`).click();
           await page.waitForURL(`**/theatre/${lang}/${slug}.html`);
@@ -91,7 +91,7 @@ const shots = process.env.THEATRE_SCREENSHOTS;
       // An English reader follows a Chinese-only card. Do not hide its body,
       // advertise nonexistent editions, or silently replace the site preference.
       await page.evaluate(() => localStorage.setItem('nd_lang','en'));
-      await page.goto(`${base}/essays/theatre/a-man-of-no-importance.html?lang=en`);
+      await page.goto(`${base}/essays/theatre/once-on-this-island.html?lang=en`);
       await page.waitForFunction(() => document.documentElement.dataset.lang === 'zh');
       assert.equal(await page.locator('article.rf-prose:visible').count(),1);
       assert.equal(await page.locator('article.lang-en').count(),0);

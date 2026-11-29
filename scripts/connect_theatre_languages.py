@@ -1,4 +1,4 @@
-"""Connect the 2026-11-24 theatre edition expansion to existing discovery."""
+"""Connect the 2026-11-29 theatre edition expansion to existing discovery."""
 import argparse
 import json
 import re
@@ -8,37 +8,37 @@ from theatre_language_batch import ROOT, DATE, LANGUAGES, CATALOG, E
 
 ID = f'{DATE}-theatre-three-eight-languages'
 URL = 'essays/theatre/index.html'
-TITLE = {'en':'Theatre & Musicals: three essays now in eight languages',
-         'zh':'戏剧与音乐剧：《过去五年》《激情》《拉格泰姆》补齐八语',
-         'zh-hant':'戲劇與音樂劇：《過去五年》《激情》《拉格泰姆》補齊八語'}
+TITLE = {'en':'Eight languages for She Loves Me, A Man of No Importance and Pacific Overtures',
+         'zh':'戏剧与音乐剧：《She Loves Me》《A Man of No Importance》《太平洋序曲》补齐八语',
+         'zh-hant':'戲劇與音樂劇：《She Loves Me》《A Man of No Importance》《太平洋序曲》補齊八語'}
 SUMMARY = {
-    'en':'The Last Five Years, Passion and Ragtime now have complete English, Japanese, French, German, Spanish and Korean editions alongside the Chinese originals. Twenty-six of the thirty-five essays are available in all eight languages.',
-    'zh':'《过去五年》《激情》《拉格泰姆》在简繁中文版之外，新增英、日、法、德、西、韩全文。三十五篇中已有二十六篇可读八语。',
-    'zh-hant':'《過去五年》《激情》《拉格泰姆》在簡繁中文版之外，新增英、日、法、德、西、韓全文。三十五篇中已有二十六篇可讀八語。'
+    'en':'She Loves Me, A Man of No Importance and Pacific Overtures now have complete English, Japanese, French, German, Spanish and Korean editions alongside the Chinese originals. Twenty-nine of the thirty-five essays are available in all eight languages.',
+    'zh':'《She Loves Me》《A Man of No Importance》《太平洋序曲》在简繁中文版之外，新增英、日、法、德、西、韩全文。三十五篇中已有二十九篇可读八语。',
+    'zh-hant':'《She Loves Me》《A Man of No Importance》《太平洋序曲》在簡繁中文版之外，新增英、日、法、德、西、韓全文。三十五篇中已有二十九篇可讀八語。'
 }
 
 
 def shelf_copy():
     return {
-        'en':'Thirty-five essays on characters, songs and shared lives. Twenty-six are in all eight languages; the other nine have Simplified and Traditional Chinese editions.',
-        'zh':'三十五部音乐剧，从人物、歌声与舞台谈共同生活。二十六篇提供八语，其余九篇提供简繁中文。',
-        'zh-hant':'三十五部音樂劇，從人物、歌聲與舞台談共同生活。二十六篇提供八語，其餘九篇提供簡繁中文。'}
+        'en':'Thirty-five essays on characters, songs and shared lives. Twenty-nine are in all eight languages; the other six have Simplified and Traditional Chinese editions.',
+        'zh':'三十五部音乐剧，从人物、歌声与舞台谈共同生活。二十九篇提供八语，其余六篇提供简繁中文。',
+        'zh-hant':'三十五部音樂劇，從人物、歌聲與舞台談共同生活。二十九篇提供八語，其餘六篇提供簡繁中文。'}
 
 
 def outputs():
     ledger_path = ROOT/'data/site-updates.json'
     ledger = json.loads(ledger_path.read_text())
     baseline = [u for u in ledger['updates'] if u['id'] != ID]
-    index = next(i for i,u in enumerate(baseline) if u['date'] < DATE)
+    index = next(i for i,u in enumerate(baseline) if u['date'] <= DATE)
     following = baseline[index]['id']
     item = {'id':ID, 'date':DATE, 'kind':'expanded', 'domain':'stories',
             'url':URL, 'languages':['en','zh','zh-hant',*LANGUAGES], 'title':TITLE, 'summary':SUMMARY}
     updates = baseline[:index] + [item] + baseline[index:]
     ledger['updates'] = updates
     result = {ledger_path:json.dumps(ledger,ensure_ascii=False,indent=2)+'\n'}
-    prefix = 'THEATRE 2026-11-24 LATEST'
-    section = (f'<section class="updates-section"><div class="latest-inner"><section class="updates-day" aria-labelledby="date-theatre-languages-20261124">'
-               f'<header class="updates-date"><h2 id="date-theatre-languages-20261124"><time datetime="{DATE}">{DATE}</time></h2></header>'
+    prefix = 'THEATRE 2026-11-29 LATEST'
+    section = (f'<section class="updates-section"><div class="latest-inner"><section class="updates-day" aria-labelledby="date-theatre-languages-20261129">'
+               f'<header class="updates-date"><h2 id="date-theatre-languages-20261129"><time datetime="{DATE}">{DATE}</time></h2></header>'
                f'<div class="updates-grid"><article class="update-card" data-update-id="{ID}"><div class="update-meta"><span class="update-kind">'
                +localized({'en':'Expanded','zh':'语言拓展','zh-hant':'語言拓展'})
                +'</span><span>EN · 简 · 繁 · 日本語 · Français · Deutsch · Español · 한국어</span></div>'
@@ -98,7 +98,7 @@ def main():
             assert path.read_text()==text,path
         elif path.read_text()!=text:
             path.write_text(text)
-    print('OK: scoped theatre channels, Explore, Home and 2026-11-24 update')
+    print('OK: scoped theatre channels, Explore, Home and 2026-11-29 update')
 
 
 if __name__ == '__main__':
