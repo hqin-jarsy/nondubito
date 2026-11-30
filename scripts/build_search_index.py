@@ -121,6 +121,7 @@ def build() -> tuple[dict, dict[str, list[dict]]]:
                 "descriptions": extract_recent_fiction_descriptions(source)
                 if path.parent in (
                     ROOT / "essays" / "death-treatise",
+                    ROOT / "essays" / "counterbalance",
                     ROOT / "essays" / "fairness",
                     ROOT / "essays" / "political-economy",
                     ROOT / "essays" / "political-economy" / "theory",
