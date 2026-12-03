@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 from import_fairy_tales import TraditionalConverter
 from web_analytics import tracked_html
-from hongloumeng_translations import FOREIGN, ch087_multilingual, ch088_multilingual, ch089_multilingual, render_foreign
+from hongloumeng_translations import FOREIGN, ch087_multilingual, ch088_multilingual, ch089_multilingual, ch090_multilingual, render_foreign
 
 ROOT = Path(__file__).resolve().parents[1]
 TARGET = ROOT / 'originals/hongloumeng'
@@ -87,8 +87,9 @@ def render():
     manuscripts = {stem: manuscript(stem) for stem in CHAPTERS}
     released_088 = ch088_multilingual(PUBLICATION)
     released_089 = ch089_multilingual(PUBLICATION)
+    released_090 = ch090_multilingual(PUBLICATION)
     fixed_traditional = {}
-    for key, ready in (('ch088', released_088), ('ch089', released_089)):
+    for key, ready in (('ch088', released_088), ('ch089', released_089), ('ch090', released_090)):
         if not ready:
             continue
         r = PUBLICATION["chapter_sources"][key]
@@ -162,7 +163,9 @@ def render():
             keys = [key for key in CHAPTERS if lang in page_editions(key + '.html')]
             has_ch090 = 'ch090' in keys
             collection_summary = summary
-            if has_ch090:
+            if released_090:
+                collection_summary = '后三十回已完成，正在逐回打磨与发布。目前第八十一至九十回有八语阅读版。第九十一至第一百一十回尚未公开。'
+            elif has_ch090:
                 collection_summary = '后三十回已完成，正在逐回打磨与发布。目前第八十一至八十九回有八语阅读版，第九十回先发布简体中文定稿。第九十一至第一百一十回尚未公开。'
             elif released_089 and 'ch090' in CHAPTERS:
                 collection_summary = summary.replace('第九十至第一百一十回尚未公开。', '第九十回已发布简体中文，繁体版尚未发布。第九十一至第一百一十回尚未公开。')
@@ -184,9 +187,13 @@ def render():
                     description = '秦汉原创《红楼梦》续写，第八十一至第一百一十回。第八十一至八十八回有八语阅读版；不是曹雪芹佚稿。'
                 if released_089 and (not story or stem == 'ch089'):
                     description = '秦汉原创《红楼梦》续写，第八十一至第一百一十回。第八十一至八十九回有八语阅读版；不是曹雪芹佚稿。'
+                if released_090 and not story:
+                    description = description.replace('八十一至八十九', '八十一至九十')
                 if stem == 'ch090':
                     description = '秦汉原创《红楼梦》续写第九十回：薛宝钗借词含讽谏，王熙凤知命强英雄。简体中文定稿。'
-                elif not story and has_ch090:
+                    if released_090 and lang == 'zh-hant':
+                        description = description.replace('简体中文定稿', '繁体中文阅读版')
+                elif not story and has_ch090 and not released_090:
                     description = description.replace('；不是曹雪芹佚稿。', '，第九十回有简体中文定稿；不是曹雪芹佚稿。')
                 alternatives = ''.join(f'<link rel="alternate" hreflang="{c}" href="{ORIGIN+d+(filename if story else "")}">' for d,c,_ in page_editions(filename).values())
                 alternatives += f'<link rel="alternate" hreflang="x-default" href="{ORIGIN+(filename if story else "")}">'
@@ -214,7 +221,7 @@ def render():
                     position = keys.index(stem)
                     previous = (f'<a href="{keys[position-1]}.html">{e("← " + CHAPTERS[keys[position-1]]["number"])}</a>' if position else f'<a rel="prev" href="/classics/hongloumeng/{directory}ch080.html">{e("← 前八十回 · 第80回")}</a>')
                     following = (f'<a href="{keys[position+1]}.html">{e(CHAPTERS[keys[position+1]]["number"] + " →")}</a>' if position+1 < len(keys) else f'<span>{e("第九十一回 · 待发布" if has_ch090 else "第九十回 · 待发布" if released_089 else "第八十九回 · 待发布" if released_088 else "第八十八回 · 待发布")}</span>')
-                    if stem == 'ch089' and lang == 'zh-hant' and 'ch090' in CHAPTERS:
+                    if stem == 'ch089' and lang == 'zh-hant' and 'ch090' in CHAPTERS and not released_090:
                         following = '<a href="../ch090.html" hreflang="zh-Hans">第九十回 · 簡體中文 →</a>'
                     title_parts = title.split('　')
                     chapter_escape = html.escape if stem in fixed_traditional and lang == "zh-hant" else e

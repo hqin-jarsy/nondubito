@@ -94,7 +94,7 @@ def render(*, include_first80=None, first80_date=None, include_traditional=None,
     if include_ch087 and ch087_date is None:
         raise ValueError('Chapter 87 needs a Chinese publication record')
     include_ch087 = ch087_date is not None
-    from hongloumeng_translations import ch087_multilingual, ch088_multilingual, ch089_multilingual
+    from hongloumeng_translations import ch087_multilingual, ch088_multilingual, ch089_multilingual, ch090_multilingual
     pub = json.loads((ROOT/'data/originals/hongloumeng/publication.json').read_text())
     has_ch087_translations = include_ch087 and ch087_multilingual(pub)
     if has_ch087_translations:
@@ -120,12 +120,14 @@ def render(*, include_first80=None, first80_date=None, include_traditional=None,
         if len(rows) != 1 or rows[0]['date'] != chapter['published'] or set(rows[0]['languages']) != {'zh', 'zh-hant', 'en', 'fr', 'de', 'es', 'ja', 'ko'}:
             raise ValueError('Missing full Chapter 89 release record')
         ch089_date = chapter['published']
+    has_ch090_translations = has_ch089_translations and ch090_multilingual(pub)
     ch090_date = None
     if has_ch089_translations and 90 in pub['published_chapters']:
         chapter = pub['chapter_publications']['ch090']
         rows = [i for i in ledger['updates'] if i['url'] == 'originals/hongloumeng/ch090.html']
-        if len(rows) != 1 or rows[0]['date'] != chapter['published'] or rows[0]['languages'] != ['zh'] or chapter['languages'] != ['zh-Hans']:
-            raise ValueError('Chapter 90 release must point to the Simplified Chinese edition only')
+        languages = {'zh', 'zh-hant', 'en', 'fr', 'de', 'es', 'ja', 'ko'} if has_ch090_translations else {'zh'}
+        if len(rows) != 1 or rows[0]['date'] != chapter['published'] or set(rows[0]['languages']) != languages:
+            raise ValueError('Chapter 90 release ledger must match the published languages')
         ch090_date = chapter['published']
     if include_traditional is None:
         include_traditional = first80_traditional_published()
@@ -187,7 +189,9 @@ def render(*, include_first80=None, first80_date=None, include_traditional=None,
                             'The first eighty chapters in the Dazhi Revised Gengchen Edition, character essays, reader essays and research. Chapters 81–88 of Han Qin’s separate continuation are available in eight languages.')
             if has_ch089_translations:
                 desc = desc.replace('八十一至八十八', '八十一至八十九').replace('81–88', '81–89')
-            if ch090_date:
+            if has_ch090_translations:
+                desc = desc.replace('八十一至八十九', '八十一至九十').replace('81–89', '81–90')
+            elif ch090_date:
                 desc = text('《红楼梦》前八十回“大知校正庚辰版”正文、人物回顾、散文导读与研究论文；秦汉原创续写单列，第八十一至八十九回有八语版，第九十回先发布简体中文。',
                             'The first eighty chapters in the Dazhi Revised Gengchen Edition, character essays, reader essays and research. Han Qin’s separate continuation is available in eight languages through chapter 89. Chapter 90 is available in Simplified Chinese.')
             first80_navigation = a('#first80',t('前八十回正文','The first eighty chapters'))
@@ -268,7 +272,12 @@ def render(*, include_first80=None, first80_date=None, include_traditional=None,
             continuation_copy = continuation_copy.replace('八十一至八十八', '八十一至八十九').replace('第八十九至第一百一十', '第九十至第一百一十').replace('81–88', '81–89').replace('89–110 remain', '90–110 remain')
             continuation_ch087 += a(base+'originals/hongloumeng/'+chapter_dir+'ch089.html',
                                      t('第八十九回　联新韵湘黛续寒塘　警天伦元春诉幽梦', 'Read chapter 89 · English text'), f'hreflang="{chapter_lang}"')
-        if ch090_date:
+        if has_ch090_translations:
+            continuation_status = t('第八十一至九十回定稿已发布 · 后续逐回开放', 'Chapters 81–90 published in eight languages')
+            continuation_copy = continuation_copy.replace('八十一至八十九', '八十一至九十').replace('第九十至第一百一十', '第九十一至第一百一十').replace('81–89', '81–90').replace('90–110 remain', '91–110 remain')
+            continuation_ch087 += a(base+'originals/hongloumeng/'+chapter_dir+'ch090.html',
+                                     t('第九十回　薛宝钗借词含讽谏　王熙凤知命强英雄', 'Read chapter 90 · English text'), f'hreflang="{chapter_lang}"')
+        elif ch090_date:
             continuation_status = t('第八十一至八十九回定稿已发布 · 第九十回先发布简体中文',
                                     'Chapters 81–89 published in eight languages · Chapter 90 in Simplified Chinese')
             continuation_copy = t(
