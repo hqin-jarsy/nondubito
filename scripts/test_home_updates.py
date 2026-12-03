@@ -56,11 +56,12 @@ class HomeUpdates(unittest.TestCase):
 
     def test_hundreds_of_updates_cannot_expand_home(self):
         items = []
+        newest_date = max(u['date'] for u in self.updates)
         for n in range(200):
             item = copy.deepcopy(self.updates[0])
             # This fixture changes series, so do not inherit an explicit override.
             item.pop('series_key', None)
-            item.update(id=f'future-{n}', date='2026-12-01', url=f'essays/future/ep{n}.html')
+            item.update(id=f'future-{n}', date=newest_date, url=f'essays/future/ep{n}.html')
             items.append(item)
         feature, recent = select_updates(items + self.updates, self.config)
         self.assertEqual(len(recent), 4)

@@ -39,7 +39,8 @@ class Chapter89Tests(unittest.TestCase):
                 targets = {lg:urljoin(expected[code], href) for href,lg in re.findall(r'href="([^"]+)" lang="([^"]+)"',menu)}
                 self.assertEqual(targets, expected)
                 self.assertIn('href="ch088.html"', page)
-                self.assertNotIn('href="ch090.html"', page)
+                self.assertEqual('href="ch090.html"' in page, lang=='zh')
+                self.assertEqual('href="../ch090.html"' in page, lang=='zh-hant')
                 self.assertIn('href="ch089.html"', (folder/'ch088.html').read_text())
                 self.assertIn('href="ch089.html"', (folder/'index.html').read_text())
                 body = page.split('<div class="novel-text">', 1)[1].split('</article>', 1)[0]
@@ -68,8 +69,8 @@ class Chapter89Tests(unittest.TestCase):
             hub=(build.ROOT/hub_path).read_text()
             link, = re.findall(r'href="([^"]*ch089.html)"', hub)
             self.assertEqual(urljoin(hub_path, link), PREFIX+directory+'ch089.html')
-        for f in ('latest.html', 'index.html'):
-            self.assertIn(UPDATE, (build.ROOT/f).read_text())
+        self.assertIn(UPDATE, (build.ROOT/'latest.html').read_text())
+        self.assertIn('2026-12-03-red-chamber-ch090-zh-hans', (build.ROOT/'index.html').read_text())
 
 
 if __name__ == '__main__':

@@ -110,7 +110,8 @@ class ReadingTests(unittest.TestCase):
             else:
                 self.assertNotIn('ch088.html',fiction)
             self.assertEqual('ch089.html' in fiction, ch089_multilingual(receipt))
-            self.assertNotIn('ch090.html',fiction)
+            self.assertIn('ch090.html',fiction)
+            self.assertNotIn('ch091.html',fiction)
 
     def test_reviewed_guide_language_expansion(self):
         import build_hongloumeng_guide_expansions as expansion

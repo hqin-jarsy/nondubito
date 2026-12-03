@@ -39,6 +39,9 @@ CHAPTERS = {
               'verse_units': [[65, 68]]},
     'ch089': {'sha256': 'ebcaccef6ae35840135e716ba65f7aa0114354bac48f66b29a21f78cf1283021',
               'published': '2026-11-27', 'modified': '2026-11-27', 'number': '第八十九回'},
+    'ch090': {'sha256': '56b7aa662cb50b368804054d7afe93b021deb6a27282c6f4c2524d5395b9c67a',
+              'published': '2026-12-03', 'modified': '2026-12-03', 'number': '第九十回',
+              'verse_units': [[54, 55]]},
 }
 
 
@@ -156,7 +159,14 @@ def render():
             base = '../../../' if directory else '../../'
             up = '../' if directory else ''
             hub = base + 'essays/literature/hlm/' + directory + 'index.html'
-            for filename in ('index.html', *(stem+'.html' for stem in CHAPTERS)):
+            keys = [key for key in CHAPTERS if lang in page_editions(key + '.html')]
+            has_ch090 = 'ch090' in keys
+            collection_summary = summary
+            if has_ch090:
+                collection_summary = '后三十回已完成，正在逐回打磨与发布。目前第八十一至八十九回有八语阅读版，第九十回先发布简体中文定稿。第九十一至第一百一十回尚未公开。'
+            elif released_089 and 'ch090' in CHAPTERS:
+                collection_summary = summary.replace('第九十至第一百一十回尚未公开。', '第九十回已发布简体中文，繁体版尚未发布。第九十一至第一百一十回尚未公开。')
+            for filename in ('index.html', *(key+'.html' for key in keys)):
                 story = filename != 'index.html'
                 stem = Path(filename).stem
                 lines = manuscripts[stem] if story else []
@@ -174,10 +184,14 @@ def render():
                     description = '秦汉原创《红楼梦》续写，第八十一至第一百一十回。第八十一至八十八回有八语阅读版；不是曹雪芹佚稿。'
                 if released_089 and (not story or stem == 'ch089'):
                     description = '秦汉原创《红楼梦》续写，第八十一至第一百一十回。第八十一至八十九回有八语阅读版；不是曹雪芹佚稿。'
+                if stem == 'ch090':
+                    description = '秦汉原创《红楼梦》续写第九十回：薛宝钗借词含讽谏，王熙凤知命强英雄。简体中文定稿。'
+                elif not story and has_ch090:
+                    description = description.replace('；不是曹雪芹佚稿。', '，第九十回有简体中文定稿；不是曹雪芹佚稿。')
                 alternatives = ''.join(f'<link rel="alternate" hreflang="{c}" href="{ORIGIN+d+(filename if story else "")}">' for d,c,_ in page_editions(filename).values())
                 alternatives += f'<link rel="alternate" hreflang="x-default" href="{ORIGIN+(filename if story else "")}">'
                 languages = language_menu(lang, filename)
-                schema = {'@context':'https://schema.org','@type':'Chapter' if story else 'CollectionPage','name':title if stem in fixed_traditional and lang == 'zh-hant' else t(title),'url':canonical,'inLanguage':code,'author':{'@type':'Person','name':'Han Qin (秦汉)'},'datePublished':published,'dateModified':CHAPTERS[stem].get('modified', CHAPTERS[stem]['published']) if story else max(ch.get('modified',ch['published']) for ch in CHAPTERS.values())}
+                schema = {'@context':'https://schema.org','@type':'Chapter' if story else 'CollectionPage','name':title if stem in fixed_traditional and lang == 'zh-hant' else t(title),'url':canonical,'inLanguage':code,'author':{'@type':'Person','name':'Han Qin (秦汉)'},'datePublished':published,'dateModified':CHAPTERS[stem].get('modified', CHAPTERS[stem]['published']) if story else max(CHAPTERS[k].get('modified', CHAPTERS[k]['published']) for k in keys)}
                 if story:
                     schema['isPartOf'] = {'@type':'CreativeWork','name':t('红楼梦·后三十回'),'url':ORIGIN+directory}
                     schema['position'] = int(stem[2:])
@@ -197,20 +211,21 @@ def render():
                             text = text.replace('　', '　<br>', 1)
                         paragraphs.append(f'<p data-source-line="{number}">{text}</p>')
                         if line == verse_end or any(unit == end for _, end in ranges): paragraphs.append('</div>')
-                    keys = list(CHAPTERS)
                     position = keys.index(stem)
                     previous = (f'<a href="{keys[position-1]}.html">{e("← " + CHAPTERS[keys[position-1]]["number"])}</a>' if position else f'<a rel="prev" href="/classics/hongloumeng/{directory}ch080.html">{e("← 前八十回 · 第80回")}</a>')
-                    following = (f'<a href="{keys[position+1]}.html">{e(CHAPTERS[keys[position+1]]["number"] + " →")}</a>' if position+1 < len(keys) else f'<span>{e("第九十回 · 待发布" if released_089 else "第八十九回 · 待发布" if released_088 else "第八十八回 · 待发布")}</span>')
+                    following = (f'<a href="{keys[position+1]}.html">{e(CHAPTERS[keys[position+1]]["number"] + " →")}</a>' if position+1 < len(keys) else f'<span>{e("第九十一回 · 待发布" if has_ch090 else "第九十回 · 待发布" if released_089 else "第八十九回 · 待发布" if released_088 else "第八十八回 · 待发布")}</span>')
+                    if stem == 'ch089' and lang == 'zh-hant' and 'ch090' in CHAPTERS:
+                        following = '<a href="../ch090.html" hreflang="zh-Hans">第九十回 · 簡體中文 →</a>'
                     title_parts = title.split('　')
                     chapter_escape = html.escape if stem in fixed_traditional and lang == "zh-hant" else e
                     heading = ''.join(f'<span class="{"chapter-number" if i==0 else "chapter-couplet"}">{chapter_escape(part)}'+('　' if i<len(title_parts)-1 else '')+'</span>' for i,part in enumerate(title_parts))
                     content = f'<article><header class="chapter-head"><p class="eyebrow">{e("秦汉原创 · 红楼梦后三十回")}</p><h1>{heading}</h1><p class="edition-note">{e("定稿原文" if not directory else "定稿繁体阅读版")} · <time datetime="{published}">{published}</time></p><p class="authorship">{e("本篇是秦汉的原创续写，不是曹雪芹佚稿。")}</p></header><div class="novel-text">'+ '\n'.join(paragraphs) +f'</div></article><nav class="chapter-nav" aria-label="{e("章节导航")}">{previous}<a href="index.html">{e("返回回目")}</a>{following}</nav>'
                 else:
                     schema['hasPart'] = [{'@type': 'Chapter', 'name': fixed_traditional[key][0] if lang == 'zh-hant' and key in fixed_traditional else t(manuscripts[key][0]),
-                                          'url': ORIGIN+directory+key+'.html'} for key in CHAPTERS]
-                    cards = ''.join(f'<a class="chapter-card" href="{key}.html"><span>{html.escape(fixed_traditional[key][0]) if lang == "zh-hant" and key in fixed_traditional else e(manuscripts[key][0])}</span><small>{e("定稿 · 阅读正文 →")}</small></a>' for key in CHAPTERS)
+                                          'url': ORIGIN+directory+key+'.html'} for key in keys]
+                    cards = ''.join(f'<a class="chapter-card" href="{key}.html"><span>{html.escape(fixed_traditional[key][0]) if lang == "zh-hant" and key in fixed_traditional else e(manuscripts[key][0])}</span><small>{e("定稿 · 阅读正文 →")}</small></a>' for key in keys)
                     content = f'''<header class="collection-head"><p class="eyebrow">{e('秦汉原创 · 第八十一至第一百一十回')}</p><h1>{e(title)}</h1><p class="deck">{e('从八十回以后，接着写这些人的故事。')}</p></header>
-<section class="introduction"><h2>{e('关于这部续写')}</h2><p>{e(summary)}</p><p>{e('这三十回是秦汉的原创小说，不是曹雪芹的佚稿，也不是对已有续书的整理；不声称恢复了曹雪芹原稿。')}</p><p>{e('可以直接开始读小说。若想了解写作背后的阅读与研究，可另访红楼梦专题；其中的论文含后续情节与结局，请按自己的阅读顺序选择。')}</p></section>
+<section class="introduction"><h2>{e('关于这部续写')}</h2><p>{e(collection_summary)}</p><p>{e('这三十回是秦汉的原创小说，不是曹雪芹的佚稿，也不是对已有续书的整理；不声称恢复了曹雪芹原稿。')}</p><p>{e('可以直接开始读小说。若想了解写作背后的阅读与研究，可另访红楼梦专题；其中的论文含后续情节与结局，请按自己的阅读顺序选择。')}</p></section>
 <section class="contents"><h2>{e('已发布回目')}</h2>{cards}<p class="edition-note">{e('后续回目将在定稿发布后加入。')}</p></section>'''
                 pages[TARGET/directory/filename] = f'''<!DOCTYPE html>
 <html lang="{code}" data-lang="{lang}" data-editions="{lang}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{title_markup} — Non Dubito</title><meta name="description" content="{e(description)}"><meta name="author" content="Han Qin (秦汉)"><link rel="canonical" href="{canonical}">{alternatives}<meta property="og:type" content="{'article' if story else 'website'}"><meta property="og:title" content="{title_markup}"><meta property="og:description" content="{e(description)}"><meta property="og:url" content="{canonical}"><meta property="og:site_name" content="Non Dubito"><meta name="twitter:card" content="summary"><link rel="icon" href="{base}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{up}novel.css?v=20261020"><script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script></head><body><a class="skip" href="#main">{e('跳到正文')}</a><header class="site-header"><a class="brand" href="{base}index.html">Non <span>Dubito</span></a><nav aria-label="{e('网站导航')}"><a href="{base}originals/index.html">{e('原创作品')}</a><a href="{hub}">{e('红楼梦专题')}</a><a href="{base}library.html">{e('书库')}</a></nav>{languages}</header><main id="main">{content}</main><footer><a href="{hub}">{e('返回红楼梦专题')}</a><p>© 2026 {e('秦汉')} · Non Dubito</p></footer></body></html>

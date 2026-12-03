@@ -53,7 +53,7 @@ class OriginalTests(unittest.TestCase):
             previous_pages = build.render()
         current_pages = build.render()
         target = build.TARGET / 'en/ch083.html'
-        self.assertEqual(len(current_pages), 80 if build.ch089_multilingual(build.PUBLICATION) else 72 if build.ch088_multilingual(build.PUBLICATION) else 64 if build.ch087_multilingual(build.PUBLICATION) else 58)
+        self.assertEqual(len(current_pages), 81 if build.ch089_multilingual(build.PUBLICATION) else 72 if build.ch088_multilingual(build.PUBLICATION) else 64 if build.ch087_multilingual(build.PUBLICATION) else 58)
         self.assertEqual(current_pages.keys(), previous_pages.keys())
         self.assertEqual([p for p in current_pages if current_pages[p] != previous_pages[p]], [target])
         before = html.escape(self.CH083_PROCESSION_BEFORE)
@@ -104,7 +104,7 @@ class OriginalTests(unittest.TestCase):
                 actual=[(int(n),html.unescape(re.sub('<[^>]+>','',v))) for n,v in re.findall(r'<p data-source-line="(\d+)">(.*?)</p>',s)]
                 self.assertEqual([n for n,v in actual],[i for i,v in enumerate(lines,1) if i>1 and v])
                 verses = s.split('<div class="verse">')
-                self.assertEqual(sum(len(re.findall('data-source-line=',v.split('</div>')[0])) for v in verses[1:]),{'ch081':8,'ch082':2,'ch083':1,'ch084':0,'ch085':36,'ch086':2,'ch087':0,'ch088':4,'ch089':0}[p.stem])
+                self.assertEqual(sum(len(re.findall('data-source-line=',v.split('</div>')[0])) for v in verses[1:]),{'ch081':8,'ch082':2,'ch083':1,'ch084':0,'ch085':36,'ch086':2,'ch087':0,'ch088':4,'ch089':0,'ch090':2}[p.stem])
                 if p.parent==build.TARGET:
                     self.assertEqual(actual,[(i,v) for i,v in enumerate(lines,1) if i>1 and v])
                     self.assertEqual(html.unescape(re.sub('<[^>]+>','',re.search('<h1>(.*?)</h1>',s)[1])),lines[0])
@@ -127,7 +127,7 @@ class OriginalTests(unittest.TestCase):
                 if u.scheme or not u.path:continue
                 link = build.ROOT/unquote(u.path).lstrip('/') if u.path.startswith('/') else p.parent/unquote(u.path)
                 self.assertTrue(link.resolve().exists(),href)
-            self.assertNotIn('ch090.html',s)
+            self.assertNotIn('ch091.html',s)
             page_editions=build.page_editions(p.name)
             self.assertEqual(len(re.findall(r'rel="alternate" hreflang=',s)),1+len(page_editions))
             for directory,code,_ in page_editions.values():
@@ -146,12 +146,14 @@ class OriginalTests(unittest.TestCase):
                 self.assertEqual(schema['dateModified'], build.CHAPTERS[p.stem].get('modified', build.DATE))
                 if foreign:self.assertEqual(schema['translationOfWork']['url'],build.ORIGIN+p.stem+'.html')
                 nav=s.split('<nav class="chapter-nav"')[1].split('</nav>')[0]
-                keys=[key for key in build.CHAPTERS if (not foreign or p.parent.name in build.page_editions(key+'.html'))]
+                page_lang = 'zh' if p.parent == build.TARGET else p.parent.name
+                keys = [key for key in build.CHAPTERS if page_lang in build.page_editions(key+'.html')]
                 position=keys.index(p.stem)
                 for step in (-1,1):
                     if 0<=position+step<len(keys):self.assertIn(keys[position+step]+'.html',nav)
             else:
-                keys=[key for key in build.CHAPTERS if (not foreign or p.parent.name in build.page_editions(key+'.html'))]
+                page_lang = 'zh' if p.parent == build.TARGET else p.parent.name
+                keys = [key for key in build.CHAPTERS if page_lang in build.page_editions(key+'.html')]
                 self.assertEqual(len(schema['hasPart']),len(keys))
                 self.assertEqual(schema['dateModified'],max(build.CHAPTERS[key]['modified'] for key in keys))
 
@@ -161,6 +163,8 @@ class OriginalTests(unittest.TestCase):
             for name in ('index.html',*(ch+'.html' for ch in build.CHAPTERS)):
                 url=f'originals/hongloumeng/{d}{name}'
                 expected=0 if name=='ch087.html' and lang in FOREIGN and not build.ch087_multilingual(build.PUBLICATION) else 1
+                if name=='ch090.html':
+                    expected=int(lang=='zh-hans')
                 self.assertEqual(sum(r['u']==url for r in records),expected,url)
 
     def test_received_manuscripts_and_source_parity(self):

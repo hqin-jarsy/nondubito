@@ -112,7 +112,7 @@ class HubTests(unittest.TestCase):
             self.assertEqual(schema['inLanguage'],code)
             self.assertNotIn('恢复曹雪芹原稿',source)
             section=source.split('<section id="continuation">')[1].split('</section>')[0]
-            self.assertEqual(section.count('<a '),10)
+            self.assertEqual(section.count('<a '),11)
             self.assertIn('ch081.html',section)
             self.assertIn('ch082.html',section)
             self.assertIn('ch083.html',section)
@@ -120,7 +120,7 @@ class HubTests(unittest.TestCase):
             self.assertIn('ch085.html',section)
             self.assertIn('ch086.html',section)
             self.assertIn('original fiction by Han Qin' if lang=='en' else ('秦漢的原創小說' if lang=='zh-hant' else '秦汉的原创小说'),section)
-            self.assertIn('Chapters 81–89 published' if lang=='en' else ('第八十一至八十九回定稿已發佈' if lang=='zh-hant' else '第八十一至八十九回定稿已发布'),section)
+            self.assertIn('Chapter 90 in Simplified Chinese' if lang=='en' else ('第九十回先發佈簡體中文' if lang=='zh-hant' else '第九十回先发布简体中文'),section)
             chapter_links = [a for tag,a in Nodes(section).nodes if tag=='a' and a['href'].endswith('ch087.html')]
             self.assertEqual(len(chapter_links), 1)
             chapter_dir = 'zh-hant/' if lang=='zh-hant' else ('en/' if lang=='en' and ch087_foreign else '')
@@ -131,8 +131,8 @@ class HubTests(unittest.TestCase):
             ch088_link, = [a for tag,a in Nodes(section).nodes if tag=='a' and a['href'].endswith('ch088.html')]
             self.assertEqual(ch088_link['hreflang'], chapter_lang)
             self.assertEqual((path.parent/ch088_link['href']).resolve(), ROOT/chapter_target.replace('ch087','ch088'))
-            self.assertIn('Chapters 90–110 remain unpublished' if lang=='en' else '第九十至第一百一十回', section)
-            self.assertNotRegex(section, r'ch(?:09[0-9]|10[0-9]|110)\.html')
+            self.assertIn('Chapters 91–110 remain unpublished' if lang=='en' else '第九十一至第一百一十回', section)
+            self.assertNotRegex(section, r'ch(?:09[1-9]|10[0-9]|110)\.html')
             if lang=='en':
                 self.assertIn('Read chapter 87 · English text' if ch087_foreign else 'Read chapter 87 · Chinese text', section)
             elif lang=='zh':
