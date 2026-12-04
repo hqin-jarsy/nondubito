@@ -40,7 +40,8 @@ class ReaderSeriesPublication(unittest.TestCase):
                 for lang in ('zh','en'):
                     self.assertNotRegex('\n'.join(i['body_'+lang]),r'https?://|\]\(')
             pages = render(s['slug'])
-            self.assertEqual(len(pages),len(items)+1)
+            standalone_article = s.get('standalone_article',False)
+            self.assertEqual(len(pages),1 if standalone_article else len(items)+1)
             for path,text in pages.items():
                 self.assertEqual(text,path.read_text(),str(path))
                 self.assertNotRegex(text,r'TODO|\b\d{2}DD\b|ψ|ρ')
@@ -57,13 +58,18 @@ class ReaderSeriesPublication(unittest.TestCase):
                 self.assertEqual(set(record['languages']),{'en','zh-Hans','zh-Hant'})
                 schema = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',text,re.S)[1])
                 self.assertEqual(schema['inLanguage'],['en','zh-Hans','zh-Hant'])
-                if path.name != 'index.html':
-                    item = items[int(path.stem[2:])-1]
+                if standalone_article or path.name != 'index.html':
+                    item = items[0] if standalone_article else items[int(path.stem[2:])-1]
+                    self.assertEqual(schema['@type'],'Article')
                     self.assertEqual(schema['citation'],item['source_url'])
                     self.assertEqual(schema['datePublished'],s['date'])
-                    self.assertEqual(schema['isPartOf']['url'],f'https://nondubito.net/essays/{s["slug"]}/')
+                    collection = 'sae' if standalone_article else s["slug"]
+                    self.assertEqual(schema['isPartOf']['url'],f'https://nondubito.net/essays/{collection}/')
                     self.assertEqual(len(item['body_hant']),len(item['body_zh']))
                     self.assertNotRegex(''.join(item['body_hant']),r'余項|覈實|覈對|鏈接|沈重')
+                    if standalone_article:
+                        self.assertEqual(record['record_type'],'essay')
+                        self.assertNotIn('Series navigation',text)
 
     def test_local_targets(self):
         for path,text in render().items():

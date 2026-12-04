@@ -96,7 +96,9 @@ def related(s,conv):
     links = []
     for target in s.get('related',[]):
         path,zh,en = target
-        assert (ROOT/path).is_file(),f'Unpublished related target: {path}'
+        assert (ROOT/path).is_file() or any(
+            path == f'essays/{other["slug"]}/index.html' for other in registry()
+        ), f'Unpublished related target: {path}'
         links.append(f'<a href="../../{path}">{loc(en,zh,conv)}</a>')
     links.append('<a href="../sae/index.html">'+loc('SAE reading map','SAE 阅读地图',conv)+'</a>')
     return '<aside class="lw-related">'+loc('Keep exploring','继续读',conv,'h2')+''.join(links)+'</aside>'
@@ -145,6 +147,23 @@ def article(s,item,items,conv):
     return connect_languages(page(content,item['title_en'],item['deck_en'],f'essays/{s["slug"]}/{item["slug"]}.html',conv,item['source_url'],(f'https://nondubito.net/essays/{s["slug"]}/',s['en']),publication_date=s['date']),s['slug'],item['slug'])
 
 
+def standalone_article(s,item,conv):
+    bodies = ''.join(
+        f'<div class="essay-body lw-prose lang-{lang}" lang="{native}">{prose(item["body_"+lang])}</div>'
+        for lang,native in (('en','en'),('zh','zh-Hans'),('hant','zh-Hant'))
+    )
+    content = (
+        '<main class="lw-wrap">'+breadcrumb(s,conv)+'<article class="lw-article"><div class="lw-head">'
+        +loc('Non Dubito · Standalone essay','Non Dubito · 独立专论',conv,'p','lw-kicker')
+        +loc(item['title_en'],item['title_zh'],conv,'h1')+loc(item['deck_en'],item['deck_zh'],conv,'p','lw-deck lw-search-deck')
+        +f'<p class="lw-meta">Han Qin · <time datetime="{s["date"]}">{s["date"]}</time></p></div>'
+        +bodies+reading_note(s,conv,item)+related(s,conv)+'</article></main>'
+    )
+    return page(content,item['title_en'],item['deck_en'],f'essays/{s["slug"]}/index.html',conv,
+                item['source_url'],('https://nondubito.net/essays/sae/','SAE Reader Essays'),
+                publication_date=s['date'])
+
+
 def library_card(s,conv):
     # Match the series' reviewed Traditional typography even when the older
     # navigation builder supplies its own converter. Other cards stay untouched.
@@ -158,7 +177,11 @@ def _library_card(s,conv):
         return loc(en,zh,conv,tag,css).replace('lang-zh','lang-zh cl-zh').replace('lang-hant','lang-zh cl-hant')
     label_en = '8 languages' if multilingual(s['slug']) else 'EN / 简 / 繁'
     label_zh = '八语' if multilingual(s['slug']) else '英 / 简 / 繁'
-    return f'<a href="essays/{s["slug"]}/index.html" class="series-card"><span class="series-card-count">'+t(f'{s["count"]} {"essay" if s["count"] == 1 else "essays"} · {label_en}',f'{s["count"]} 篇 · {label_zh}')+'</span><div class="series-card-title-zh cl-zh">'+html.escape(s['zh'])+'</div><div class="series-card-title-zh cl-hant">'+html.escape(conv.convert(s['zh']))+'</div><div class="series-card-title-en">'+html.escape(s['en'])+'</div>'+t(s['deck_en'],s['deck_zh'],'p','series-card-desc')+t('Read series →','阅读系列 →','span','series-card-arrow')+'</a>'
+    standalone = s.get('standalone_article',False)
+    count_en = 'Standalone essay' if standalone else f'{s["count"]} {"essay" if s["count"] == 1 else "essays"}'
+    count_zh = '独立专论' if standalone else f'{s["count"]} 篇'
+    action = ('Read essay →','阅读专论 →') if standalone else ('Read series →','阅读系列 →')
+    return f'<a href="essays/{s["slug"]}/index.html" class="series-card"><span class="series-card-count">'+t(f'{count_en} · {label_en}',f'{count_zh} · {label_zh}')+'</span><div class="series-card-title-zh cl-zh">'+html.escape(s['zh'])+'</div><div class="series-card-title-zh cl-hant">'+html.escape(conv.convert(s['zh']))+'</div><div class="series-card-title-en">'+html.escape(s['en'])+'</div>'+t(s['deck_en'],s['deck_zh'],'p','series-card-desc')+t(*action,'span','series-card-arrow')+'</a>'
 
 
 def render(slug=None):
@@ -169,8 +192,13 @@ def render(slug=None):
             if slug and s['slug'] != slug:
                 continue
             items = load_items(s)
-            pages[ROOT/f'essays/{s["slug"]}/index.html'] = landing(s,items,conv)
-            pages.update({ROOT/f'essays/{s["slug"]}/{i["slug"]}.html':article(s,i,items,conv) for i in items})
+            target = ROOT/f'essays/{s["slug"]}/index.html'
+            if s.get('standalone_article'):
+                assert len(items) == 1 and not multilingual(s['slug']) and not s.get('parent')
+                pages[target] = standalone_article(s,items[0],conv)
+            else:
+                pages[target] = landing(s,items,conv)
+                pages.update({ROOT/f'essays/{s["slug"]}/{i["slug"]}.html':article(s,i,items,conv) for i in items})
         if slug:
             assert pages,f'Unregistered series: {slug}'
         return pages

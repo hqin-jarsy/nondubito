@@ -13,7 +13,7 @@ from reader_supplements import parent_discovery_paths
 def render(slug):
     s = next(s for s in registry() if s['slug']==slug)
     paths = sorted((ROOT/f'essays/{slug}').glob('*.html'))
-    assert len(paths)==s['count']+1
+    assert len(paths)==(1 if s.get('standalone_article') else s['count']+1)
     profile = ROOT/f'data/{slug}/multilingual/profile.json'
     date = s['date']
     if profile.is_file():

@@ -122,6 +122,8 @@ def build() -> tuple[dict, dict[str, list[dict]]]:
                 if path.parent in (
                     ROOT / "essays" / "death-treatise",
                     ROOT / "essays" / "counterbalance",
+                    ROOT / "essays" / "relations-turn-toxic",
+                    ROOT / "essays" / "self-undermining",
                     ROOT / "essays" / "fairness",
                     ROOT / "essays" / "political-economy",
                     ROOT / "essays" / "political-economy" / "theory",

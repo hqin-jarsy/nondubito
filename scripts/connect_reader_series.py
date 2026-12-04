@@ -51,7 +51,8 @@ def main():
         updates['updates'] = sorted([entry]+[u for u in updates['updates'] if u['id']!=update_id],key=lambda u:u['date'],reverse=True)
         ledger.write_text(json.dumps(updates,ensure_ascii=False,indent=2)+'\n')
         marker = f'READER SERIES {s["slug"].upper()} LATEST'
-        section = f'<section class="updates-section"><div class="latest-inner"><section class="updates-day" aria-labelledby="date-reader-{s["slug"]}"><header class="updates-date"><h2 id="date-reader-{s["slug"]}"><time datetime="{s["date"]}">{s["date"]}</time></h2></header><div class="updates-grid"><article class="update-card" data-update-id="{update_id}"><div class="update-meta"><span class="update-kind">'+loc('New reader series','新增散文系列',conv)+'</span><span>EN / 简 / 繁</span></div>'+loc(s['en'],s['zh'],conv,'h3')+loc(s['deck_en'],s['deck_zh'],conv,'p')+f'<a href="{target}">'+loc('Read the series →','进入系列 →',conv)+'</a></article></div></section></div></section>'
+        kind, action = (('New essay','新增专论'),('Read the essay →','阅读全文 →')) if s.get('standalone_article') else (('New reader series','新增散文系列'),('Read the series →','进入系列 →'))
+        section = f'<section class="updates-section"><div class="latest-inner"><section class="updates-day" aria-labelledby="date-reader-{s["slug"]}"><header class="updates-date"><h2 id="date-reader-{s["slug"]}"><time datetime="{s["date"]}">{s["date"]}</time></h2></header><div class="updates-grid"><article class="update-card" data-update-id="{update_id}"><div class="update-meta"><span class="update-kind">'+loc(*kind,conv)+'</span><span>EN / 简 / 繁</span></div>'+loc(s['en'],s['zh'],conv,'h3')+loc(s['deck_en'],s['deck_zh'],conv,'p')+f'<a href="{target}">'+loc(*action,conv)+'</a></article></div></section></div></section>'
         wrapped = f'<!-- {marker} START -->'+section+f'<!-- {marker} END -->'
         latest_path = ROOT/'latest.html'
         latest = latest_path.read_text()

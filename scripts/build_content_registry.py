@@ -95,6 +95,8 @@ ROOT_PAGES = (
 DOMAIN_PREFIXES = (
     ("essays/death-treatise/", "sae-philosophy"),
     ("essays/counterbalance/", "sae-philosophy"),
+    ("essays/relations-turn-toxic/", "sae-philosophy"),
+    ("essays/self-undermining/", "sae-philosophy"),
     ("essays/fairness/", "sae-philosophy"),
     ("essays/political-economy/", "sae-philosophy"),
     ("essays/cooperation-histories/", "history"),
@@ -471,6 +473,8 @@ def hongloumeng_chapter(relative: Path) -> int | None:
 
 
 def infer_record_type(relative: Path) -> str:
+    if relative.parts == ('essays','self-undermining','index.html'):
+        return 'essay'
     if (relative.parts[:3] == ('essays','literature','hlm') and len(relative.parts) == 5
             and relative.parts[3] in LANGUAGE_DIRS and relative.name == 'readings.html'):
         return 'series-index'
