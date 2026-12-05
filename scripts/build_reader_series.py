@@ -159,9 +159,9 @@ def standalone_article(s,item,conv):
         +f'<p class="lw-meta">Han Qin · <time datetime="{s["date"]}">{s["date"]}</time></p></div>'
         +bodies+reading_note(s,conv,item)+related(s,conv)+'</article></main>'
     )
-    return page(content,item['title_en'],item['deck_en'],f'essays/{s["slug"]}/index.html',conv,
+    return connect_languages(page(content,item['title_en'],item['deck_en'],f'essays/{s["slug"]}/index.html',conv,
                 item['source_url'],('https://nondubito.net/essays/sae/','SAE Reader Essays'),
-                publication_date=s['date'])
+                publication_date=s['date']),s['slug'],'index')
 
 
 def library_card(s,conv):
@@ -194,7 +194,7 @@ def render(slug=None):
             items = load_items(s)
             target = ROOT/f'essays/{s["slug"]}/index.html'
             if s.get('standalone_article'):
-                assert len(items) == 1 and not multilingual(s['slug']) and not s.get('parent')
+                assert len(items) == 1 and not s.get('parent')
                 pages[target] = standalone_article(s,items[0],conv)
             else:
                 pages[target] = landing(s,items,conv)

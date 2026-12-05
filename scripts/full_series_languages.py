@@ -607,6 +607,9 @@ def document(spec, data, slug, content, article=None):
         schema.update(headline=title, mainEntityOfPage=url, citation=article['source_url'],
                       isPartOf={'@type':'CollectionPage', 'url':origin(spec)+language+'/', 'name':data['series']['title']},
                       translationOfWork={'@type':'Article', 'url':origin(spec)+slug+'.html'})
+        if spec.get('standalone_article'):
+            schema['isPartOf']={'@type':'CollectionPage','url':'https://nondubito.net/essays/sae/','name':'SAE Reader Essays'}
+            schema['translationOfWork']['url']=origin(spec)
         if spec.get('numbered_sources'):
             schema['citation'] = [s['url'] for s in article['sources']]
             if article.get('_temporal_coverage'):
@@ -640,6 +643,13 @@ def render(series):
         _, data = load_language(series, language)
         ui, title = data['ui'], data['series']
         heading_style=' style="text-wrap:balance"' if spec.get('historical_places') or spec.get('balanced_headings') else ''
+        if spec.get('standalone_article'):
+            article, = data['articles']
+            body=render_prose(article['body'])
+            label=article.get('kicker',ui['series'])
+            content=f'<article class="lw-article"><div class="lw-head"><p class="lw-kicker">{E(label)}</p><h1{heading_style}>{E(article["title"])}</h1><p class="lw-deck">{E(article["deck"])}</p><p class="lw-meta">Han Qin · <time datetime="{spec["date"]}">{spec["date"]}</time></p></div><div class="essay-body lw-prose" lang="{language}">{body}</div>{sources(spec,data,article)}{related(spec,data)}</article>'
+            pages[ROOT/spec['directory']/language/'index.html']=document(spec,data,'index',content,article)
+            continue
         notice=('<p class="lw-meta" style="max-width:70ch;line-height:1.75">'+E(title['notice'])+'</p>') if spec.get('visible_notice') else ''
         card_rows=[]
         for n,a in enumerate(data['articles']):

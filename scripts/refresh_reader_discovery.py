@@ -21,7 +21,7 @@ def render(slug):
         date = spec['date']
         for language in spec['languages']:
             translated = sorted((ROOT/f'essays/{slug}'/language).glob('*.html'))
-            assert len(translated)==s['count']+1
+            assert len(translated)==(1 if spec.get('standalone_article') else s['count']+1)
             paths += translated
         paths += [ROOT/f'essays/{language}/index.html' for language in spec['languages']]
     paths += [ROOT/p for p in ('index.html','library.html','essays/sae/index.html')]
