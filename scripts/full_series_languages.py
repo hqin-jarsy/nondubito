@@ -735,7 +735,7 @@ def main():
         spec=profile(args.series)
         assert spec.get('source_format') in ('legacy-html','modern-html')
         for sub in spec.get('primary_editions',{'zh':''}).values():
-            for slug in ['index',*spec['slugs']]:
+            for slug in (['index'] if spec.get('standalone_article') else ['index',*spec['slugs']]):
                 path=ROOT/spec['directory']/sub/(slug+'.html')
                 pages[path]=upgrade_primary(path.read_text(),args.series,slug)
     for path, text in pages.items():
