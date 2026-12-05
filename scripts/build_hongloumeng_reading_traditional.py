@@ -105,6 +105,9 @@ def render(reading, manifest, mode='draft', assets=None, bilingual=True):
             pages[name] = apply_you_visit(pages[name], 'zh-Hant')
         if not draft and n in NAME_EDITS:
             pages[name] = apply_qiaojie_name(pages[name], n, 'zh-Hant')
+        if not draft:
+            from hongloumeng_mingyan_name import apply as apply_mingyan_name
+            pages[name] = apply_mingyan_name(pages[name], n, 'zh-Hant')
     batches = []
     for start in range(1, 81, 5):
         cards = ''.join(f'<li data-chapter="{c["number"]}" data-title="{E(c["title"])}"><a href="ch{c["number"]:03d}.html"><span class="chapter-index">{c["number"]:02d}</span><span>{E(c["title"])}</span></a></li>' for c in chapters[start-1:start+4])
