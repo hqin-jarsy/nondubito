@@ -108,6 +108,9 @@ def render(reading, manifest, mode='draft', assets=None, bilingual=True):
         if not draft:
             from hongloumeng_mingyan_name import apply as apply_mingyan_name
             pages[name] = apply_mingyan_name(pages[name], n, 'zh-Hant')
+        if not draft and n == 19:
+            from hongloumeng_ch019_lacunae import apply as apply_ch019_lacunae
+            pages[name] = apply_ch019_lacunae(pages[name], 'zh-Hant')
     batches = []
     for start in range(1, 81, 5):
         cards = ''.join(f'<li data-chapter="{c["number"]}" data-title="{E(c["title"])}"><a href="ch{c["number"]:03d}.html"><span class="chapter-index">{c["number"]:02d}</span><span>{E(c["title"])}</span></a></li>' for c in chapters[start-1:start+4])
