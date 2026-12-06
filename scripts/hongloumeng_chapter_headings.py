@@ -53,43 +53,43 @@ HEADINGS_18 = {
 HEADINGS_64 = {
     'zh-Hans': (
         ('幽淑女悲题五美吟', '浪荡子情遗九龙珮'),
-        ('潇湘女翻案咏五美', '浪荡子暗系九龙珮'),
+        ('潇湘女新翻五美吟', '浪荡子暗系九龙珮'),
     ),
     'zh-Hant': (
         ('幽淑女悲題五美吟', '浪蕩子情遺九龍珮'),
-        ('瀟湘女翻案詠五美', '浪蕩子暗繫九龍珮'),
+        ('瀟湘女新翻五美吟', '浪蕩子暗繫九龍珮'),
     ),
     'en': (
         ('A secluded maiden writes her grief in Songs of Five Beauties',
          'A libertine pledges love with a nine-dragon pendant'),
-        ('The Naiad overturns old judgments in her Songs of Five Beauties',
+        ('The Naiad composes her new Songs of Five Beauties',
          'A libertine secretly ties a nine-dragon jade pendant to a handkerchief'),
     ),
     'de': (
         ('Die stille, edle Jungfrau dichtet traurig über fünf Schönheiten',
          'der Wüstling verschenkt aus Verlangen einen Neundrachen-Anhänger'),
-        ('Die junge Frau vom Xiaoxiang-Gehöft besingt fünf Schönheiten und verwirft alte Urteile',
+        ('Die junge Frau vom Xiaoxiang-Gehöft besingt fünf Schönheiten mit neuen Versen',
          'der Wüstling bindet heimlich einen Jadeanhänger mit neun Drachen ans Tuch'),
     ),
     'es': (
         ('Una doncella recatada vierte su tristeza en los Cantos de las cinco bellezas',
          'Un libertino entrega, en prenda de amor, un colgante de nueve dragones'),
-        ('La joven de Xiaoxiang canta a cinco bellezas y rebate los juicios de antaño',
+        ('La joven de Xiaoxiang compone sus nuevos Cantos de las cinco bellezas',
          'Un libertino ata a escondidas al pañuelo un colgante de jade con nueve dragones'),
     ),
     'fr': (
         ('Une jeune femme retirée chante avec tristesse les Cinq Beautés',
          'un libertin offre en gage d’amour un pendant aux Neuf Dragons'),
-        ('La demoiselle de Xiaoxiang renverse les jugements d’autrefois en chantant les Cinq Beautés',
+        ('La demoiselle de Xiaoxiang chante les Cinq Beautés d’une voix nouvelle',
          'un libertin noue en cachette au mouchoir un pendentif de jade aux neuf dragons'),
     ),
     'ja': (
         ('奥ゆかしき乙女は悲しみを五美吟に託し', '放蕩の男は九竜の佩玉に思いを贈る'),
-        ('瀟湘の乙女は五美を詠んで古説を覆し', '放蕩者はひそかに九竜の佩玉を手巾に結ぶ'),
+        ('瀟湘の乙女は新たに五美吟を詠み', '放蕩者はひそかに九竜の佩玉を手巾に結ぶ'),
     ),
     'ko': (
         ('그윽한 숙녀는 슬피 오미음을 짓고', '방탕한 사내는 정을 담아 구룡패를 주다'),
-        ('소상관의 처녀는 다섯 미인을 읊어 옛 평을 뒤집고', '방탕한 사내는 몰래 손수건에 구룡패를 묶다'),
+        ('소상관의 처녀는 다섯 미인을 새로 읊고', '방탕한 사내는 몰래 손수건에 구룡패를 묶다'),
     ),
 }
 
