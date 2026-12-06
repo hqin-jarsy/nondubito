@@ -300,6 +300,8 @@ def production_plan(approval, *, root=None):
     pages['ch019.html'] = apply_ch019_lacunae(pages['ch019.html'], 'en')
     from hongloumeng_ch022_riddles import apply as apply_ch022_riddles
     pages['ch022.html'] = apply_ch022_riddles(pages['ch022.html'], 'en')
+    from hongloumeng_ch077_transition import apply as apply_ch077_transition
+    pages['ch077.html'] = apply_ch077_transition(pages['ch077.html'], 'en')
     from hongloumeng_ch075_poems import apply as apply_ch075_poems
     pages['ch075.html'] = apply_ch075_poems(pages['ch075.html'], 'en')
     from hongloumeng_ch036_xue_vow import apply as apply_xue_vow
