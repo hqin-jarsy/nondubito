@@ -111,6 +111,9 @@ def render(reading, manifest, mode='draft', assets=None, bilingual=True):
         if not draft and n == 19:
             from hongloumeng_ch019_lacunae import apply as apply_ch019_lacunae
             pages[name] = apply_ch019_lacunae(pages[name], 'zh-Hant')
+        if not draft and n == 22:
+            from hongloumeng_ch022_riddles import apply as apply_ch022_riddles
+            pages[name] = apply_ch022_riddles(pages[name], 'zh-hant')
         if not draft and n == 75:
             from hongloumeng_ch075_poems import apply as apply_ch075_poems
             pages[name] = apply_ch075_poems(pages[name], 'zh-Hant')
