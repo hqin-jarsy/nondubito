@@ -1,6 +1,6 @@
 """Preserve the author-approved literary adaptations of chapters 64 and 67.
 
-The Gengchen witness omits these chapters. The archived first-80 inputs are
+The Gengchen witness omits chapters 64 and 67; chapters 65, 66 and 69 contain author-approved minimal literary revisions. The archived first-80 inputs are
 unchanged; the published reading edition uses the December 2026 author
 adaptations. Read only the frozen HTML articles, preserving the page shell.
 """
@@ -9,7 +9,7 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data/hongloumeng/author-adaptations'
-CHAPTERS = (64, 67)
+CHAPTERS = (64, 65, 66, 67, 69)
 
 def apply_pages(pages, lang):
     for n in CHAPTERS:
