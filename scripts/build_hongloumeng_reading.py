@@ -299,6 +299,8 @@ def render(reading, manifest, mode='draft', assets=None, bilingual=False):
     if not draft:
         from hongloumeng_chapter_headings import apply_pages as apply_chapter_headings
         apply_chapter_headings(pages, 'zh-Hans')
+        from hongloumeng_author_adaptations import apply_pages as apply_author_adaptations
+        apply_author_adaptations(pages, 'zh-Hans')
     pages['reader.css'] = CSS
     pages['reader.js'] = JS
     pages.update(load_assets() if assets is None else assets)

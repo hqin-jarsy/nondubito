@@ -1,0 +1,1 @@
+<p id="ch64-ch67-adaptation-note">Chapters 64 and 67 are missing from the Gengchen manuscript. For this edition, Han Qin has adapted them from other surviving texts in the spirit of his thirty-chapter continuation. These adaptations are not presented as recovered text by Cao Xueqin.</p>

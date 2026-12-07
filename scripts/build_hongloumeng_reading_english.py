@@ -291,6 +291,8 @@ def production_plan(approval, *, root=None):
     pages = render(chapters, preview=False)
     from hongloumeng_chapter_headings import apply_pages as apply_chapter_headings
     apply_chapter_headings(pages, 'en')
+    from hongloumeng_author_adaptations import apply_pages as apply_author_adaptations
+    apply_author_adaptations(pages, 'en')
     pages['ch003.html'] = ch003_title(pages['ch003.html'], 'en')
     from hongloumeng_first80_copyedits import apply as apply_copyedits
     pages['ch006.html'] = apply_copyedits(pages['ch006.html'], 6, 'en')

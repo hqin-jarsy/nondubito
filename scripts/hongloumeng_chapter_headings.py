@@ -95,15 +95,15 @@ HEADINGS_64 = {
 
 # Chapter 67 retains its first half in every edition.
 HEADINGS_67 = {
-    'zh-Hans': ('闻秘事凤姐讯家童', '闻秘事凤姐问新房'),
-    'zh-Hant': ('聞秘事鳳姐訊家童', '聞秘事鳳姐問新房'),
+    'zh-Hans': ('闻秘事凤姐讯家童', '闻秘事凤姐问新居'),
+    'zh-Hant': ('聞秘事鳳姐訊家童', '聞秘事鳳姐問新居'),
     'en': (
         'On hearing a secret, Xi-feng questions a household page',
-        'On hearing a secret, Xi-feng asks where the bridal quarters are',
+        'On hearing a secret, Xi-feng asks about the new house',
     ),
     'de': (
         'Ein Geheimnis dringt zu Phönix, und sie verhört die Dienerburschen',
-        'Ein Geheimnis dringt zu Phönix, und sie fragt, wo das Haus für die neue Frau liegt',
+        'Phönix erfährt ein Geheimnis und fragt nach der neuen Wohnung',
     ),
     'es': (
         'Al enterarse de un secreto, Xifeng interroga a un criado',
@@ -115,7 +115,7 @@ HEADINGS_67 = {
     ),
     'ja': (
         '秘め事を聞いて鳳姐は家僕を問い詰める',
-        '秘め事を聞いて鳳姐は新所帯の家はどこかと問い詰める',
+        '秘め事を聞いて鳳姐は新居を問う',
     ),
     'ko': (
         '비밀을 들은 희봉은 집안 종을 심문하다',
