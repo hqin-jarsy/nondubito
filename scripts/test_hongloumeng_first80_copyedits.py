@@ -7,7 +7,7 @@ import unittest
 
 import build_hongloumeng_reading as simplified
 import build_hongloumeng_reading_traditional as traditional
-from hongloumeng_first80_copyedits import CHAPTERS, TRANSLATIONS, apply
+from hongloumeng_first80_copyedits import CHAPTERS, TRANSLATIONS, TRANSLATION_EDITS, apply
 
 READER = Path(__file__).resolve().parents[1] / 'classics/hongloumeng'
 
@@ -35,6 +35,15 @@ class CopyeditsTest(unittest.TestCase):
                     page = (READER / directory / f'ch{n:03d}.html').read_text(encoding='utf-8')
                     text = html.unescape(re.sub(r'<[^>]+>', '', body(page)))
                     self.assertNotIn('"', text)
+
+    def test_translated_character_and_age_corrections(self):
+        for lang, edits in TRANSLATION_EDITS.items():
+            for n, old, new in edits:
+                with self.subTest(language=lang, chapter=n):
+                    page = (READER / lang / f'ch{n:03d}.html').read_text(encoding='utf-8')
+                    self.assertNotIn(old, page)
+                    self.assertEqual(page.count(new), 1)
+                    self.assertEqual(apply(page, n, lang), page)
 
     def test_translations_with_duplicate_phrase_are_corrected(self):
         for directory, (old, new) in TRANSLATIONS.items():

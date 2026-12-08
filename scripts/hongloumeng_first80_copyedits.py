@@ -9,6 +9,10 @@ import re
 P = '</p><p class="prose">'
 Q = '&quot;'
 ZH_EDITS = (
+    (33, '贾琏、赖大、来兴', '賈璉、賴大、來興', '贾琏、赖大、兴儿', '賈璉、賴大、興兒'),
+    (38, '就是那残破了', '就是那殘破了', '就是那会儿残破了', '就是那會兒殘破了'),
+    (41, '有木头的杯取个子来', '有木頭的杯取個子來', '有木头的杯子取个来', '有木頭的杯子取個來'),
+    (49, '除李纨年纪最长，他十二个人皆不过', '除李紈年紀最長，他十二個人皆不過', '除李纨与凤姐儿年纪最长，他十一个人皆不过', '除李紈與鳳姐兒年紀最長，他十一個人皆不過'),
     (2, '不能知也。&quot;子兴', '不能知也。&quot;子興', '不能知也。”子兴', '不能知也。”子興'),
     (4, "皆亲名达部", "皆親名達部", "皆报名达部", "皆報名達部"),
     (6, '作官的朋友，做官的朋友，', '作官的朋友，做官的朋友，', '作官的朋友，', '作官的朋友，'),
@@ -72,6 +76,15 @@ TRANSLATIONS = {
     'ko': ('벼슬하는 친구도, 관리 친구도 없는데', '벼슬하는 친구도 없는데'),
 }
 
+TRANSLATION_EDITS = {
+    'en': ((33, 'Jia Lian, Lai Da and Lai Xing', 'Jia Lian, Lai Da and Joker'), (49, 'apart from Li Wan, the eldest, the other twelve', 'apart from Li Wan and Xi-feng, the eldest, the other eleven')),
+    'ja': ((33, '賈璉、頼大、来興', '賈璉、頼大、興児'), (49, '一番上の李紈を除く十二人', '年長の李紈と鳳姐を除く十一人')),
+    'fr': ((33, 'Jia Lian, Lai Da et Lai Xing', 'Jia Lian, Lai Da et Xing’er'), (49, 'Li Wan seule était nettement l’aînée ; les douze autres', 'Li Wan et Phénix étaient les deux aînées ; les onze autres'), (49, 'Le texte donne ici aux douze plus jeunes quinze, seize ou dix-sept ans ; cette indication est conservée sans harmoniser les âges avec d’autres passages. « Fille adoptive »', '« Fille adoptive »')),
+    'de': ((33, 'Jia Lian, Lai Da und Lai Xing', "Jia Lian, Lai Da und Xing'er"), (49, 'war nur Li Wan älter; die übrigen zwölf', 'waren Li Wan und Phönix die Ältesten; die übrigen elf')),
+    'es': ((33, 'Jia Lian, Lai Da y Lai Xing', 'Jia Lian, Lai Da y Xinger'), (49, 'salvo Li Wan, la mayor, los otros doce', 'salvo Li Wan y Xifeng, las mayores, los otros once')),
+    'ko': ((33, '가련과 뇌대, 내흥', '가련과 뇌대, 흥아'), (49, '가장 연장자인 이환을 빼고 열두 사람', '연장자인 이환과 희봉을 빼고 열한 사람')),
+}
+
 CHAPTERS = frozenset(n for n, *_ in ZH_EDITS + ZH_SPANS)
 
 
@@ -107,8 +120,13 @@ def _quotes(text, start, end, expected, kind):
 
 
 def apply(text, chapter, language):
-    if language in TRANSLATIONS:
-        return _replace(text, *TRANSLATIONS[language]) if chapter == 6 else text
+    if language in TRANSLATION_EDITS or language in TRANSLATIONS:
+        if chapter == 6 and language in TRANSLATIONS:
+            text = _replace(text, *TRANSLATIONS[language])
+        for n, old, new in TRANSLATION_EDITS.get(language, ()):
+            if n == chapter:
+                text = _replace(text, old, new)
+        return text
     index = ('zh-Hans', 'zh-Hant').index(language)
     for n, *phrases in ZH_EDITS:
         if n == chapter:

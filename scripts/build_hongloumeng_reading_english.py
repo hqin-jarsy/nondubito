@@ -295,7 +295,9 @@ def production_plan(approval, *, root=None):
     apply_author_adaptations(pages, 'en')
     pages['ch003.html'] = ch003_title(pages['ch003.html'], 'en')
     from hongloumeng_first80_copyedits import apply as apply_copyedits
-    pages['ch006.html'] = apply_copyedits(pages['ch006.html'], 6, 'en')
+    for n in (6, 33, 49):
+        name = f'ch{n:03d}.html'
+        pages[name] = apply_copyedits(pages[name], n, 'en')
     from hongloumeng_ch012_lin_letter import apply as apply_lin_letter
     pages['ch012.html'] = apply_lin_letter(pages['ch012.html'], 'en')
     from hongloumeng_ch019_lacunae import apply as apply_ch019_lacunae
