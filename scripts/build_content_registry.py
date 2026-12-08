@@ -99,6 +99,7 @@ DOMAIN_PREFIXES = (
     ("essays/self-undermining/", "sae-philosophy"),
     ("essays/despotism/", "sae-philosophy"),
     ("essays/national-leaders/", "sae-philosophy"),
+    ("essays/political-parties/", "sae-philosophy"),
     ("essays/fairness/", "sae-philosophy"),
     ("essays/political-economy/", "sae-philosophy"),
     ("essays/cooperation-histories/", "history"),
