@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Publication checks for individually reviewed three-language reader series."""
 import hashlib
+from copy import deepcopy
 import json
 import re
 import unittest
 import xml.etree.ElementTree as ET
 from urllib.parse import unquote,urlsplit
-from build_reader_series import ROOT,registry,load_items,render,ReaderTraditionalConverter,multilingual,library_card
+from build_reader_series import ROOT,registry,load_items,render,ReaderTraditionalConverter,multilingual,library_card,validate_case_records
 from build_content_registry import scan_page
 from test_language_writing import Tags
 from update_sae_navigation import CARD,library_block
@@ -15,6 +16,39 @@ from reader_supplements import is_standalone,parent_spec,parent_discovery_paths,
 
 
 class ReaderSeriesPublication(unittest.TestCase):
+    def test_case_record_provenance(self):
+        for s in registry():
+            if s.get('source_kind') != 'case-records':
+                continue
+            receipt = json.loads((ROOT/f'data/{s["slug"]}/publication.json').read_text())
+            items = load_items(s)
+            pages = render(s['slug'])
+            for item in items:
+                for lang in ('en', 'zh', 'hant'):
+                    digest = hashlib.sha256(json.dumps(item['body_'+lang],ensure_ascii=False).encode()).hexdigest()
+                    self.assertEqual(digest,item['review']['edition_sha256'][lang])
+                sources = receipt['sources'][item['slug']]
+                self.assertEqual([r['url'] for r in sources],[r['url'] for r in item['references']])
+                self.assertEqual([r['sha256'] for r in sources],[r['sha256'] for r in item['references']])
+                text = pages[ROOT/f'essays/{s["slug"]}/{item["slug"]}.html']
+                self.assertIn('case-theory-guide',text)
+                self.assertIn('case-cite',text)
+                self.assertNotIn('Read the source paper',text)
+                self.assertNotIn('阅读原论文',text)
+                for path,*_ in item['guides']:
+                    self.assertTrue((ROOT/path).is_file())
+                for invalid in ('host','unresolved-citation','missing-guide'):
+                    broken = deepcopy(item)
+                    if invalid == 'host':
+                        broken['references'][0]['url'] = 'https://not-a-record.invalid/document'
+                        broken['source_url'] = broken['references'][0]['url']
+                    elif invalid == 'unresolved-citation':
+                        broken['body_en'][0] += ' [999]'
+                    else:
+                        broken['guides'] = []
+                    with self.assertRaises(AssertionError):
+                        validate_case_records(s,broken)
+
     def test_traditional_context(self):
         converter = ReaderTraditionalConverter()
         try:
@@ -54,14 +88,14 @@ class ReaderSeriesPublication(unittest.TestCase):
                 self.assertEqual(len(beacon),1)
                 self.assertEqual(json.loads(beacon[0]['data-cf-beacon'])['token'],TOKEN)
                 record = scan_page(ROOT,path)
-                self.assertEqual(record['domain'],'sae-philosophy')
+                self.assertEqual(record['domain'],'history' if s.get('source_kind') == 'case-records' else 'sae-philosophy')
                 self.assertEqual(set(record['languages']),{'en','zh-Hans','zh-Hant'})
                 schema = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',text,re.S)[1])
                 self.assertEqual(schema['inLanguage'],['en','zh-Hans','zh-Hant'])
                 if standalone_article or path.name != 'index.html':
                     item = items[0] if standalone_article else items[int(path.stem[2:])-1]
                     self.assertEqual(schema['@type'],'Article')
-                    self.assertEqual(schema['citation'],item['source_url'])
+                    self.assertEqual(schema['citation'],[r['url'] for r in item['references']] if s.get('source_kind') == 'case-records' else item['source_url'])
                     self.assertEqual(schema['datePublished'],s['date'])
                     collection = 'sae' if standalone_article else s["slug"]
                     self.assertEqual(schema['isPartOf']['url'],f'https://nondubito.net/essays/{collection}/')

@@ -9,6 +9,7 @@ import argparse
 import html
 import json
 import re
+from urllib.parse import urlsplit
 
 from build_language_writing import ROOT, loc, page, prose
 from build_long_consensus import ConsensusTraditionalConverter
@@ -60,8 +61,11 @@ def load_items(series):
     for n in range(1, series['count']+1):
         item = json.loads((ROOT/f'data/{series["slug"]}/ep{n:02d}.json').read_text())
         assert item['id'] == n and item['slug'] == f'ep{n:02d}'
-        assert item['source_url'].startswith('https://self-as-an-end.net/papers/')
-        assert item['source_url'].endswith('.html')
+        if series.get('source_kind') == 'case-records':
+            validate_case_records(series, item)
+        else:
+            assert item['source_url'].startswith('https://self-as-an-end.net/papers/')
+            assert item['source_url'].endswith('.html')
         for lang in ('en','zh'):
             assert item[f'title_{lang}'].strip() and item[f'deck_{lang}'].strip()
             body = item[f'body_{lang}']
@@ -81,6 +85,40 @@ def load_items(series):
         assert re.fullmatch(r'[a-f0-9]{64}',item['editorial']['source_sha256'])
         items.append(item)
     return items
+
+
+def validate_case_records(series, item):
+    """Historical essays cite their actual records, never a proxy SAE paper."""
+    refs = item['references']
+    assert [r['id'] for r in refs] == list(range(1, len(refs) + 1))
+    assert item['source_url'] == refs[0]['url']
+    for ref in refs:
+        parts = urlsplit(ref['url'])
+        assert parts.scheme == 'https' and parts.hostname in series['record_hosts']
+        assert all(ref[k].strip() for k in ('zh', 'en', 'scope_zh', 'scope_en'))
+        assert re.fullmatch(r'[a-f0-9]{64}', ref['sha256'])
+    for lang in ('zh', 'hant', 'en'):
+        used = {int(n) for n in re.findall(r'\[(\d+)\]', '\n'.join(item['body_' + lang]))}
+        assert used == {r['id'] for r in refs}, (item['slug'], lang, used)
+    assert item['review']['primary_records_reviewed']
+    assert item['guides'], 'A historical reading must connect to a readable theory essay'
+
+
+def case_prose(body, refs):
+    text = prose(body)
+    urls = {r['id']: r['url'] for r in refs}
+    return re.sub(r'\[(\d+)\]', lambda m:
+        '<sup class="case-cite"><a href="' + html.escape(urls[int(m[1])], quote=True) +
+        '" aria-label="Source ' + m[1] + '">[' + m[1] + ']</a></sup>', text)
+
+
+def case_guide(item, conv):
+    out = loc('A distinction to follow further', '把这个区别再看清楚', conv, 'h2')
+    for path, zh, en, note_zh, note_en in item['guides']:
+        assert (ROOT/path).is_file()
+        out += '<p><a href="../../' + html.escape(path, quote=True) + '">' + loc(en, zh, conv) + '</a></p>'
+        out += loc(note_en, note_zh, conv, 'p')
+    return '<aside class="lw-related case-theory-guide">' + out + '</aside>'
 
 
 def breadcrumb(s,conv,article=False):
@@ -106,6 +144,15 @@ def related(s,conv):
 
 def reading_note(s,conv,item=None):
     note = loc(s['note_en'],s['note_zh'],conv,'p')
+    if s.get('source_kind') == 'case-records':
+        if item:
+            note += '<ol class="case-records">' + ''.join(
+                '<li id="record-' + str(r['id']) + '"><a href="' +
+                html.escape(r['url'], quote=True) + '">' + loc(r['en'], r['zh'], conv) +
+                '</a>' + loc(r['scope_en'], r['scope_zh'], conv, 'p') + '</li>'
+                for r in item['references']) + '</ol>'
+        return '<details class="lw-sources"><summary>' + loc(
+            'Records & reading note', '史料与阅读说明', conv) + '</summary>' + note + '</details>'
     if item:
         note += f'<p><a href="{html.escape(item["source_url"],quote=True)}">'+loc('Read the source paper ↗','阅读原论文 ↗',conv)+'</a></p>'
         for ref in item.get('references',[]):
@@ -134,7 +181,11 @@ def landing(s,items,conv):
 
 
 def article(s,item,items,conv):
-    bodies = ''.join(f'<div class="essay-body lw-prose lang-{lang}" lang="{native}">{prose(item["body_hant"] if lang=="hant" else item["body_"+lang])}</div>' for lang,native in (('en','en'),('zh','zh-Hans'),('hant','zh-Hant')))
+    is_case = s.get('source_kind') == 'case-records'
+    render_prose = (lambda body: case_prose(body, item['references'])) if is_case else prose
+    bodies = ''.join(f'<div class="essay-body lw-prose lang-{lang}" lang="{native}">{render_prose(item["body_hant"] if lang=="hant" else item["body_"+lang])}</div>' for lang,native in (('en','en'),('zh','zh-Hans'),('hant','zh-Hant')))
+    if is_case:
+        bodies += case_guide(item, conv)
     neighbors = []
     for offset,en,zh in ((-1,'Previous essay','上一篇'),(1,'Next essay','下一篇')):
         n = item['id']-1+offset
@@ -144,7 +195,13 @@ def article(s,item,items,conv):
         else:
             neighbors.append('<a href="index.html">'+loc('All essays','全部篇目',conv,'small')+loc(s['en'],s['zh'],conv)+'</a>')
     content = '<main class="lw-wrap">'+breadcrumb(s,conv,True)+'<article class="lw-article"><div class="lw-head"><p class="lw-kicker">'+loc(s['en'],s['zh'],conv)+f' · {item["id"]:02d}</p>'+loc(item['title_en'],item['title_zh'],conv,'h1')+loc(item['deck_en'],item['deck_zh'],conv,'p','lw-deck lw-search-deck')+f'<p class="lw-meta">Han Qin · <time datetime="{s["date"]}">{s["date"]}</time></p></div>'+bodies+reading_note(s,conv,item)+'<nav class="lw-series-nav" aria-label="Series navigation">'+''.join(neighbors)+'</nav>'+related(s,conv)+'</article></main>'
-    return connect_languages(page(content,item['title_en'],item['deck_en'],f'essays/{s["slug"]}/{item["slug"]}.html',conv,item['source_url'],(f'https://nondubito.net/essays/{s["slug"]}/',s['en']),publication_date=s['date']),s['slug'],item['slug'])
+    result = page(content,item['title_en'],item['deck_en'],f'essays/{s["slug"]}/{item["slug"]}.html',conv,item['source_url'],(f'https://nondubito.net/essays/{s["slug"]}/',s['en']),publication_date=s['date'])
+    if is_case:
+        schema_match = re.search(r'<script type="application/ld\+json">(.*?)</script>', result, re.S)
+        schema = json.loads(schema_match[1])
+        schema['citation'] = [r['url'] for r in item['references']]
+        result = result[:schema_match.start(1)] + json.dumps(schema, ensure_ascii=False).replace('</', '<\\/') + result[schema_match.end(1):]
+    return connect_languages(result,s['slug'],item['slug'])
 
 
 def standalone_article(s,item,conv):

@@ -127,6 +127,7 @@ def build() -> tuple[dict, dict[str, list[dict]]]:
                     ROOT / "essays" / "despotism",
                     ROOT / "essays" / "national-leaders",
                     ROOT / "essays" / "political-parties",
+                    ROOT / "essays" / "public-decisions",
                     ROOT / "essays" / "fairness",
                     ROOT / "essays" / "political-economy",
                     ROOT / "essays" / "political-economy" / "theory",
