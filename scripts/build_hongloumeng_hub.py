@@ -177,25 +177,25 @@ def render(*, include_first80=None, first80_date=None, include_traditional=None,
         first80_navigation = ''
         first80_section = ''
         if include_first80:
-            desc = text('《红楼梦》前八十回“大知校正庚辰版”中文正文、人物回顾、散文导读与研究论文；另列秦汉原创续写，目前可读第八十一至八十六回。', 'The first eighty chapters in the Chinese Dazhi Revised Gengchen Edition, character essays, reader essays and research. Han Qin’s original continuation is listed separately; chapters 81–86 are available.')
+            desc = text('《红楼梦》前八十回“大知续写庚辰版”中文正文、人物回顾、散文导读与研究论文；另列秦汉原创续写，目前可读第八十一至八十六回。', 'The first eighty chapters in the Chinese Dazhi Gengchen Continuation Edition, character essays, reader essays and research. Han Qin’s original continuation is listed separately; chapters 81–86 are available.')
             if include_ch087:
-                desc = text('《红楼梦》前八十回“大知校正庚辰版”正文、人物回顾、散文导读与研究论文；秦汉原创续写单列，第八十一至八十六回有八语版，第八十七回有简繁中文。',
-                            'The first eighty chapters in the Dazhi Revised Gengchen Edition, character essays, reader essays and research. Han Qin’s separate continuation reaches chapter 87: chapters 81–86 in eight languages and chapter 87 in Chinese.')
+                desc = text('《红楼梦》前八十回“大知续写庚辰版”正文、人物回顾、散文导读与研究论文；秦汉原创续写单列，第八十一至八十六回有八语版，第八十七回有简繁中文。',
+                            'The first eighty chapters in the Dazhi Gengchen Continuation Edition, character essays, reader essays and research. Han Qin’s separate continuation reaches chapter 87: chapters 81–86 in eight languages and chapter 87 in Chinese.')
             if has_ch087_translations:
-                desc = text('《红楼梦》前八十回“大知校正庚辰版”正文、人物回顾、散文导读与研究论文；秦汉原创续写单列，第八十一至八十七回均有八语版。',
-                            'The first eighty chapters in the Dazhi Revised Gengchen Edition, character essays, reader essays and research. Chapters 81–87 of Han Qin’s separate continuation are available in eight languages.')
+                desc = text('《红楼梦》前八十回“大知续写庚辰版”正文、人物回顾、散文导读与研究论文；秦汉原创续写单列，第八十一至八十七回均有八语版。',
+                            'The first eighty chapters in the Dazhi Gengchen Continuation Edition, character essays, reader essays and research. Chapters 81–87 of Han Qin’s separate continuation are available in eight languages.')
             if has_ch088_translations:
-                desc = text('《红楼梦》前八十回“大知校正庚辰版”正文、人物回顾、散文导读与研究论文；秦汉原创续写单列，第八十一至八十八回均有八语版。',
-                            'The first eighty chapters in the Dazhi Revised Gengchen Edition, character essays, reader essays and research. Chapters 81–88 of Han Qin’s separate continuation are available in eight languages.')
+                desc = text('《红楼梦》前八十回“大知续写庚辰版”正文、人物回顾、散文导读与研究论文；秦汉原创续写单列，第八十一至八十八回均有八语版。',
+                            'The first eighty chapters in the Dazhi Gengchen Continuation Edition, character essays, reader essays and research. Chapters 81–88 of Han Qin’s separate continuation are available in eight languages.')
             if has_ch089_translations:
                 desc = desc.replace('八十一至八十八', '八十一至八十九').replace('81–88', '81–89')
             if has_ch090_translations:
                 desc = desc.replace('八十一至八十九', '八十一至九十').replace('81–89', '81–90')
             elif ch090_date:
-                desc = text('《红楼梦》前八十回“大知校正庚辰版”正文、人物回顾、散文导读与研究论文；秦汉原创续写单列，第八十一至八十九回有八语版，第九十回先发布简体中文。',
-                            'The first eighty chapters in the Dazhi Revised Gengchen Edition, character essays, reader essays and research. Han Qin’s separate continuation is available in eight languages through chapter 89. Chapter 90 is available in Simplified Chinese.')
+                desc = text('《红楼梦》前八十回“大知续写庚辰版”正文、人物回顾、散文导读与研究论文；秦汉原创续写单列，第八十一至八十九回有八语版，第九十回先发布简体中文。',
+                            'The first eighty chapters in the Dazhi Gengchen Continuation Edition, character essays, reader essays and research. Han Qin’s separate continuation is available in eight languages through chapter 89. Chapter 90 is available in Simplified Chinese.')
             first80_navigation = a('#first80',t('前八十回正文','The first eighty chapters'))
-            first80_section = f'''<section id="first80"><p class="eyebrow">{t('原著阅读 · 前八十回','THE NOVEL · CHAPTERS 1–80')}</p><h2>{t('大知校正庚辰版','Dazhi Revised Gengchen Edition')}</h2><p>{t('这里阅读的是《红楼梦》前八十回原著正文，由秦汉校正整理；与第八十一回起的秦汉原创续写分开编排。', 'Read the first eighty chapters of Dream of the Red Chamber, edited by Han Qin. This edition of the original novel is separate from Han Qin’s new fiction beginning with chapter 81.')}</p><p class="edition-note">{t('本版目前仅提供简体中文正文；外语翻译尚未发布。繁体与英文专题入口中的下列链接均转至简体中文读页。', 'This reading edition is available in Simplified Chinese only. Translations are not yet published; the links below open the Chinese text.')}</p><div class="featured">{a(base+'classics/hongloumeng/index.html',t('前八十回 · 回目目录','Chapters 1–80 · Chinese contents'))}{a(base+'classics/hongloumeng/ch001.html',t('从第一回开始','Start chapter 1 · Chinese'))}{a(base+'classics/hongloumeng/edition.html',t('版本说明','About the edition'))}</div></section>'''
+            first80_section = f'''<section id="first80"><p class="eyebrow">{t('原著阅读 · 前八十回','THE NOVEL · CHAPTERS 1–80')}</p><h2>{t('大知续写庚辰版','Dazhi Gengchen Continuation Edition')}</h2><p>{t('这里阅读的是《红楼梦》前八十回原著正文，由秦汉校正整理；与第八十一回起的秦汉原创续写分开编排。', 'Read the first eighty chapters of Dream of the Red Chamber, edited by Han Qin. This edition of the original novel is separate from Han Qin’s new fiction beginning with chapter 81.')}</p><p class="edition-note">{t('本版目前仅提供简体中文正文；外语翻译尚未发布。繁体与英文专题入口中的下列链接均转至简体中文读页。', 'This reading edition is available in Simplified Chinese only. Translations are not yet published; the links below open the Chinese text.')}</p><div class="featured">{a(base+'classics/hongloumeng/index.html',t('前八十回 · 回目目录','Chapters 1–80 · Chinese contents'))}{a(base+'classics/hongloumeng/ch001.html',t('从第一回开始','Start chapter 1 · Chinese'))}{a(base+'classics/hongloumeng/edition.html',t('版本说明','About the edition'))}</div></section>'''
             if include_traditional:
                 old_note = t('本版目前仅提供简体中文正文；外语翻译尚未发布。繁体与英文专题入口中的下列链接均转至简体中文读页。', 'This reading edition is available in Simplified Chinese only. Translations are not yet published; the links below open the Chinese text.')
                 new_note = t('本版已有简体与繁体中文正文；外语翻译尚未发布。前八十回原著与第八十一回起的原创续写分别编排。', 'This reading edition is available in Simplified and Traditional Chinese. Foreign-language translations are not yet published. The original chapters 1–80 are separate from Han Qin’s continuation beginning with chapter 81.')

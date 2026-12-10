@@ -231,7 +231,7 @@ def render(reading, manifest, mode='draft', assets=None, bilingual=False):
         raise ValueError('Explicit draft or release mode required')
     draft = mode == 'draft'
     chapters = reading['chapters']
-    edition = reading['title']
+    edition = '大知续写庚辰版'
     pages = {}
     from hongloumeng_first80_copyedits import CHAPTERS, apply as apply_copyedits
     from hongloumeng_qiaojie_name import EDITS as NAME_EDITS, apply as apply_qiaojie_name
@@ -292,9 +292,9 @@ def render(reading, manifest, mode='draft', assets=None, bilingual=False):
         cards = ''.join(f'<li data-chapter="{c["number"]}" data-title="{E(c["title"])}"><a href="ch{c["number"]:03d}.html"><span class="chapter-index">{c["number"]:02d}</span><span>{E(c["title"])}</span></a></li>' for c in chapters[start-1:start+4])
         batches.append(f'<section class="chapter-batch" id="batch{(start-1)//5+1:02d}"><h2>第{start}至{start+4}回</h2><ol>{cards}</ol></section>')
     notice = '<p class="draft-notice">本地预览，尚未定稿。</p>' if draft else ''
-    intro = f'<header class="book-head"><p class="eyebrow">NON DUBITO · 中文古典阅读</p><p class="book-title">红楼梦</p><h1>{E(edition)}</h1><p class="deck">前八十回 · 中文正文</p>{notice}<div class="book-actions"><a class="primary-link" href="ch001.html">从第一回开始</a><a href="edition.html">版本说明</a></div></header><section class="catalog"><div class="catalog-head"><h2>八十回回目</h2><label>查找回目<input type="search" id="chapter-search" placeholder="回数或题名" autocomplete="off"></label></div><p id="search-status" class="edition-note" aria-live="polite">共八十回，按每五回分组。</p>' + ''.join(batches) + f'</section><section class="continuation"><h2>八十回以后</h2><p>秦汉原创第八十一至第一百一十回为当代续写，并非曹雪芹佚稿，与本版原著分别编排。</p><a href="{CONTINUATION}">秦汉原创续写目录</a></section>'
+    intro = f'<header class="book-head"><p class="eyebrow">NON DUBITO · 中文古典阅读</p><p class="book-title">红楼梦</p><h1>{E(edition)}</h1><p class="deck">前八十回 · 中文正文</p>{notice}<div class="book-actions"><a class="primary-link" href="ch001.html">从第一回开始</a><a href="edition.html">版本说明</a></div></header><section class="catalog"><div class="catalog-head"><h2>八十回回目</h2><label>查找回目<input type="search" id="chapter-search" placeholder="回数或题名" autocomplete="off"></label></div><p id="search-status" class="edition-note" aria-live="polite">共八十回，按每五回分组。</p>' + ''.join(batches) + f'</section><section class="continuation"><h2>八十回以后</h2><p>第八十一至第一百一十回为秦汉原创续写；前八十回含明确标注的文学补写与改写。</p><a href="{CONTINUATION}">秦汉原创续写目录</a></section>'
     pages['index.html'] = shell('红楼梦 · ' + edition, '红楼梦前八十回中文正文与回目目录。', intro, 'index.html', draft, edition)
-    edition_content = f'<header class="chapter-head"><p class="eyebrow">红楼梦 · 前八十回</p><h1>版本说明</h1></header><section class="editorial"><h2>{E(edition)}</h2><p>曹雪芹原著，秦汉整理校订。本版据指定的汇校底本，以可读性为目标，尽量保留原作语言风味；必要修补是本版的编辑选择，不宣称复原唯一古本。</p><p>“大知校正庚辰版”为本版名称。底本含甲戌、庚辰等来源的材料，不是庚辰原抄本的逐字复刻。本版不收批注与其他回前题诗；第一回开卷自述后的八句诗为唯一例外，按作者决定保留。第十九回回末联去版本标签与重复引语后保留原联文。第四、九回的异本尾联依作者决定删除。叙事中的诗词曲文照常保留。</p>{notice}<h2>原著与续写</h2><p>前八十回与秦汉原创第八十一至第一百一十回分别编排。后者为当代续写，并非曹雪芹佚稿。</p></section>'
+    edition_content = f'<header class="chapter-head"><p class="eyebrow">红楼梦 · 前八十回</p><h1>版本说明</h1></header><section class="editorial"><h2>{E(edition)}</h2><p>曹雪芹原著，秦汉整理校订。本版据指定的汇校底本，以可读性为目标，尽量保留原作语言风味；必要修补是本版的编辑选择，不宣称复原唯一古本。</p><p>“大知续写庚辰版”为本版名称。底本含甲戌、庚辰等来源的材料，不是庚辰原抄本的逐字复刻。本版不收批注与其他回前题诗；第一回开卷自述后的八句诗为唯一例外，按作者决定保留。第十九回回末联去版本标签与重复引语后保留原联文。第四、九回的异本尾联依作者决定删除。叙事中的诗词曲文照常保留。</p>{notice}<h2>原著与续写</h2><p>前八十回与秦汉原创第八十一至第一百一十回分别编排。后者为当代续写，并非曹雪芹佚稿。</p></section>'
     pages['edition.html'] = shell('版本说明 · ' + edition, '红楼梦前八十回版本及原著与原创续写的边界。', edition_content, 'edition.html', draft, edition)
     if not draft:
         from hongloumeng_chapter_headings import apply_pages as apply_chapter_headings

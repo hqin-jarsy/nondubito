@@ -15,7 +15,7 @@ from web_analytics import tracked_html
 
 E = html.escape
 TITLE = 'Dream of the Red Chamber'
-EDITION = 'Dazhi Revised Gengchen Edition · English'
+EDITION = 'Dazhi Gengchen Continuation Edition · English'
 BASE = '/classics/hongloumeng/'
 ORIGIN = 'https://nondubito.net'
 CONTINUATION = '/originals/hongloumeng/en/ch081.html'
@@ -204,7 +204,7 @@ def shell(title, content, filename, preview):
         metadata = re.sub(r'<link\b[^>]*hreflang="[^"]*"[^>]*>', '', metadata) + alternatives(filename)
     badge = '<p class="draft-notice">Private rendering preview. Not a published edition.</p>' if preview else ''
     return f'''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{E(title)} — Non Dubito</title><meta name="description" content="An independent English translation of chapters 1–80 of Dream of the Red Chamber, from the Dazhi Revised Gengchen Edition.">{metadata}<link rel="stylesheet" href="reader.css"><script defer src="reader.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="/">Non <span>Dubito</span></a><nav aria-label="Reading"><a href="index.html">Contents</a><a href="edition.html">About this edition</a></nav>{languages(filename)}</header><main id="main" tabindex="-1">{badge}{content}</main><footer>{E(EDITION)} · Cao Xueqin’s novel, edited by Han Qin.<br>Independent English translation. <a href="edition.html">Source and translation</a></footer></body></html>'''
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{E(title)} — Non Dubito</title><meta name="description" content="An independent English translation of chapters 1–80 of Dream of the Red Chamber, from the Dazhi Gengchen Continuation Edition.">{metadata}<link rel="stylesheet" href="reader.css"><script defer src="reader.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="/">Non <span>Dubito</span></a><nav aria-label="Reading"><a href="index.html">Contents</a><a href="edition.html">About this edition</a></nav>{languages(filename)}</header><main id="main" tabindex="-1">{badge}{content}</main><footer>{E(EDITION)} · Cao Xueqin’s novel, edited by Han Qin.<br>Independent English translation. <a href="edition.html">Source and translation</a></footer></body></html>'''
 
 
 def render(chapters, *, preview=True):

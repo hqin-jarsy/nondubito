@@ -40,7 +40,7 @@ class JapaneseReaderTests(unittest.TestCase):
             raw = path.read_text()
             for word in ('sourceText', 'sourceSha256', 'sourceSegments', 'private-review', '/Users/'):
                 self.assertNotIn(word, raw)
-            self.assertIn('大知校訂庚辰本', raw)
+            self.assertIn('大知続作庚辰版', raw)
 
     def test_hand_edit_survives_old_build_command_and_discovery_gate(self):
         with tempfile.TemporaryDirectory() as directory:

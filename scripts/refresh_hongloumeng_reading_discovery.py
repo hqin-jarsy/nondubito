@@ -207,7 +207,7 @@ def publication_update(published, *, traditional=False):
     date.fromisoformat(published)
     update = {'id': UPDATE_ID, 'date': published, 'kind': 'new', 'domain': 'literature',
             'url': PREFIX+'index.html', 'languages': ['zh'],
-            'title': {'zh': '红楼梦前八十回：大知校正庚辰版', 'zh-hant': '紅樓夢前八十回：大知校正庚辰版',
+            'title': {'zh': '红楼梦前八十回：大知续写庚辰版', 'zh-hant': '紅樓夢前八十回：大知續寫庚辰版',
                       'en': 'Dream of the Red Chamber: The First Eighty Chapters in Chinese'},
             'summary': {
                 'zh': '前八十回中文正文已整理成独立读页，按回阅读与检索，保留正文诗词的分行。秦汉校正整理的原著与其第八十一回起的原创续写分别编排；本版外语翻译尚未发布。',
@@ -274,9 +274,9 @@ def english_publication_update(published):
             'url': ENGLISH_PREFIX+'index.html', 'languages': ['en'],
             'title': {'en': 'Dream of the Red Chamber: Chapters 1–80 in English',
                       'zh': '红楼梦前八十回：独立英文译本', 'zh-hant': '紅樓夢前八十回：獨立英文譯本'},
-            'summary': {'en': 'The Dazhi Revised Gengchen Edition now has an independent English translation, with verse lineation and separate translator notes. Cao Xueqin’s novel and Han Qin’s original continuation are presented separately.',
-                        'zh': '大知校正庚辰版前八十回独立英文译本，保留诗词分行与独立标示的译者注。曹雪芹原著与秦汉原创续写分别编排。',
-                        'zh-hant': '大知校正庚辰版前八十回獨立英文譯本，保留詩詞分行與獨立標示的譯者注。曹雪芹原著與秦漢原創續寫分別編排。'}}
+            'summary': {'en': 'The Dazhi Gengchen Continuation Edition now has an independent English translation, with verse lineation and separate translator notes. Cao Xueqin’s novel and Han Qin’s original continuation are presented separately.',
+                        'zh': '大知续写庚辰版前八十回独立英文译本，保留诗词分行与独立标示的译者注。曹雪芹原著与秦汉原创续写分别编排。',
+                        'zh-hant': '大知續寫庚辰版前八十回獨立英文譯本，保留詩詞分行與獨立標示的譯者注。曹雪芹原著與秦漢原創續寫分別編排。'}}
 
 
 def english_latest_card(update):
@@ -336,14 +336,14 @@ def replace_project_card(source, href, *, traditional=False, english=False, ch08
     match = matches[0]
     card = match[0]
     texts = {
-        'zh': '前八十回“大知校正庚辰版”现有简体中文正文；另有人物回顾、散文导读和研究论文。秦汉原创续写单独编排，第八十一至八十六回已有八语全文，第八十七回已发布简繁中文，第八十八回起尚未公开。',
-        'en': 'Read the first eighty chapters in the Chinese Dazhi Revised Gengchen Edition, alongside character essays, reader essays and research. Han Qin’s original continuation is separate: chapters 81–86 are available in eight languages, chapter 87 in Chinese only, and chapters 88–110 remain unpublished.'}
+        'zh': '前八十回“大知续写庚辰版”现有简体中文正文；另有人物回顾、散文导读和研究论文。秦汉原创续写单独编排，第八十一至八十六回已有八语全文，第八十七回已发布简繁中文，第八十八回起尚未公开。',
+        'en': 'Read the first eighty chapters in the Chinese Dazhi Gengchen Continuation Edition, alongside character essays, reader essays and research. Han Qin’s original continuation is separate: chapters 81–86 are available in eight languages, chapter 87 in Chinese only, and chapters 88–110 remain unpublished.'}
     if traditional:
         texts['zh'] = texts['zh'].replace('现有简体中文正文', '现有简体与繁体中文正文')
         texts['en'] = texts['en'].replace('in the Chinese Dazhi', 'in the Simplified and Traditional Chinese Dazhi')
     if english:
         texts['zh'] = texts['zh'].replace('现有简体与繁体中文正文', '现有简体、繁体中文及独立英文译本').replace('现有简体中文正文', '现有简体、繁体中文及独立英文译本')
-        texts['en'] = 'Read the first eighty chapters of the Dazhi Revised Gengchen Edition in Chinese and independent English translation, alongside character essays, reader essays and research. Han Qin’s original continuation is separate: chapters 81–86 are available in eight languages, chapter 87 in Chinese only, and chapters 88–110 remain unpublished.'
+        texts['en'] = 'Read the first eighty chapters of the Dazhi Gengchen Continuation Edition in Chinese and independent English translation, alongside character essays, reader essays and research. Han Qin’s original continuation is separate: chapters 81–86 are available in eight languages, chapter 87 in Chinese only, and chapters 88–110 remain unpublished.'
     if ch087_multilingual:
         texts['zh'] = texts['zh'].replace(
             '第八十一至八十六回已有八语全文，第八十七回已发布简繁中文，第八十八回起尚未公开。',
