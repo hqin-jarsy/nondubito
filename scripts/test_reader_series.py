@@ -7,7 +7,7 @@ import re
 import unittest
 import xml.etree.ElementTree as ET
 from urllib.parse import unquote,urlsplit
-from build_reader_series import ROOT,registry,load_items,render,ReaderTraditionalConverter,multilingual,library_card,validate_case_records
+from build_reader_series import ROOT,registry,load_items,render,ReaderTraditionalConverter,multilingual,library_card,validate_case_records,reading_note,loc
 from build_content_registry import scan_page
 from test_language_writing import Tags
 from update_sae_navigation import CARD,library_block
@@ -16,6 +16,36 @@ from reader_supplements import is_standalone,parent_spec,parent_discovery_paths,
 
 
 class ReaderSeriesPublication(unittest.TestCase):
+    def test_case_extension_preservation(self):
+        converter = ReaderTraditionalConverter()
+        try:
+            for s in registry():
+                if s.get('source_kind') != 'case-records':
+                    continue
+                receipt = json.loads((ROOT/f'data/{s["slug"]}/publication.json').read_text())
+                for extension in receipt.get('extensions',[]):
+                    for slug,expected in extension['preserved_bodies'].items():
+                        item = json.loads((ROOT/f'data/{s["slug"]}/{slug}.json').read_text())
+                        for language,digest in expected.items():
+                            self.assertEqual(hashlib.sha256(json.dumps(item['body_'+language],ensure_ascii=False).encode()).hexdigest(),digest)
+                        for language,note in extension['preserved_notes'].items():
+                            self.assertEqual(item['note_'+language],note)
+                        note = reading_note(s,converter,item)
+                        self.assertIn(loc(item['note_en'],item['note_zh'],converter,'p'),note)
+                    group = next(g for g in s['reading_groups'] if g['id']==extension['id'])
+                    self.assertEqual(group['episodes'],extension['episodes'])
+                    notes = []
+                    for n in extension['episodes']:
+                        item = json.loads((ROOT/f'data/{s["slug"]}/ep{n:02}.json').read_text())
+                        self.assertIn(loc(item['note_en'],item['note_zh'],converter,'p'),reading_note(s,converter,item))
+                        notes.append(item['note_en'])
+                    self.assertTrue(all(n != extension['preserved_notes']['en'] for n in notes))
+                # The collection note must not replace an existing group's
+                # dated source note; the landing keeps its own general note.
+                self.assertIn(loc(s['note_en'],s['note_zh'],converter,'p'),reading_note(s,converter))
+        finally:
+            converter.close()
+
     def test_case_record_provenance(self):
         for s in registry():
             if s.get('source_kind') != 'case-records':

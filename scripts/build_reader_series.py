@@ -143,7 +143,10 @@ def related(s,conv):
 
 
 def reading_note(s,conv,item=None):
-    note = loc(s['note_en'],s['note_zh'],conv,'p')
+    # An ongoing case collection has different records and time cutoffs for
+    # each group. Preserve the earlier articles' notes when the landing grows.
+    note_source = item or {}
+    note = loc(note_source.get('note_en',s['note_en']),note_source.get('note_zh',s['note_zh']),conv,'p')
     if s.get('source_kind') == 'case-records':
         if item:
             note += '<ol class="case-records">' + ''.join(
