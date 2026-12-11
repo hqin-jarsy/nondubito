@@ -75,6 +75,9 @@ def metadata(text,title,deck):
  text=re.sub(r'(<meta (?:name="description"|property="og:description") content=")[^"]*(")',lambda m:m[1]+html.escape(deck,quote=True)+m[2],text)
  return re.sub(r'(<meta property="og:title" content=")[^"]*(")',lambda m:m[1]+esc+m[2],text)
 
+from seo_index_scope import robots_scoped_html
+
+@robots_scoped_html
 @tracked_html
 def render(preview=False):
  items={(l,s):load(l,s) for l in LANGS+('zh-Hant',) for s in SLUGS} if preview else reviewed();out={}

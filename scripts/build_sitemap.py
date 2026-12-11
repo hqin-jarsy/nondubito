@@ -15,6 +15,7 @@ from urllib.parse import urlsplit
 
 from normalize_canonicals import local_target, normalized_url
 from hongloumeng_discovery_scope import excluded_file as excluded_hongloumeng_file, excluded_url as excluded_hongloumeng_url
+from seo_index_scope import INTERNAL_ROOTS, should_noindex_relpath, should_noindex_url
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -132,13 +133,14 @@ def build() -> tuple[str, list[str], int]:
     candidates: set[str] = set()
     ignored_external = 0
     for page in sorted(ROOT.rglob("*.html")):
-        if ".git" in page.parts:
+        rel = page.relative_to(ROOT)
+        if any(p.startswith(".") for p in rel.parts) or rel.parts[0] in INTERNAL_ROOTS:
             continue
-        if excluded_hongloumeng_file(ROOT, page):
+        if excluded_hongloumeng_file(ROOT, page) or should_noindex_relpath(rel, ROOT):
             continue
         metadata = parse_page(page)
         parsed_pages[page.resolve()] = metadata
-        if "noindex" in metadata.robots or not metadata.canonical:
+        if "noindex" in metadata.robots or not metadata.canonical or should_noindex_url(metadata.canonical, ROOT):
             continue
         if not metadata.canonical.startswith(SITE_ORIGIN + "/"):
             ignored_external += 1

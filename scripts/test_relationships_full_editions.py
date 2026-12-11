@@ -81,10 +81,13 @@ class RelationshipsFull(unittest.TestCase):
    def entries(root):return {node.find(ns+'loc').text:node.find(ns+'lastmod').text for node in root}
    original=entries(discovery.ET.parse(b.ROOT/'sitemap.xml').getroot())
    result=entries(discovery.ET.fromstring(outputs[b.ROOT/'sitemap.xml']))
-   canonical=discovery.parse_page(path).canonical
+   meta=discovery.parse_page(path);canonical=meta.canonical
    if path.name=='index.html':self.assertTrue(canonical.endswith('/'),canonical)
    self.assertEqual({k:v for k,v in original.items() if k!=canonical},{k:v for k,v in result.items() if k!=canonical})
-   self.assertEqual(result[canonical],max(original.get(canonical,discovery.PUBLICATION_DATE),discovery.PUBLICATION_DATE))
+   if 'noindex' in meta.robots:
+    self.assertNotIn(canonical,result)
+   else:
+    self.assertEqual(result[canonical],max(original.get(canonical,discovery.PUBLICATION_DATE),discovery.PUBLICATION_DATE))
  def test_in_memory_all_language_shells(self):
   slug=b.slugs()[0];s=b.source(slug)
   # Synthetic fixture explicitly copied from source: checks renderer only.

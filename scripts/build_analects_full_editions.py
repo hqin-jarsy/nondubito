@@ -161,6 +161,8 @@ def render(languages=FOREIGN):
         if lang == 'en':
             text = text.replace('</head>', '<script src="full-edition.js?v=20261108" defer></script></head>', 1)
         outputs[SERIES / rel] = text
+    from seo_index_scope import apply_robots_policy
+    outputs = {path: apply_robots_policy(path, text, ROOT) for path, text in outputs.items()}
     previous_path = DATA / 'last-build.json'
     previous = read_json(previous_path) if previous_path.exists() else {}
     for path, text in outputs.items():

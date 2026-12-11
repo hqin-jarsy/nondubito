@@ -154,8 +154,11 @@ class MathematicsTests(unittest.TestCase):
         urls={n.text for n in ET.parse(build.ROOT/'sitemap.xml').iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')}
         actual={u for u in urls if u.startswith(build.BASE)}
         expected_urls={build.BASE}|{build.BASE+f'ep{i:02d}.html' for i in range(1,26)}
+        from seo_index_scope import PRUNED_LANGUAGES
         if expanded:
-            for lang in ('de','fr','es','ja','ko'):expected_urls|={build.BASE+lang+'/'}|{build.BASE+lang+f'/ep{i:02d}.html' for i in range(1,26)}
+            for lang in ('de','fr','es','ja','ko'):
+                if lang not in PRUNED_LANGUAGES:
+                    expected_urls|={build.BASE+lang+'/'}|{build.BASE+lang+f'/ep{i:02d}.html' for i in range(1,26)}
         self.assertEqual(actual,expected_urls)
         source=(build.TARGET/'index.html').read_text()
         self.assertNotIn('class="math-card pending"',source)

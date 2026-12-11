@@ -169,13 +169,18 @@ class InterstateLanguages(unittest.TestCase):
         self.assertEqual(sum(u['id'] == '2026-11-03-interstate-eight-languages' for u in updates), 1)
         original = [u for u in updates if u['url'] == 'essays/interstate/index.html' and u['id'] != '2026-11-03-interstate-eight-languages']
         self.assertTrue(original)
+        from seo_index_scope import should_noindex_url
         sitemap = (ROOT/'sitemap.xml').read_text()
         for language in profile('interstate')['languages']:
             records = json.loads((ROOT/'data/search'/(language+'.json')).read_text())['records']
             for slug in profile('interstate')['slugs']:
                 url = f'essays/interstate/{language}/{slug}.html'
                 self.assertEqual(sum(r['u'] == url for r in records), 1)
-                self.assertIn('https://nondubito.net/'+url, sitemap)
+                full_url = 'https://nondubito.net/'+url
+                if should_noindex_url(full_url):
+                    self.assertNotIn(full_url, sitemap)
+                else:
+                    self.assertIn(full_url, sitemap)
 
 
 if __name__ == '__main__':

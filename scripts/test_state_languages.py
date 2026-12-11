@@ -225,6 +225,7 @@ class StateLanguages(unittest.TestCase):
         updates = json.loads((ROOT/'data/site-updates.json').read_text())['updates']
         for original in ['2026-10-25-state-series', '2026-10-29-state-reversal']:
             self.assertEqual(sum(u['id'] == original for u in updates), 1)
+        from seo_index_scope import should_noindex_url
         sitemap = (ROOT/'sitemap.xml').read_text()
         for series in SERIES:
             spec = profile(series)
@@ -235,7 +236,11 @@ class StateLanguages(unittest.TestCase):
                 for slug in spec['slugs']:
                     url = spec['directory']+'/'+language+'/'+slug+'.html'
                     self.assertEqual(sum(r['u'] == url for r in records), 1)
-                    self.assertIn('https://nondubito.net/'+url, sitemap)
+                    full_url = 'https://nondubito.net/'+url
+                    if should_noindex_url(full_url):
+                        self.assertNotIn(full_url, sitemap)
+                    else:
+                        self.assertIn(full_url, sitemap)
 
 
 if __name__ == '__main__':

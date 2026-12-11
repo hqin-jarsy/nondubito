@@ -14,6 +14,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from web_analytics import tracked_html
+from seo_index_scope import apply_robots_policy
 from clustered_language_indexes import grouped_index, validate_groups
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -721,7 +722,7 @@ def render(series):
             place=('<p class="lw-meta st-history-place">'+E(article['place'])+'</p>') if spec.get('historical_places') else ''
             content = f'<nav class="lw-crumb"><a href="index.html">← {E(title["title"])}</a></nav><article class="lw-article"><div class="lw-head"><p class="lw-kicker">{E(kicker)}</p><h1{heading_style}>{E(article["title"])}</h1>{place}{deck}<p class="lw-meta">Han Qin · <time datetime="{spec["date"]}">{spec["date"]}</time></p>{notice}</div><div class="essay-body lw-prose" lang="{language}">{body}</div>{optional_book_aside(spec,data,article)}{closing_invitation(spec,data,article)}{theory_companions(spec,data,article)}{case_theory_route(spec,data,article)}{sources(spec,data,article)}<nav class="lw-series-nav">'+''.join(nav)+'</nav>'+related(spec,data)+'</article>'
             pages[target/(article['slug']+'.html')] = document(spec, data, article['slug'], content, article)
-    return pages
+    return {path: apply_robots_policy(path, text, ROOT) for path, text in pages.items()}
 
 
 def main():

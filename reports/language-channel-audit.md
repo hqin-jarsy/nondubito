@@ -7,31 +7,31 @@ language channels. English and Simplified Chinese share the root home.
 
 | Channel | Metadata | Guide cards | Preserved search routes | Local links | Status |
 | --- | --- | ---: | ---: | ---: | --- |
-| `zh-hant` | ok | 4 | 2 | 158 | OK |
-| `ja` | ok | 4 | 2 | 135 | OK |
-| `fr` | ok | 4 | 2 | 123 | OK |
-| `de` | ok | 4 | 2 | 123 | OK |
-| `es` | ok | 4 | 2 | 122 | OK |
-| `ko` | ok | 4 | 2 | 122 | OK |
+| `zh-hant` | ok | 4 | 2 | 161 | OK |
+| `ja` | ok | 4 | 2 | 227 | OK |
+| `fr` | ok | 4 | 2 | 215 | OK |
+| `de` | ok | 4 | 2 | 215 | OK |
+| `es` | ok | 4 | 2 | 214 | OK |
+| `ko` | ok | 4 | 2 | 214 | OK |
 
 ## Search indexes
 
 | Language | Records |
 | --- | ---: |
-| `de` | 1,317 |
-| `en` | 3,090 |
-| `es` | 1,316 |
-| `fr` | 1,317 |
-| `ja` | 1,329 |
-| `ko` | 1,316 |
-| `zh-Hans` | 3,093 |
-| `zh-Hant` | 2,578 |
+| `de` | 2,469 |
+| `en` | 3,936 |
+| `es` | 2,468 |
+| `fr` | 2,469 |
+| `ja` | 2,481 |
+| `ko` | 2,468 |
+| `zh-Hans` | 4,030 |
+| `zh-Hant` | 3,525 |
 
 ## Public discovery surface
 
 - Core pages with verified canonical URLs: 7
-- Sitemap entries: 9,690
-- Unique sitemap entries: 9,690
+- Sitemap entries: 6,944
+- Unique sitemap entries: 6,944
 - Duplicate sitemap entries: 0
 - Missing local sitemap targets: 0
 

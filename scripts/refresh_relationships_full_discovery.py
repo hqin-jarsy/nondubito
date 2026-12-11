@@ -40,11 +40,13 @@ def outputs(date=None):
  entries={u.find(ns+'loc').text:u.find(ns+'lastmod').text for u in ET.parse(path).getroot()}
  before=dict(entries);canonical_scope=set()
  for p in paths:
-  canonical=parse_page(p).canonical
+  meta=parse_page(p);canonical=meta.canonical
   file_url='https://nondubito.net/'+p.relative_to(full.ROOT).as_posix()
   allowed={file_url,file_url.removesuffix('index.html')} if p.name=='index.html' else {file_url}
   assert canonical in allowed,('Canonical does not match scoped page',p,canonical)
   canonical_scope.add(canonical)
+  if 'noindex' in meta.robots:
+   entries.pop(canonical,None);continue
   entries[canonical]=max(entries.get(canonical,date),date)
  assert {k:v for k,v in before.items() if k not in canonical_scope}=={k:v for k,v in entries.items() if k not in canonical_scope},'Unrelated sitemap entry changed'
  result[path]=sitemap_xml(sorted(entries.items(),key=lambda x:(x[0]!='https://nondubito.net/',x[0])))

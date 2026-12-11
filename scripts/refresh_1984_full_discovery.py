@@ -27,8 +27,10 @@ def outputs():
  path=full.ROOT/'sitemap.xml';ns='{http://www.sitemaps.org/schemas/sitemap/0.9}'
  entries={u.find(ns+'loc').text:u.find(ns+'lastmod').text for u in ET.parse(path).getroot()}
  for p in paths:
-  canonical=parse_page(p).canonical
+  meta=parse_page(p);canonical=meta.canonical
   assert canonical.startswith('https://nondubito.net/essays/literature/nineteen-eighty-four/')
+  if 'noindex' in meta.robots:
+   entries.pop(canonical,None);continue
   entries[canonical]=max(entries.get(canonical,DATE),DATE)
  result[path]=sitemap_xml(sorted(entries.items(),key=lambda x:(x[0]!='https://nondubito.net/',x[0])))
  return result

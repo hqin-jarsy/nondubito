@@ -160,6 +160,8 @@ def render(guard=True):
      return m[1]+inner+m[3]
     text=re.sub(pattern,link,text,flags=re.S)
   text=text.replace('</head>',STYLE+'\n</head>',1)
+  from seo_index_scope import apply_robots_policy
+  text=apply_robots_policy(p,text,ROOT)
   if guard:protect(p,text)
   result[p]=text
  # Keep dictionary snapshots frozen unless an exact approved dictionary exists.

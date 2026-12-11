@@ -17,6 +17,7 @@ from pathlib import Path
 from build_content_registry import attr_value, clean_text, scan_page
 from web_analytics import COLLISION_NAME
 from hongloumeng_discovery_scope import excluded_file as excluded_hongloumeng_file
+from seo_index_scope import should_noindex_relpath
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -97,7 +98,13 @@ def build() -> tuple[dict, dict[str, list[dict]]]:
         if len(relative.parts) == 1 and relative.name in EXCLUDED_FILES:
             continue
         source = path.read_text(encoding="utf-8", errors="replace")
-        if is_redirect(source) or re.search(r'<meta\b[^>]*name=["\']robots["\'][^>]*noindex', source, flags=re.I):
+        if is_redirect(source) or (
+            re.search(r'<meta\b[^>]*name=["\']robots["\'][^>]*noindex', source, flags=re.I)
+            and (
+                not should_noindex_relpath(path, ROOT)
+                or re.search(r'<meta\b[^>]*name=["\']robots["\'][^>]*nofollow', source, flags=re.I)
+            )
+        ):
             skipped_redirects += 1
             continue
         page = scan_page(ROOT, path)

@@ -61,9 +61,15 @@ class Analytics(unittest.TestCase):
 
     def test_frozen_editorial_receipt_allows_only_the_recorded_script_addition(self):
         from web_analytics import ROOT
+        from seo_index_scope import ROBOTS_NOINDEX_TAG, should_noindex_relpath
         receipt = json.loads((ROOT / 'data/daodejing-full/analytics-review-2026-10-18.json').read_text())
         for name, record in receipt['page_edits'].items():
-            new = (ROOT / name).read_bytes()
+            raw = (ROOT / name).read_bytes()
+            if should_noindex_relpath(name, ROOT):
+                self.assertEqual(raw.count(ROBOTS_NOINDEX_TAG.encode()), 1)
+                new = raw.replace(ROBOTS_NOINDEX_TAG.encode(), b'', 1)
+            else:
+                new = raw
             self.assertEqual(new.count(SNIPPET.encode()), 1)
             old = new.replace(SNIPPET.encode(), b'', 1)
             self.assertEqual(hashlib.sha256(old).hexdigest(), record['before_sha256'])

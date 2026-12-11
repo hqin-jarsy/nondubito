@@ -48,8 +48,12 @@ def render(slug):
     ns = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
     entries = {u.find(ns+'loc').text:u.find(ns+'lastmod').text for u in ET.parse(sitemap).getroot()}
     for path in paths+[ROOT/'latest.html']:
-        canonical = parse_page(path).canonical
+        meta = parse_page(path)
+        canonical = meta.canonical
         assert canonical.startswith('https://nondubito.net/')
+        if 'noindex' in meta.robots:
+            entries.pop(canonical,None)
+            continue
         entries[canonical]=max(entries.get(canonical,date),date)
     outputs[sitemap]=sitemap_xml(list(entries.items()))
     return outputs

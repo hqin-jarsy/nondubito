@@ -5,6 +5,7 @@ import argparse, hashlib, html, json, re
 from pathlib import Path
 import markdown
 from web_analytics import tracked_html
+from seo_index_scope import apply_robots_policy
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/'data/math-history-full'
 SERIES=ROOT/'essays/math-history'
@@ -121,6 +122,7 @@ def render(primary=None,guard=True):
             content=f'<article class="math-article"><nav class="math-breadcrumbs" aria-label="{esc(ui["contents"])}"><a href="index.html">{esc(ui["series_title"])}</a></nav><section class="math-head"><p class="math-kicker">{esc(ui["subject"])} · {i:02d} / 25</p><h1>{esc(d["title"])}</h1><p class="math-deck math-search-deck">{esc(d["deck"])}</p><p class="math-meta">{esc(ui["edition"])}</p></section><details class="math-toc"><summary>{esc(ui["toc"])}</summary><ol>{toc}</ol></details><div class="math-prose" lang="{lang}">{d["body"]}</div><nav class="math-series-nav" aria-label="{esc(ui["contents"])}">'+''.join(links)+'</nav></article>'
             result[SERIES/lang/f'ep{i:02d}.html']=foreign_page(lang,f'ep{i:02d}.html',d,ui,content)
     assert len(result)==156, "Full release requires 156 pages / 208 language views"
+    result={p:apply_robots_policy(p,s,ROOT) for p,s in result.items()}
     if guard:
         for p,s in result.items():protect(p,s)
     return result

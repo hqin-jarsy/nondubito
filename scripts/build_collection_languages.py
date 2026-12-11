@@ -244,7 +244,8 @@ def render(spec: dict[str, object]) -> dict[Path, str]:
     if spec['id'] == 'the-wire':
         from build_wire_full_editions import upgrade_outputs as upgrade_wire_full_editions
         upgrade_wire_full_editions(outputs)
-    return outputs
+    from seo_index_scope import apply_robots_policy
+    return {path: apply_robots_policy(path, text, ROOT) for path, text in outputs.items()}
 
 
 def hub_card(spec: dict[str, object], lang: str) -> str:

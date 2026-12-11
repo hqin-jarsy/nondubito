@@ -41,7 +41,9 @@ def render():
     entries={u.find(ns+'loc').text:u.find(ns+'lastmod').text for u in ET.parse(p).getroot()}
     for page in paths+[ROOT/'latest.html',ROOT/'index.html']:
         if page.suffix!='.html':continue
-        canonical=parse_page(page).canonical;assert canonical.startswith('https://nondubito.net/')
+        meta=parse_page(page);canonical=meta.canonical;assert canonical.startswith('https://nondubito.net/')
+        if 'noindex' in meta.robots:
+            entries.pop(canonical,None);continue
         if any('/'+slug+'/' in canonical for slug in targeted.SLUGS) or page.parent.name in LANGS and page.name=='index.html' and page.parent.parent in (ROOT/'essays',ROOT/'essays/film') or page in [ROOT/'essays/film/index.html',ROOT/'latest.html',ROOT/'index.html']:
             entries[canonical]=max(entries.get(canonical,targeted.DATE),targeted.DATE)
         elif canonical not in entries:entries[canonical]=DATE

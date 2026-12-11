@@ -66,9 +66,13 @@ class LocalizedReaderEditions(unittest.TestCase):
                         text = path.read_text()
                         doc = Document(text)
                         tags = Tags(text).items
+                        from seo_index_scope import should_noindex_url
                         canon = 'https://nondubito.net/'+path.relative_to(ROOT).as_posix().removesuffix('index.html')
                         self.assertEqual([a['href'] for t,a in tags if a.get('rel')=='canonical'],[canon])
-                        self.assertIn(canon,self.sitemap)
+                        if should_noindex_url(canon):
+                            self.assertNotIn(canon,self.sitemap)
+                        else:
+                            self.assertIn(canon,self.sitemap)
                         self.assertEqual(set(a['hreflang'] for t,a in tags if a.get('rel')=='alternate'),
                                          {'x-default','en','zh-Hans','zh-Hant',*LOCALES})
                         for mode in ('en','zh','zh-hant'):

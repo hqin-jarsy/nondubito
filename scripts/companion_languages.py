@@ -24,10 +24,11 @@ def route_snapshot(series):
     spec=profile(series)
     directory=ROOT/spec['directory']
     result={'old_native_files':{},'index_entries':{},'primary_sources':{}}
+    from seo_index_scope import ROBOTS_NOINDEX_TAG
     for lang in spec['languages']:
         for path in sorted((directory/lang).glob('*.html')):
             if path.stem in ['index',*spec['slugs']]:continue
-            text=path.read_text()
+            text=path.read_text().replace(ROBOTS_NOINDEX_TAG,'',1)
             if series=='method-companion' and path.stem in ('00','viii'):
                 text=re.sub(r'<nav class="method-nav">.*?</nav>','',text,flags=re.S)
             result['old_native_files'][str(path.relative_to(ROOT))]=hashlib.sha256(text.encode()).hexdigest()

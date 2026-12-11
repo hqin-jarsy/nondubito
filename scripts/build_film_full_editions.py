@@ -10,6 +10,7 @@ from urllib.parse import urlsplit
 import markdown
 from import_film_full_editions import ROOT, DATA, LANGS
 from web_analytics import tracked_html
+from seo_index_scope import apply_robots_policy
 import film_targeted_editions as targeted
 
 DATE='2026-10-07'
@@ -189,7 +190,7 @@ def outputs():
         for lang in LANGS:
             hub=ROOT/'essays/film'/lang/'index.html'
             out[hub]=native_hub(hub,lang,extra,source=out[hub])
-    return out
+    return {path: apply_robots_policy(path, text, ROOT) for path, text in out.items()}
 
 if __name__=='__main__':
     a=argparse.ArgumentParser();a.add_argument('--check',action='store_true');args=a.parse_args()

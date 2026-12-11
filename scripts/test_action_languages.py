@@ -143,13 +143,18 @@ class ActionLanguages(unittest.TestCase):
                 self.assertTrue(target.is_file(),(path,value))
 
     def test_all_new_articles_are_discoverable_without_duplicate_original_updates(self):
+        from seo_index_scope import should_noindex_url
         sitemap=(ROOT/'sitemap.xml').read_text()
         for language in self.spec['languages']:
             records=json.loads((ROOT/'data/search'/(language+'.json')).read_text())['records']
             for slug in self.spec['slugs']:
                 url=self.spec['directory']+'/'+language+'/'+slug+'.html'
                 self.assertEqual(sum(r['u']==url for r in records),1,url)
-                self.assertIn('https://nondubito.net/'+url,sitemap)
+                full_url='https://nondubito.net/'+url
+                if should_noindex_url(full_url):
+                    self.assertNotIn(full_url,sitemap)
+                else:
+                    self.assertIn(full_url,sitemap)
             self.assertIn('../action/'+language+'/index.html',(ROOT/'essays'/language/'index.html').read_text())
         updates=json.loads((ROOT/'data/site-updates.json').read_text())['updates']
         self.assertEqual(sum(u['id']=='2026-11-03-action-eight-languages' for u in updates),1)

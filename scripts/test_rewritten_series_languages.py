@@ -68,10 +68,15 @@ class RewrittenSeriesLanguages(unittest.TestCase):
             for lang in spec['languages']:
                 records=json.loads((ROOT/f'data/search/{lang}.json').read_text())['records']
                 urls={r['u'] for r in records}
+                from seo_index_scope import should_noindex_url
                 for slug in ['index',*spec['slugs']]:
                     path=spec['directory']+'/'+lang+'/'+slug+'.html'
                     self.assertIn(path,urls)
-                    self.assertIn('https://nondubito.net/'+path.removesuffix('index.html'),sitemap)
+                    full_url='https://nondubito.net/'+path.removesuffix('index.html')
+                    if should_noindex_url(full_url):
+                        self.assertNotIn(full_url,sitemap)
+                    else:
+                        self.assertIn(full_url,sitemap)
 
     def test_native_reading_routes(self):
         for series in SERIES:

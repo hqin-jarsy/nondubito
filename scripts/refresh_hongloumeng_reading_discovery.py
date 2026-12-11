@@ -420,8 +420,9 @@ def search_records(root, sources):
             checked_path(root, dictionary, must_exist=False)
         page = registry.scan_page(root, path, source=source)
         title = page['document_title'] or next(iter(page['titles'].values()), None)
+        from seo_index_scope import should_noindex_relpath
         metadata = PageParser(); metadata.feed(source)
-        if not title or search.is_redirect(source) or 'noindex' in metadata.robots:
+        if not title or search.is_redirect(source) or ('noindex' in metadata.robots and ('nofollow' in metadata.robots or not should_noindex_relpath(path, root))):
             raise ValueError('Invalid selected publication search page')
         languages = page['languages'] or ([page['html_lang']] if page['html_lang'] else [])
         relative = path.relative_to(root).as_posix()

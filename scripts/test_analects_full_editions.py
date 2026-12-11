@@ -69,8 +69,13 @@ class AnalectsFullEditions(unittest.TestCase):
                 self.assertEqual(visible.count(edit['after']),1,(episode,lang))
                 self.assertNotIn(edit['before'],visible,(episode,lang))
         self.assertEqual(len(receipt['unchanged_39']),6)
+        from seo_index_scope import ROBOTS_NOINDEX_TAG, should_noindex_relpath
         for rel,digest in receipt['unchanged_39'].items():
-            self.assertEqual(b.digest((b.ROOT/rel).read_bytes()),digest,rel)
+            raw=(b.ROOT/rel).read_bytes()
+            if should_noindex_relpath(rel,b.ROOT):
+                self.assertEqual(raw.count(ROBOTS_NOINDEX_TAG.encode()),1,rel)
+                raw=raw.replace(ROBOTS_NOINDEX_TAG.encode(),b'',1)
+            self.assertEqual(b.digest(raw),digest,rel)
 
     def test_renderers_are_portable_and_cannot_restore_abridgments(self):
         import import_analects_series as primary
@@ -128,6 +133,7 @@ class AnalectsFullEditions(unittest.TestCase):
         self.assertEqual(b.read_json(search.OUTPUT)['record_count'],len(unique_urls))
 
     def test_discovery_covers_all_languages_and_new_titles(self):
+        from seo_index_scope import should_noindex_url
         codes={'en':'en','zh-hans':'zh','zh-hant':'zh-hant','de':'de','fr':'fr','es':'es','ja':'ja','ko':'ko'}
         sitemap=(b.ROOT/'sitemap.xml').read_text()
         for lang in codes:
@@ -136,7 +142,11 @@ class AnalectsFullEditions(unittest.TestCase):
             for item in self.receipt['essays']:
                 rel='essays/analects/'+('' if lang in ('en','zh-hans','zh-hant') else lang+'/')+item['file']
                 self.assertIn(rel,by_url,(lang,rel))
-                self.assertIn('https://nondubito.net/'+rel,sitemap)
+                full_url='https://nondubito.net/'+rel
+                if should_noindex_url(full_url):
+                    self.assertNotIn(full_url,sitemap)
+                else:
+                    self.assertIn(full_url,sitemap)
                 if lang in b.FOREIGN:self.assertTrue(by_url[rel]['t'].startswith(' '.join(self.copies[item['slug']][lang]['title'].split())))
 
 if __name__=='__main__':unittest.main()

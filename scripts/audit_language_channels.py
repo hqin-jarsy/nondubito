@@ -171,7 +171,11 @@ def audit_channel(code: str, config: dict[str, str | None], urls: set[str]) -> d
         errors.append("twitter:card is not summary")
     if parser.alternates != ALTERNATE_URLS:
         errors.append("hreflang cluster is missing or inconsistent")
-    if expected_canonical not in urls:
+    from seo_index_scope import should_noindex_relpath
+    if should_noindex_relpath(page, ROOT):
+        if expected_canonical in urls:
+            errors.append("noindex channel canonical is unexpectedly present in sitemap.xml")
+    elif expected_canonical not in urls:
         errors.append("channel canonical is absent from sitemap.xml")
     if parser.guide_count != 1 or parser.guide_cards != 4:
         errors.append(f"reader guide has {parser.guide_count} wrapper(s) and {parser.guide_cards} card(s)")

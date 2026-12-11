@@ -105,7 +105,11 @@ class Films(unittest.TestCase):
                 for name in ['index',*film['chapters']]:
                     route=f'essays/film/{film["slug"]}/{lang}/{name}.html'
                     self.assertTrue(route in records,route)
+                    from seo_index_scope import should_noindex_url
                     canonical='https://nondubito.net/'+(route[:-10] if name=='index' else route)
-                    self.assertIn(canonical,urls)
+                    if should_noindex_url(canonical):
+                        self.assertNotIn(canonical,urls)
+                    else:
+                        self.assertIn(canonical,urls)
 
 if __name__=='__main__':unittest.main()
