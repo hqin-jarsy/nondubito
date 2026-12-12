@@ -69,12 +69,13 @@ class AnalectsFullEditions(unittest.TestCase):
                 self.assertEqual(visible.count(edit['after']),1,(episode,lang))
                 self.assertNotIn(edit['before'],visible,(episode,lang))
         self.assertEqual(len(receipt['unchanged_39']),6)
-        from seo_index_scope import ROBOTS_NOINDEX_TAG, should_noindex_relpath
+        from seo_index_scope import robots_tag_for_relpath, should_noindex_relpath
         for rel,digest in receipt['unchanged_39'].items():
             raw=(b.ROOT/rel).read_bytes()
             if should_noindex_relpath(rel,b.ROOT):
-                self.assertEqual(raw.count(ROBOTS_NOINDEX_TAG.encode()),1,rel)
-                raw=raw.replace(ROBOTS_NOINDEX_TAG.encode(),b'',1)
+                expected_tag=robots_tag_for_relpath(rel,b.ROOT).encode()
+                self.assertEqual(raw.count(expected_tag),1,rel)
+                raw=raw.replace(expected_tag,b'',1)
             self.assertEqual(b.digest(raw),digest,rel)
 
     def test_renderers_are_portable_and_cannot_restore_abridgments(self):
