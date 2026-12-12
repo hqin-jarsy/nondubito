@@ -9,6 +9,12 @@ import re
 P = '</p><p class="prose">'
 Q = '&quot;'
 ZH_EDITS = (
+    (26, '姑娘醒了，进来伺侯', '姑娘醒了，進來伺侯', '姑娘醒了，进来伺候', '姑娘醒了，進來伺候'),
+    (70, '娇红姑娘', '嬌紅姑娘', '嫣红姑娘', '嫣紅姑娘'),
+    (73, '旁边伺侯的媳妇们', '旁邊伺侯的媳婦們', '旁边伺候的媳妇们', '旁邊伺候的媳婦們'),
+    (76, '是时侯了', '是時侯了', '是时候了', '是時候了'),
+    (76, '这时侯可知', '這時侯可知', '这时候可知', '這時候可知'),
+    (76, '这个时侯了', '這個時侯了', '这个时候了', '這個時候了'),
     (33, '贾琏、赖大、来兴', '賈璉、賴大、來興', '贾琏、赖大、兴儿', '賈璉、賴大、興兒'),
     (38, '就是那残破了', '就是那殘破了', '就是那会儿残破了', '就是那會兒殘破了'),
     (41, '有木头的杯取个子来', '有木頭的杯取個子來', '有木头的杯子取个来', '有木頭的杯子取個來'),
@@ -78,12 +84,12 @@ TRANSLATIONS = {
 }
 
 TRANSLATION_EDITS = {
-    'en': ((33, 'Jia Lian, Lai Da and Lai Xing', 'Jia Lian, Lai Da and Joker'), (49, 'apart from Li Wan, the eldest, the other twelve', 'apart from Li Wan and Xi-feng, the eldest, the other eleven')),
-    'ja': ((33, '賈璉、頼大、来興', '賈璉、頼大、興児'), (49, '一番上の李紈を除く十二人', '年長の李紈と鳳姐を除く十一人')),
-    'fr': ((33, 'Jia Lian, Lai Da et Lai Xing', 'Jia Lian, Lai Da et Xing’er'), (49, 'Li Wan seule était nettement l’aînée ; les douze autres', 'Li Wan et Phénix étaient les deux aînées ; les onze autres'), (49, 'Le texte donne ici aux douze plus jeunes quinze, seize ou dix-sept ans ; cette indication est conservée sans harmoniser les âges avec d’autres passages. « Fille adoptive »', '« Fille adoptive »')),
-    'de': ((33, 'Jia Lian, Lai Da und Lai Xing', "Jia Lian, Lai Da und Xing'er"), (49, 'war nur Li Wan älter; die übrigen zwölf', 'waren Li Wan und Phönix die Ältesten; die übrigen elf')),
-    'es': ((33, 'Jia Lian, Lai Da y Lai Xing', 'Jia Lian, Lai Da y Xinger'), (49, 'salvo Li Wan, la mayor, los otros doce', 'salvo Li Wan y Xifeng, las mayores, los otros once')),
-    'ko': ((33, '가련과 뇌대, 내흥', '가련과 뇌대, 흥아'), (49, '가장 연장자인 이환을 빼고 열두 사람', '연장자인 이환과 희봉을 빼고 열한 사람')),
+    'en': ((70, 'Jiao-hong', 'Carmine'), (33, 'Jia Lian, Lai Da and Lai Xing', 'Jia Lian, Lai Da and Joker'), (49, 'apart from Li Wan, the eldest, the other twelve', 'apart from Li Wan and Xi-feng, the eldest, the other eleven')),
+    'ja': ((70, '嬌紅', '嫣紅'), (33, '賈璉、頼大、来興', '賈璉、頼大、興児'), (49, '一番上の李紈を除く十二人', '年長の李紈と鳳姐を除く十一人')),
+    'fr': ((70, 'Jiaohong', 'Yanhong'), (33, 'Jia Lian, Lai Da et Lai Xing', 'Jia Lian, Lai Da et Xing’er'), (49, 'Li Wan seule était nettement l’aînée ; les douze autres', 'Li Wan et Phénix étaient les deux aînées ; les onze autres'), (49, 'Le texte donne ici aux douze plus jeunes quinze, seize ou dix-sept ans ; cette indication est conservée sans harmoniser les âges avec d’autres passages. « Fille adoptive »', '« Fille adoptive »')),
+    'de': ((70, 'Jiaohong', 'Yanhong'), (33, 'Jia Lian, Lai Da und Lai Xing', "Jia Lian, Lai Da und Xing'er"), (49, 'war nur Li Wan älter; die übrigen zwölf', 'waren Li Wan und Phönix die Ältesten; die übrigen elf')),
+    'es': ((70, 'Jiaohong', 'Yanhong'), (33, 'Jia Lian, Lai Da y Lai Xing', 'Jia Lian, Lai Da y Xinger'), (49, 'salvo Li Wan, la mayor, los otros doce', 'salvo Li Wan y Xifeng, las mayores, los otros once')),
+    'ko': ((70, '교홍', '언홍'), (33, '가련과 뇌대, 내흥', '가련과 뇌대, 흥아'), (49, '가장 연장자인 이환을 빼고 열두 사람', '연장자인 이환과 희봉을 빼고 열한 사람')),
 }
 
 CHAPTERS = frozenset(n for n, *_ in ZH_EDITS + ZH_SPANS)
