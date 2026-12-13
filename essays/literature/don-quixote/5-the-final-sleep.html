@@ -5,8 +5,15 @@
   <link rel="stylesheet" href="../../../style.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Inter:wght@300;400;500&amp;family=Noto+Serif+SC:wght@400;500;600&amp;display=swap" rel="stylesheet"><link rel="icon" type="image/svg+xml" href="../../../favicon.svg"><link rel="canonical" href="https://nondubito.net/essays/literature/don-quixote/5-the-final-sleep.html">
   <script>
 (function(){
-  var saved=localStorage.getItem('nd_lang')||localStorage.getItem('nondubito-lang')||'zh';
-  if(['en','zh','zh-hant'].indexOf(saved)===-1) saved='zh';
+  var languages=['en','zh','zh-hant'];
+  var requested=new URLSearchParams(window.location.search).get('lang');
+  var saved='zh';
+  try{saved=localStorage.getItem('nd_lang')||localStorage.getItem('nondubito-lang')||saved;}catch(e){}
+  if(languages.indexOf(requested)!==-1){
+    saved=requested;
+    try{localStorage.setItem('nd_lang',saved);localStorage.setItem('nondubito-lang',saved);}catch(e){}
+  }
+  if(languages.indexOf(saved)===-1) saved='zh';
   document.documentElement.setAttribute('data-lang',saved);
   document.documentElement.lang=saved==='zh-hant'?'zh-Hant':(saved==='zh'?'zh-Hans':'en');
   document.addEventListener('DOMContentLoaded',function(){
@@ -24,7 +31,7 @@
 <p>On the beach at Barcelona, Don Quixote is defeated by the Knight of the White Moon—Samson Carrasco in disguise. Ordered to admit that Dulcinea is not the most beautiful woman, he refuses even with a lance at his throat. His own worthlessness, he says, cannot make that truth untrue. Samson spares him on condition that he return home for a year.</p>
 <p>The scheme is benevolent. His friends hope rest will cure him. On the road Don Quixote imagines spending the year as a shepherd, but once home he falls ill. After six days of fever he sleeps deeply, wakes, and announces that God has restored his reason.</p>
 <p>He renounces chivalric romances and his invented name. “I am no longer Don Quixote de la Mancha,” he says. “I am Alonso Quixano, the man once called the Good.”</p>
-<p>For a thousand pages everyone has laughed at his madness. Now no one in the room wants his lucidity. The priest dismisses it. Samson proposes their pastoral adventure. The barber joins in. His niece and housekeeper care mainly that he not die.</p>
+<p>For a thousand pages everyone has laughed at his madness. Now no one in the room wants his lucidity. The three friends initially take it for another turn of madness. Samson brings up Dulcinea’s disenchantment and their plans as shepherds. It is the priest who, after hearing his confession, confirms he is lucid and dying.</p>
 <p>What they miss is no longer the truth of the knightly fiction. They miss the selves and relationships that became possible while they lived inside it.</p>
 <p>Sancho’s plea is the most painful. The man who never truly believed the fantasy is now the last person asking to remain inside it. Get up, he begs. Perhaps they will find Dulcinea disenchanted behind a bush. If defeat is the trouble, blame him for fastening Rocinante’s girth badly. Do not let sadness kill you.</p>
 <p>Don Quixote answers: there are no birds this year in last year’s nests.</p>
@@ -52,8 +59,8 @@
 <p>*</p>
 <p><strong>全书一千页都在笑他疯。而他清醒的这一刻，屋里没有一个人愿意他清醒。</strong></p>
 <p>他们怀念的已经不是骑士小说是否为真，而是那个故事曾经让彼此成为了什么样的人。疯狂被治好了，可在疯狂里长出的关系，不能跟着一句诊断一起取消。</p>
-<p>神父第一个不信，说你别胡说，什么魔法师不魔法师的，杜尔西内亚好好的，快别提这些荒唐话了。参孙劝他打起精神，说等他病好了，两个人就去做牧羊人，诗都写好了。理发师附和。外甥女和管家婆在旁边哭，她们要的只是他别死，至于他清不清醒，她们并不在意。</p>
-<p>神父让别人都出去，单独听他忏悔。参孙跑去请公证人。外甥女和管家婆哭。他们几个前一天还在商量，等他病好了要接着编些什么故事来逗他玩。</p>
+<p>三个朋友起初都以为他又犯了另一种疯病。先开口的是参孙，说杜尔西内亚刚解了魔法，他们都快去做牧羊人了，怎么反倒说起这种话来。</p>
+<p>神父让别人都出去，单独听他忏悔。参孙跑去请公证人。神父出来，说善人阿隆索·基哈诺确实清醒了，也确实快死了。</p>
 <p>桑丘那一段是全书最重的一段。</p>
 <p>桑丘是听参孙说了病情才赶来的。他一进门看见外甥女和管家婆在哭，自己也哭起来。</p>
 <p>他趴在床边说：老爷您别死，您听我的话，好好活着；一个人在这世上能做的最疯的事，就是什么理由也没有，由着自己去死，没人杀他，也没什么东西要他的命，就是让忧愁把自己了结了。他说：您起来吧，咱们换上牧羊人的衣裳下地去，照咱们说好的那样；说不定哪个树丛后头就碰见杜尔西内亚了，她已经解了魔法，好看得很。他还说：您要是为打了败仗伤心，那都怪我——是我没把罗西南多的肚带勒紧，才把您掀下来的。</p>
@@ -70,12 +77,12 @@
 <p>*</p>
 <p>*</p>
 <p>他清醒了三天。</p>
-<p>这三天里他没有再提过杜尔西内亚，也没有再提过罗西南多。参孙来问他要不要把牧羊人那件事再商量商量，他不接这个话。</p>
+<p>立下遗嘱后，他又过了三天，才在众人的眼泪里合上眼。</p>
 <p>这三天里他晕过去几次，又醒过来，屋里一直乱着：外甥女照旧吃饭，管家婆照旧喝酒，桑丘照旧高兴——书里说，有一笔遗产进门，多少能把一个人心里的哀痛冲淡一些。</p>
 <p>到了第三天，他领了圣事，把骑士小说痛骂了一顿，躺在床上，该说的都说完了，然后咽了气。</p>
-<p>书记官当时在场。他说：他读过的骑士小说里，没有哪一个游侠骑士是这样死在自己床上的——这样安静，这样像一个基督徒。那些书里的骑士都是被人杀死的，或者被魔法带走的。</p>
+<p>书记官当时在场。他说：他读过的骑士小说里，没有哪一个游侠骑士是这样死在自己床上的——这样安静，这样像一个基督徒。</p>
 <p>神父请他做个见证，作成文书：善人阿隆索·基哈诺，一般人叫他拉曼却的堂吉诃德，已于本日去世；作这份文书是为了免得日后有别的作者把他从坟里拉出来，再替他编些没完没了的故事。</p>
-<p><strong>同一个书记官，几天前刚给他办过另一份文书，证明他是堂吉诃德。</strong></p>
+<p><strong>上路回乡时，才有另一份文书，证明眼前的堂吉诃德不是伪书里的那一个。一份给这个名字作证，一份送写过这个名字的人入土。</strong></p>
 <p>*</p>
 <p>*</p>
 <p>最后是熙德·阿麦德把笔挂到铁丝上，对它说的那段话。</p>
