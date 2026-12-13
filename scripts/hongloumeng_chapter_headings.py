@@ -168,7 +168,18 @@ HEADINGS_80 = {
 
 HEADINGS_66 = {'zh-Hans': (('情小妹耻情归地府',), ('情小妹全情归地府',)), 'zh-Hant': (('情小妹恥情歸地府',), ('情小妹全情歸地府',)), 'en': (('A loving girl, shamed by love, returns to the underworld', 'Cold Liu the Second grows cold to the world and enters the gate of emptiness'), ('The loving younger sister, her love undiminished, returns to the underworld', 'Cold Liu the Second, suddenly cold to the world, enters the gate of emptiness')), 'ja': (('情深き妹は恋を恥じて冥府へ帰り',), ('情深き妹は情を全うして冥府へ帰り',)), 'fr': (('La jeune amoureuse, humiliée dans son amour, rejoint les enfers',), ('La jeune amoureuse rejoint les enfers avec son amour intact',)), 'de': (('Die liebende junge Schwester kehrt aus Scham über ihre Liebe ins Totenreich zurück',), ('Die liebende junge Schwester kehrt voll Liebe ins Totenreich zurück',)), 'es': (('La joven enamorada, avergonzada de su amor, vuelve al reino de los muertos',), ('La joven enamorada, fiel a su amor hasta el fin, vuelve al reino de los muertos',)), 'ko': (('정 깊은 아가씨는 정을 부끄러워하며 저승으로 돌아가고, 냉랭한 둘째 도령은 정마저 식어 출가하다',), ('정 깊은 아가씨는 온전한 정을 품고 저승으로 돌아가고, 냉랭한 둘째 도령은 단번에 냉정해져 출가하다',))}
 
-HEADINGS = {18: HEADINGS_18, 64: HEADINGS_64, 66: HEADINGS_66,
+HEADINGS_57 = {
+    'zh-Hans': (('慧紫鹃情辞试莽玉',), ('慧紫鹃情辞试忙玉',)),
+    'zh-Hant': (('慧紫鵑情辭試莽玉',), ('慧紫鵑情辭試忙玉',)),
+    'en': (('Clever Nightingale’s words test impetuous Bao-yu’s love;',), ('With words of feeling, clever Nightingale tests the love of Bao-yu, “Busy over Nothing”;',)),
+    'ja': (('向こう見ずな宝玉を試し',), ('「無事忙」の宝玉を試し',)),
+    'ko': (('우직한 보옥을 시험하고',), ('‘무사망’ 보옥을 시험하고',)),
+    'fr': (('le fougueux Jade ;',), ('Jade, « Affairé à rien » ;',)),
+    'de': (('den ungestümen Pao Yü ·',), ('Pao Yü, genannt »Geschäftig ohne Geschäft« ·',)),
+    'es': (('al imprudente Baoyu con palabras de afecto',), ('a Baoyu, «Atareado sin Nada que Hacer», con palabras de afecto',)),
+}
+
+HEADINGS = {18: HEADINGS_18, 57: HEADINGS_57, 64: HEADINGS_64, 66: HEADINGS_66,
             67: {lang: ((old,), (new,)) for lang, (old, new) in HEADINGS_67.items()},
             80: HEADINGS_80}
 
