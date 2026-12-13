@@ -32,6 +32,11 @@ class SeoIndexScopeTests(unittest.TestCase):
         self.assertTrue(should_noindex_relpath("classics/hongloumeng/ch008.html"))
         self.assertTrue(should_noindex_relpath("classics/hongloumeng/ja/ch080.html"))
         self.assertTrue(should_noindex_relpath("classics/hongloumeng/en/ch001.html"))
+        self.assertTrue(should_noindex_relpath("search.html"))
+        self.assertTrue(should_noindex_relpath("essays/humor/index.html"))
+        self.assertTrue(should_noindex_relpath("essays/humor/zh-hant/05-settling-the-bill.html"))
+        self.assertTrue(should_noindex_relpath("essays/jiaoyi/shiyan/index.html"))
+        self.assertTrue(should_noindex_relpath("essays/jiaoyi/shiyan/2026-06-16.html"))
 
     def test_korean_paths_are_routed_to_naver_yeti_only(self) -> None:
         self.assertTrue(is_naver_ko_relpath("classics/hongloumeng/ko/ch001.html"))
@@ -51,6 +56,7 @@ class SeoIndexScopeTests(unittest.TestCase):
         self.assertFalse(should_noindex_relpath("classics/hongloumeng/ja/edition.html"))
         self.assertFalse(should_noindex_relpath("originals/hongloumeng/ch081.html"))
         self.assertFalse(should_noindex_relpath("originals/hongloumeng/ja/ch081.html"))
+        self.assertFalse(should_noindex_relpath("essays/jiaoyi/chanzhongshuo.html"))
 
     def test_ensure_noindex_and_naver_ko_meta_are_idempotent_and_reversible(self) -> None:
         sample = '<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Test</title></head><body></body></html>'
@@ -78,7 +84,7 @@ class SeoIndexScopeTests(unittest.TestCase):
             for node in ET.parse(ROOT / "sitemap.xml").findall("s:url/s:loc", ns)
             if node.text
         ]
-        self.assertEqual(len(urls), 6944)
+        self.assertEqual(len(urls), 6676)
         for url in urls:
             self.assertFalse(should_noindex_url(url), f"Pruned URL still in sitemap.xml: {url}")
             parts = url.removeprefix("https://nondubito.net/").split("/")
@@ -89,6 +95,10 @@ class SeoIndexScopeTests(unittest.TestCase):
         self.assertIn("https://nondubito.net/essays/zh-hant/", url_set)
         self.assertIn("https://nondubito.net/classics/hongloumeng/", url_set)
         self.assertIn("https://nondubito.net/originals/hongloumeng/ch081.html", url_set)
+        self.assertIn("https://nondubito.net/essays/jiaoyi/chanzhongshuo.html", url_set)
+        self.assertNotIn("https://nondubito.net/search.html", url_set)
+        self.assertNotIn("https://nondubito.net/essays/humor/", url_set)
+        self.assertNotIn("https://nondubito.net/essays/jiaoyi/shiyan/", url_set)
 
     def test_naver_sitemap_ko_and_rss_ko_are_valid_and_isolated_from_robots_txt(self) -> None:
         ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}

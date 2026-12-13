@@ -86,7 +86,7 @@ def split_copy(film,lang,ep=None):
     body=md.convert(text)
     # Series-card headings are not nested article section headings.
     if ep is None:body=re.sub(r'<(/?)h[34]\b',r'<\1h2',body)
-    desc=next((plain(x) for x in paragraphs if not x.startswith(('#','[','Han Qin','**')) and len(plain(x))>65),title)
+    desc=next((plain(x) for x in paragraphs if not x.startswith(('#','[','Han Qin','**','<strong>本版について')) and len(plain(x))>65),title)
     return dict(title=title,body=body,description=desc[:230],toc=md.toc,source=str(p.relative_to(DATA)))
 
 def menu(film,filename,lang=None,hub=False):

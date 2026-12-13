@@ -12,6 +12,7 @@ import json
 from pathlib import Path
 
 from import_fairy_tales import TraditionalConverter
+from seo_index_scope import robots_scoped_html
 from web_analytics import tracked_html
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -38,6 +39,7 @@ def load_data():
     return data
 
 
+@robots_scoped_html
 @tracked_html
 def render_pages():
     data = load_data()

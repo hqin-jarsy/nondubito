@@ -42,8 +42,9 @@ class PageParser(HTMLParser):
             self._in_title = True
         if tag == "meta" and values.get("name", "").lower() == "description":
             self.description = values.get("content", "").strip()
-        if tag == "meta" and values.get("name", "").lower() == "robots":
-            self.robots = values.get("content", "").lower()
+        if tag == "meta" and values.get("name", "").lower() in ("robots", "googlebot"):
+            val = values.get("content", "").lower()
+            self.robots = f"{self.robots}, {val}".strip(", ") if self.robots else val
         if tag == "link" and values.get("rel", "").lower() == "canonical":
             self.canonical = values.get("href", "").strip()
 

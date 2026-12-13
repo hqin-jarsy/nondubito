@@ -86,6 +86,12 @@ def should_noindex_relpath(path: Path | str, root: Path = ROOT) -> bool:
         return False
     if any(part.startswith(".") for part in parts) or parts[0] in INTERNAL_ROOTS:
         return False
+    if parts == ("search.html",):
+        return True
+    if parts[:2] == ("essays", "humor"):
+        return True
+    if parts[:3] == ("essays", "jiaoyi", "shiyan"):
+        return True
     if any(part in PRUNED_LANGUAGES for part in parts[:-1]):
         return True
     if parts[:2] == ("classics", "hongloumeng") and _FIRST80_CHAPTER_RE.match(parts[-1]):
