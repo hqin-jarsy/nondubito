@@ -5,7 +5,14 @@
   <link rel="stylesheet" href="../../../style.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Inter:wght@300;400;500&amp;family=Noto+Serif+SC:wght@400;500;600&amp;display=swap" rel="stylesheet"><link rel="icon" type="image/svg+xml" href="../../../favicon.svg"><link rel="canonical" href="https://nondubito.net/essays/literature/war-and-peace/1-the-things-he-does-not-know.html">
   <script>
 (function(){
-  var saved=localStorage.getItem('nd_lang')||localStorage.getItem('nondubito-lang')||'zh';
+  var choices=['en','zh','zh-hant'];
+  var requested=new URLSearchParams(window.location.search).get('lang');
+  var saved='zh';
+  try{saved=localStorage.getItem('nd_lang')||localStorage.getItem('nondubito-lang')||saved;}catch(e){}
+  if(choices.indexOf(requested)!==-1){
+    saved=requested;
+    try{localStorage.setItem('nd_lang',saved);localStorage.setItem('nondubito-lang',saved);}catch(e){}
+  }
   if(['en','zh','zh-hant'].indexOf(saved)===-1) saved='zh';
   document.documentElement.setAttribute('data-lang',saved);
   document.documentElement.lang=saved==='zh-hant'?'zh-Hant':(saved==='zh'?'zh-Hans':'en');
@@ -51,7 +58,7 @@
 <p>他不知道献面包和盐的那个村子是个集市村，圣彼得节那天有集；那座小礼拜堂早就动工了，出面的是村里最富的几户，而村里九成的人穷得不能再穷。</p>
 <p>他不知道奶孩子的女人不必再去他的地里干活以后，在自己的地里干得更重。</p>
 <p>他不知道那个举着十字架迎他的神父在盘剥这些农民；那些孩子的父母是哭着把孩子交出去的，还得花一笔钱才能把孩子赎回来。</p>
-<p>他不知道那些按图纸盖起来的砖房是农民盖的，账面上减掉的劳役，实际上加了一半。他不知道账上说代役租减了三分之一的地方，劳役加了一半。</p>
+<p>他不知道那些按图纸盖起来的砖房是农民盖的，石造工程反而加重了劳役。他不知道账上说代役租减了三分之一的地方，劳役加了一半。</p>
 <p>他也不知道，那些房子盖好以后一直空着。</p>
 <p>*</p>
 <p>他不是被一个坏人骗了。</p>

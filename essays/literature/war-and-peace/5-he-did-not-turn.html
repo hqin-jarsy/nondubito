@@ -5,7 +5,14 @@
   <link rel="stylesheet" href="../../../style.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Inter:wght@300;400;500&amp;family=Noto+Serif+SC:wght@400;500;600&amp;display=swap" rel="stylesheet"><link rel="icon" type="image/svg+xml" href="../../../favicon.svg"><link rel="canonical" href="https://nondubito.net/essays/literature/war-and-peace/5-he-did-not-turn.html">
   <script>
 (function(){
-  var saved=localStorage.getItem('nd_lang')||localStorage.getItem('nondubito-lang')||'zh';
+  var choices=['en','zh','zh-hant'];
+  var requested=new URLSearchParams(window.location.search).get('lang');
+  var saved='zh';
+  try{saved=localStorage.getItem('nd_lang')||localStorage.getItem('nondubito-lang')||saved;}catch(e){}
+  if(choices.indexOf(requested)!==-1){
+    saved=requested;
+    try{localStorage.setItem('nd_lang',saved);localStorage.setItem('nondubito-lang',saved);}catch(e){}
+  }
   if(['en','zh','zh-hant'].indexOf(saved)===-1) saved='zh';
   document.documentElement.setAttribute('data-lang',saved);
   document.documentElement.lang=saved==='zh-hant'?'zh-Hant':(saved==='zh'?'zh-Hans':'en');
@@ -97,7 +104,7 @@
 <p>身后，卡拉塔耶夫坐着的地方，那条狗开始嚎。皮埃尔想：这畜生真蠢，嚎什么。</p>
 <p>*</p>
 <p>当天队伍宿营后，皮埃尔吃了点烤马肉，在火边睡着了。</p>
-<p>他梦见从前的地理老师给他看一个活的球。球的表面是挤在一起的水滴，不停变动，分开，合拢，有的又消失。老师把这一切讲成生命，也把卡拉塔耶夫的消失放进了这个图景。</p>
+<p>他梦见从前的地理老师给他看一个活的球。球的表面是挤在一起的水滴，不停变动，分开，合拢，有的又消失。球的中心是上帝。每一滴水都想把他映得更大；卡拉塔耶夫也曾是其中一滴，现在散开了。</p>
 <p>梦里，一切仿佛清楚了。可一声喝骂把他叫醒，他仍在俘虏的营地里。</p>
 <p>他转过头，看见那条蓝灰色的狗，正坐在另一个俄国士兵身旁摇尾巴。</p>
 <p>皮埃尔说：啊，它回来了。又说：普拉——他没有说完。一堆记忆同时涌上来：树下那一眼，那个方向传来的枪声，狗的嚎叫，两个法国兵慌张的脸，那支垂着的冒烟的枪，还有这一站上卡拉塔耶夫的不在。</p>
