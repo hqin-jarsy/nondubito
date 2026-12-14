@@ -6,7 +6,10 @@
   <style>.essay-page-deck{font-family:var(--serif);font-size:1.15rem;line-height:1.45;color:rgba(245,240,232,.78);margin-top:.35rem;max-width:720px}html[data-lang="zh"] .essay-page-deck,html[data-lang="zh-hant"] .essay-page-deck{font-family:var(--cjk),serif}</style>
   <script>
 (function(){
-  var saved=localStorage.getItem('nd_lang')||localStorage.getItem('nondubito-lang')||'zh';
+  var requested=new URLSearchParams(window.location.search).get('lang');
+  var accepted=['en','zh','zh-hant'].indexOf(requested)!==-1;
+  var saved=accepted?requested:(localStorage.getItem('nd_lang')||localStorage.getItem('nondubito-lang')||'zh');
+  if(accepted){localStorage.setItem('nd_lang',saved);localStorage.setItem('nondubito-lang',saved);}
   if(['en','zh','zh-hant'].indexOf(saved)===-1) saved='zh';
   document.documentElement.setAttribute('data-lang',saved);
   document.documentElement.lang=saved==='zh-hant'?'zh-Hant':(saved==='zh'?'zh-Hans':'en');
@@ -88,17 +91,17 @@
 <p>亚当看着那个信封，说：我不要钱。</p>
 <p>唐说：拿着。</p>
 <hr />
-<p>亚当拿着那笔钱，租了个房间。</p>
-<p>他给唐寄了一个包裹，里面是家里的旧照片——他们小时候的合影，父亲的照片，那些证明迪克·惠特曼存在过的东西。</p>
-<p>包裹到了办公室。唐打开看了一眼，锁进抽屉里。</p>
+<p>后来，亚当在他住的旅馆托人给唐寄了一个包裹。</p>
+<p>里面是旧照片，那些还能证明迪克·惠特曼有过一个家的东西。</p>
+<p>唐给的那笔钱，亚当留在了自己房里。</p>
 <p><strong>然后亚当上吊了。</strong></p>
 <hr />
-<p>这件事之后，唐没有任何外部反应。他没有请假，没有告诉任何人，没有去认领遗体。</p>
-<p>他把那个包裹留在抽屉里，锁着。</p>
+<p>唐后来打电话找他，才知道亚当已经死了。</p>
+<p>而那个寄到公司的包裹，没有先让唐打开。</p>
 <hr />
 <h2>1.4 "谁在乎呢？"</h2>
 <p>第一季最后几集，皮特·坎贝尔查出来了。</p>
-<p>那个包裹被误送到了皮特手上。他打开看了。他去查了记录。他拼出了整件事。</p>
+<p>皮特在唐的办公室发现那个包裹，把它拿走了。他打开看了，拼出了迪克·惠特曼和唐·德雷珀之间的关系。</p>
 <p>他先去威胁唐，要一个升职。唐拒绝了。</p>
 <p>于是皮特去找了伯特·库珀——公司的创始合伙人，最老的那个人。</p>
 <hr />

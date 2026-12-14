@@ -6,7 +6,10 @@
   <style>.essay-page-deck{font-family:var(--serif);font-size:1.15rem;line-height:1.45;color:rgba(245,240,232,.78);margin-top:.35rem;max-width:720px}html[data-lang="zh"] .essay-page-deck,html[data-lang="zh-hant"] .essay-page-deck{font-family:var(--cjk),serif}</style>
   <script>
 (function(){
-  var saved=localStorage.getItem('nd_lang')||localStorage.getItem('nondubito-lang')||'zh';
+  var requested=new URLSearchParams(window.location.search).get('lang');
+  var accepted=['en','zh','zh-hant'].indexOf(requested)!==-1;
+  var saved=accepted?requested:(localStorage.getItem('nd_lang')||localStorage.getItem('nondubito-lang')||'zh');
+  if(accepted){localStorage.setItem('nd_lang',saved);localStorage.setItem('nondubito-lang',saved);}
   if(['en','zh','zh-hant'].indexOf(saved)===-1) saved='zh';
   document.documentElement.setAttribute('data-lang',saved);
   document.documentElement.lang=saved==='zh-hant'?'zh-Hant':(saved==='zh'?'zh-Hans':'en');

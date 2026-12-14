@@ -6,7 +6,10 @@
   <style>.essay-page-deck{font-family:var(--serif);font-size:1.15rem;line-height:1.45;color:rgba(245,240,232,.78);margin-top:.35rem;max-width:720px}html[data-lang="zh"] .essay-page-deck,html[data-lang="zh-hant"] .essay-page-deck{font-family:var(--cjk),serif}</style>
   <script>
 (function(){
-  var saved=localStorage.getItem('nd_lang')||localStorage.getItem('nondubito-lang')||'zh';
+  var requested=new URLSearchParams(window.location.search).get('lang');
+  var accepted=['en','zh','zh-hant'].indexOf(requested)!==-1;
+  var saved=accepted?requested:(localStorage.getItem('nd_lang')||localStorage.getItem('nondubito-lang')||'zh');
+  if(accepted){localStorage.setItem('nd_lang',saved);localStorage.setItem('nondubito-lang',saved);}
   if(['en','zh','zh-hant'].indexOf(saved)===-1) saved='zh';
   document.documentElement.setAttribute('data-lang',saved);
   document.documentElement.lang=saved==='zh-hant'?'zh-Hant':(saved==='zh'?'zh-Hans':'en');
@@ -23,8 +26,8 @@
     <nav><a href="../../../index.html">Essays</a><a href="../../../start.html">Start Here</a><a href="../../../about.html">About</a><a href="https://self-as-an-end.net" target="_blank" rel="noopener">SAE Theory ↗</a><a href="https://hqin.substack.com" target="_blank" rel="noopener">Substack ↗</a></nav>
   </div></header><div class="essay-page"><div class="essay-page-hero"><div class="essay-page-inner"><a href="index.html" class="back-link"><span class="lang-en">← Mad Men: The Self Behind the Pitch</span><span class="lang-zh">← 《广告狂人》：提案背后的那个人</span></a><div class="lang-toggle" style="margin-bottom:.8rem;"><button class="lang-btn" data-lang="en">EN</button><span class="lang-sep">|</span><button class="lang-btn" data-lang="zh">中文</button><span class="lang-sep">|</span><button class="lang-btn" data-lang="zh-hant">繁體</button><!-- collection-language-links:start --><span class="lang-sep">|</span><a class="lang-btn" href="ja/06-roger-and-pete.html">日本語</a><span class="lang-sep">|</span><a class="lang-btn" href="fr/06-roger-and-pete.html">Français</a><span class="lang-sep">|</span><a class="lang-btn" href="de/06-roger-and-pete.html">Deutsch</a><span class="lang-sep">|</span><a class="lang-btn" href="es/06-roger-and-pete.html">Español</a><span class="lang-sep">|</span><a class="lang-btn" href="ko/06-roger-and-pete.html">한국어</a><!-- collection-language-links:end --></div><div class="essay-page-num"><span class="lang-en">Essay VI of X · Mad Men</span><span class="lang-zh">《广告狂人》 · VI / X</span></div><h1 class="essay-page-title lang-en">Roger and Pete</h1><h1 class="essay-page-title zh lang-zh" style="font-family:var(--cjk),serif;">罗杰与佩特</h1><p class="essay-page-deck lang-en">Two kinds of unearned standing</p><p class="essay-page-deck lang-zh">两种没挣来的东西</p><div class="essay-page-meta"><span>Sep 4, 2026</span><span>Han Qin (秦汉)</span><span class="lang-en">Independent English edition</span><span class="lang-zh">中文原作 · 简 / 繁</span></div></div></div><div class="essay-body lang-en"><p style="font-family:var(--sans);font-size:.72rem;letter-spacing:.06em;color:var(--ink-muted);border-bottom:1px solid var(--cream-border);padding-bottom:1.25rem;margin-bottom:2.5rem;"><strong>Edition note:</strong> An independent English rewriting for English-language readers, preserving the Chinese argument while reorganizing context, sequence, and emphasis. Full-series spoilers.</p><h2>The name already on the door</h2>
 <p>Roger Sterling inherits his place in Sterling Cooper. He is gifted at entertaining clients and knows that he does not create the work. His jokes about never having held a job are funny because they are accurate.</p>
-<p>After Bert Cooper dies, Roger undertakes perhaps his only decisive institutional act: he arranges a sale that protects the partners’ money and ultimately dissolves the independent company he inherited. He saves the value by ending the thing.</p>
-<p>Pete Campbell begins with family name but not Roger’s secure ownership. Ambitious, graceless, and often contemptible, he is also unusually candid about wanting advancement. He identifies television’s future, the agency’s reliance on connections, and the commercial importance of Black consumers. Colleagues ignore or mock him.</p>
+<p>After Bert Cooper dies, Cutler wants Don gone. Roger takes Bert’s nameplate off the door and negotiates for McCann to buy 51 percent of SC&P as a separate subsidiary. The deal protects Don’s job and the partners’ holdings for a time. McCann later absorbs the agency anyway. The distinction matters: Roger does not sell simply because he cannot run the firm; he trades away some control in order to preserve what he can.</p>
+<p>Pete Campbell begins with a family name but not Roger’s stake. He sees an opportunity in Admiral televisions’ strong sales to Black customers and proposes advertising to them. Management will take the numbers but not give him the campaign. An idea can be commercially sound and still be unwelcome in the room where it has to be heard.</p>
 <h2>Being right before the room is ready</h2>
 <p>Pete’s predictions later become industry reality, without credit flowing back to him. In an institution, being years early can function exactly like being wrong. Judgment alone does not create a position from which judgment can matter.</p>
 <p>He works relentlessly to keep the new agency alive and receives little gratitude. Eventually he takes a role with Learjet in Wichita and reconciles with Trudy by plainly acknowledging what he damaged. His good ending is not a reward for always being right. It follows the point at which desire becomes specific enough to assume its costs.</p>
@@ -49,28 +52,28 @@
 <hr />
 <h2>6.2 他知道自己不重要</h2>
 <p>第七季，公司被麦肯并购。</p>
-<p>罗杰要把这件事告诉大家。他站在会议室里，试图讲一段鼓舞人心的话。</p>
+<p>吞并那一天，他得告诉大家，公司先前还能保留的那一点独立，现在也没有了。</p>
 <p>讲不下去。</p>
-<p>后来他一个人在办公室里，喝酒，弹琴。</p>
+<p>旧办公室快搬空了，后来他还在那里弹风琴，佩吉在旁边滑旱冰。</p>
 <hr />
 <p>而罗杰最好的一场戏，是伯特·库珀死的那一天。</p>
-<p>那天是登月。全公司在一台电视机前面看。第二天伯特在家里去世了。</p>
-<p>罗杰接到消息，去了。</p>
-<p>回到公司，他站在楼上，看着底下那些人。</p>
-<p><strong>然后他做了一件事：他去找了唐。</strong></p>
-<p>他说他要重新买回这家公司，他要凑齐足够的股份，他需要唐留下来。</p>
-<p><strong>这是罗杰这一生唯一一次主动做成一件事。</strong></p>
-<p>他做成了。他跑了几家，谈了条件，把麦肯拉进来，用一种非常难看但有效的方式，把所有人的钱都保住了。</p>
+<p>那天是登月。唐一行在旅馆看电视；罗杰跟莫娜一家看；伯特在自己家里看。随后传来伯特去世的消息。</p>
+<p>罗杰到了公司。</p>
+<p>他伸手把伯特办公室门上的名牌摘了下来。卡特勒在这时候提出，也该让唐走了。</p>
+<p><strong>罗杰给唐打了电话，知道再不做点什么，就要连他也留不住了。</strong></p>
+<p>他去见麦肯的吉姆·霍巴特，谈的并不是把公司买回来。他请麦肯买下控股权，让广告公司作为独立子公司继续做事。</p>
+<p>麦肯愿意买百分之五十一。罗杰留下做总裁，唐也能保住工作。</p>
+<p>眼下要保住的是工作和合伙人的钱；为了拿到这两样，罗杰交出了原先握在自己手里的控制权。</p>
 <hr />
-<p><strong>而那件事的性质是：他把公司卖了。</strong></p>
-<p>他救了每一个人的钱包，代价是这家公司不存在了。</p>
-<p><strong>他一生唯一一次主动做成的事，是把他继承的那样东西处理掉。</strong></p>
+<p><strong>这一次他保住了公司，但公司已经有了另一个主人。</strong></p>
+<p>后来麦肯把子公司并进去，连门上挂什么名字也不再由他们决定。</p>
+<p>能谈到那份条件是罗杰做成的事；那份条件能管多久，却已经不是他能定的。</p>
 <hr />
 <p>伯特死后有一场戏，是这部剧最奇怪、也最动人的一段。</p>
 <p>唐一个人在空办公室里。伯特·库珀出现了——穿着袜子，笑着——然后开始唱歌跳舞。</p>
 <p>那首歌是《最好的东西是不要钱的》。</p>
 <p>那是唐的幻觉。</p>
-<p>而它出现的位置很准：<strong>它出现在这家公司即将被卖掉的时候，由这家公司最老的那个人唱出来。</strong></p>
+<p>他一走，办公室还得算股权、谈价钱。偏在这个时候，唐听见他唱，最好的东西不要钱。</p>
 <hr />
 <h2>6.3 什么都没有的那个</h2>
 <p>皮特·坎贝尔是这部剧里最不讨人喜欢的角色。</p>
@@ -93,15 +96,15 @@
 <hr />
 <h2>6.4 他说对了</h2>
 <p>而这一章的价值，在这一节。</p>
-<p><strong>皮特·坎贝尔是这部剧里唯一一个，反复说出正确判断的人。</strong></p>
+<p><strong>皮特不只会争位置。他也有几次看见了在座的人不愿看的生意。</strong></p>
 <p>回头看。</p>
-<p><strong>第一季，他就说过公司需要更认真地对待电视。</strong>没有人听。</p>
-<p><strong>第二季，他指出这家公司在人事上完全是靠关系运转的，没有任何专业标准。</strong></p>
-<p><strong>第三季，他提出应该开发黑人消费市场。</strong>他不是出于道德，他是看了数据——某个牌子的电视机在黑人社区里卖得非常好，而公司从来没有为这个群体做过任何东西。</p>
-<p>他把这个想法带到会议上。</p>
-<p><strong>所有人笑了。</strong></p>
-<p>罗杰讲了一个种族笑话。会议继续。</p>
-<p><strong>而皮特是对的。</strong>几年之后，整个行业都在做这件事。</p>
+<p>最清楚的一次，是他去找美国海军上将牌电视机的客户。</p>
+<p>他带来的不是一套政治主张，是这个牌子实际卖给了哪些人的数字。</p>
+<p><strong>第三季，他发现海军上将牌电视机在黑人顾客那里卖得好，提出直接向这群顾客做广告。</strong></p>
+<p>皮特以为把销售数字摆出来，客户就会看见一门生意。</p>
+<p>客户不肯接这条路。</p>
+<p>数字没有错。对他们来说，广告一打出去，被看见的就不只是顾客，还有公司愿意公开同谁打交道。</p>
+<p>皮特看见了机会，却不能替拿主意的人承担他们不肯碰的事。</p>
 <hr />
 <p><strong>第四季，他保住了这家新公司。</strong></p>
 <p>斯特林库珀德雷珀普赖斯成立之后，公司没有客户，快要死了。而在那段最难的日子里，一天到晚打电话、跑客户、把生意一个一个拉回来的人，是皮特。</p>
@@ -120,18 +123,18 @@
 <p><strong>皮特没有那样东西，而他一辈子在挣。</strong></p>
 <p>而这部剧对两个人的处理，值得看清楚。</p>
 <p><strong>它没有惩罚罗杰。</strong>罗杰活到最后，有钱，有一个新妻子，笑着退场。他从来没有被清算过。</p>
-<p><strong>它也没有奖励皮特的正确。</strong>他那些正确的判断，在当时一次都没有被采纳。他被笑，被无视，被人打。</p>
+<p><strong>它也没有因为皮特说对过，就马上把他放到能做决定的位置。</strong></p>
 <hr />
 <p><strong>这两件事加起来，是这一章真正的内容：</strong></p>
-<p><strong>在一个位置已经被分配好的地方，判断的对错不构成任何东西。</strong></p>
+<p><strong>判断有没有道理，和谁有权让它变成一件事，是两个问题。</strong></p>
 <p>罗杰说错一百次，位置还在。</p>
-<p>皮特说对五次，一次也没被听见。</p>
+<p>皮特说得早，有些话便没有进到下一步。</p>
 <hr />
 <p>而剧集在很后面给了一个补充。</p>
-<p><strong>皮特那些正确的判断，最后全部实现了。</strong>电视变成了主要媒介。行业开始专业化。黑人消费市场变成了一个巨大的市场。</p>
+<p>电视成了主要媒介，黑人顾客也被行业重新看见。这些变化未必需要等到有人给皮特记一笔功。</p>
 <p><strong>它们实现的时候，和皮特没有关系。</strong></p>
 <p>它们不是因为他说过而实现的。它们是因为时间到了而实现的。</p>
-<p><strong>他早说了几年，而"早说了几年"在一个机构里，等于说错了。</strong></p>
+<p><strong>有些时候，在机构里早说几年，收到的答复跟说错了没有两样。</strong></p>
 <hr />
 <p>罗杰有一个没有挣来的位置，并用玩笑承认它；皮特不断拿出正确判断，却因为说得太早而像说错。在已经分配座位的机构里，正确不会自动生成权威。</p>
 <p>“换个人是否会不同”不是用来羞辱可替代岗位的问题。它只是帮助辨认：我们希望留下的是一个位置，还是一种只有自己会带入工作的判断。</p>
