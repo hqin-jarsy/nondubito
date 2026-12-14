@@ -6,7 +6,10 @@
   <style>.essay-page-deck{font-family:var(--serif);font-size:1.15rem;line-height:1.45;color:rgba(245,240,232,.78);margin-top:.35rem;max-width:720px}html[data-lang="zh"] .essay-page-deck,html[data-lang="zh-hant"] .essay-page-deck{font-family:var(--cjk),serif}</style>
   <script>
 (function(){
-  var saved=localStorage.getItem('nd_lang')||localStorage.getItem('nondubito-lang')||'zh';
+  var requested=new URLSearchParams(window.location.search).get('lang');
+  var accepted=['en','zh','zh-hant'].includes(requested);
+  var saved=accepted?requested:(localStorage.getItem('nd_lang')||localStorage.getItem('nondubito-lang')||'zh');
+  if(accepted){localStorage.setItem('nd_lang',saved);localStorage.setItem('nondubito-lang',saved);}
   if(['en','zh','zh-hant'].indexOf(saved)===-1) saved='zh';
   document.documentElement.setAttribute('data-lang',saved);
   document.documentElement.lang=saved==='zh-hant'?'zh-Hant':(saved==='zh'?'zh-Hans':'en');
@@ -28,17 +31,17 @@
 <p>At the final council Tyrion praises Bran’s story and his possession of collective memory, then proposes an elective monarchy rather than automatic inheritance. The show has also made Bran’s lack of appetite appear reassuring. A ruler who wants nothing seems unlikely to burn a city for glory.</p>
 <p>The solution has real advantages. Memory can interrupt repetition; reduced private ambition can constrain abuse; election can break a murderous dynasty. Yet the reasoning begins to sound like a specification for equipment: extensive storage, no private objective, no hereditary reproduction of office. After eight seasons about people being turned into functions, the realm chooses the person most nearly described as a useful function.</p>
 <h2>What an archive cannot say</h2>
-<p>Before the battle at Winterfell, Theon apologizes to Bran. Bran remembers every betrayal and every victim more completely than anyone present. He nevertheless says, “Theon, you’re a good man. Thank you.” The statement does not follow mechanically from the record.</p>
+<p>In the godswood, Bran tells Theon that the choices he regrets have brought him home. As the Night King closes in, Bran speaks to him again. Bran remembers every betrayal and every victim more completely than anyone present. He nevertheless says, “Theon, you’re a good man. Thank you.” The statement does not follow mechanically from the record.</p>
 <p>That is precisely why it matters. Complete knowledge of a past does not itself determine what a person is now or what recognition may make possible next. For one moment, the archive makes a judgment inside a relationship. The scene preserves what the coronation risks losing: good rule cannot consist only of storing everything and desiring nothing. It also requires meeting particular people as more than the sum of their files.</p><p style="font-size:.95rem;color:var(--ink-muted);border-top:1px solid var(--cream-border);padding-top:1.5rem;margin-top:3rem;"><em>Game of Thrones, created by David Benioff and D. B. Weiss from George R. R. Martin’s A Song of Ice and Fire, aired from 2011 to 2019 across eight seasons and seventy-three episodes. These essays address the television series rather than the novels or later prequels.</em></p></div><div class="essay-body lang-zh" style="font-family:var(--cjk),serif;"><p style="font-family:var(--sans);font-size:.72rem;letter-spacing:.06em;color:var(--ink-muted);border-bottom:1px solid var(--cream-border);padding-bottom:1.25rem;margin-bottom:2.5rem;"><strong>版本说明：</strong>中文原作；简体与繁体同页切换。正文经逐篇编辑，保留论旨而减少提纲式重复。全剧剧透。</p><h2>8.1 "我不再是布兰·史塔克了"</h2>
-<p>第六季，布兰从长城以北回来。</p>
+<p>第六季，布兰在长城以北见到三眼乌鸦；山洞失守以后，梅拉带他往南走。</p>
 <p>他在那棵树下待了很久。他见到了三眼乌鸦——一个和树长在一起的老人。那个老人死了，而在死之前，他把那样东西交给了布兰。</p>
 <p><strong>布兰回来的时候，是被抬着回来的。</strong></p>
 <hr />
 <p>第七季，他到了临冬城。</p>
-<p>珊莎见到他，哭着抱住他。这是她五年来第一次见到自己的弟弟。</p>
+<p>珊莎见到多年未见的弟弟，哭着抱住他。</p>
 <p><strong>而布兰的反应是没有反应。</strong></p>
 <p>他坐在那儿，脸上什么都没有。</p>
-<p>珊莎说了一堆话——关于父亲，关于母亲，关于这些年。</p>
+<p>后来两人在神木林里说话。珊莎提起临冬城领主的位子，布兰说自己不能做领主。两个人说的已不是同一件事。</p>
 <p><strong>布兰说：我看见你在临冬城结婚的那一天。</strong></p>
 <p>他描述了那场婚礼的细节：雪落下来，她穿的什么。</p>
 <p><strong>然后他说：你那天很美。</strong></p>
@@ -53,11 +56,11 @@
 <h2>8.2 他放弃了什么</h2>
 <p>现在说清楚三眼乌鸦是什么。</p>
 <p><strong>它是一个视角。</strong></p>
-<p>它能看见过去发生的一切——不是记录，是现场。他可以站在几百年前的临冬城院子里，看着他父亲小时候练剑。</p>
+<p>它能看见过去发生的一切——不是记录，是现场。他可以站在自己出生以前的临冬城院子里，看着小时候的父亲练剑。</p>
 <p><strong>借助渡鸦与绿视野，它也能触及远处正在发生的事。</strong></p>
 <p><strong>而它的代价，剧集说得很清楚。</strong></p>
 <hr />
-<p>那个老人在死之前对布兰说过一句大意是：<strong>你永远不会再走路了。而你会飞。</strong></p>
+<p>初次见到三眼乌鸦时，那老人对布兰说过一句大意是：<strong>你永远不会再走路了。而你会飞。</strong></p>
 <p><strong>而实际的代价，比不能走路要大得多。</strong></p>
 <hr />
 <p><strong>布兰放弃的第一样东西，是"这件事发生在我身上"。</strong></p>
@@ -67,15 +70,15 @@
 <hr />
 <p><strong>第二样，是"我想要什么"。</strong></p>
 <p>第八季有一场戏，很短，而它是这个人物最清楚的一次。</p>
-<p>提利昂在临冬城试着了解他的经历与欲望。</p>
-<p><strong>布兰说：我大多时候活在过去。我什么都不想要了。</strong></p>
+<p>大战后的宴席上，提利昂谈起临冬城的领主之位，发现布兰无意要它。</p>
+<p><strong>布兰说：他已经没什么想要的了。他大多时候活在过去。</strong></p>
 <hr />
 <p><strong>第三样，也是最根本的：他放弃了"我"。</strong></p>
 <p>三眼乌鸦不是一个人，是一个位置。上一个坐在那儿的老人也曾经是某个人，而剧集从来没有告诉过我们他叫什么。</p>
 <p><strong>布兰坐上去了，然后布兰·史塔克这个人就没有了。</strong></p>
 <hr />
 <h2>8.3 剧集把这当成一个好结局</h2>
-<p>第八季最后一集，小议会开会，讨论谁来继位。</p>
+<p>第八季最后一集，各家领主在龙穴议定谁来继位。这还不是后来处理政务的小议会。</p>
 <p>提利昂做了一段发言。</p>
 <p><strong>他说：什么东西最能把人凝聚在一起？军队？黄金？旗帜？</strong></p>
 <p><strong>他说：是故事。</strong></p>
@@ -87,7 +90,7 @@
 <p><strong>在场的领主先后表示支持。</strong></p>
 <p>珊莎认可弟弟，却要求北境保持独立，不加入新的六国；琼恩不在场。</p>
 <p><strong>布兰成了国王。</strong></p>
-<p>而他说的第一句话是：<strong>你以为我大老远来，是为了别的吗？</strong></p>
+<p>当提利昂问他愿不愿担起这个位置时，他回答：<strong>你以为我大老远来，是为了别的吗？</strong></p>
 <hr />
 <p><strong>这一段在播出的时候引起了巨大的反弹，而反弹的理由是各种各样的。</strong></p>
 <p><strong>而我想指出的，是它在结构上真正的问题。</strong></p>
@@ -104,7 +107,7 @@
 <p>它们描述的不是一个好国王。<strong>它们描述的是一台好机器：不会自我复制，存储完整，没有自己的目标函数。</strong></p>
 <hr />
 <p><strong>而这部剧把这套推理当成了一个圆满的结局。</strong></p>
-<p>它没有让任何一个人在那间屋子里反对。它没有让任何一场后面的戏来质疑它。</p>
+<p>珊莎当场就不愿把北境交给这个新安排。可各家领主为什么会接受一个像布兰这样的人，余下的戏给这个问题留的时间很少。</p>
 <hr />
 <h2>8.4 另一种读法</h2>
 <p>现在必须公平地给出另一种读法，因为它是成立的。</p>
@@ -123,7 +126,7 @@
 <hr />
 <p><strong>这就是这一章的判断，而我不打算把它写成一个否定。</strong></p>
 <p><strong>布兰当国王这件事，可能确实是那个世界最好的选择。</strong></p>
-<p>一个不会有子嗣的国王，确实避免了继承战争。一个记得所有事情的国王，确实不会重复某些错误。一个没有欲望的国王，确实不会为了自己的荣耀发动一场战争。</p>
+<p>不让王位自动传给下一代，可以拆掉一种争端，却不能保证往后没有继承之争。记得旧事，可以少犯一些旧错；无意求取私人的荣耀，也可以少一种滥权的理由。</p>
 <p><strong>而这些好处，全部来自同一件事：他已经不完全是一个人了。</strong></p>
 <p><strong>这部剧的解决方案是：既然人当权力的持有者是危险的，那就找一个不太是人的。</strong></p>
 <hr />
@@ -132,17 +135,17 @@
 <hr />
 <h2>8.5 席恩那一夜</h2>
 <p>而这个人物身上，有一场戏和这一切都相反，值得放在最后。</p>
-<p>第二章讲过：临冬城之战的前夜，席恩在神木林守着布兰。</p>
-<p>席恩说他很抱歉。</p>
+<p>大战当夜，席恩在神木林守着布兰。他想为过去道歉，布兰先说，那些路把他带回了家。到了夜王逼近的时候，布兰又叫住他。</p>
+
 <p><strong>布兰说：席恩，你是个好人。谢谢你。</strong></p>
 <hr />
-<p><strong>这句话是布兰在整个第八季里，唯一一次说的、不是信息的话。</strong></p>
-<p>他其他所有的台词都是数据：某年某月发生了什么，某个人在哪里，夜王要来了。</p>
+<p><strong>布兰在这里说的话，和他提供的那些消息不一样。</strong></p>
+<p>他没有在告诉席恩敌人在哪里，也不用再给他一条命令。</p>
 <p><strong>而这一句是一个判断。</strong></p>
-<p><strong>而且是一个和证据不符的判断——第二章说过，席恩做过的事情没有一件被抵消。</strong></p>
+<p><strong>它并不抹掉那些已经发生的事。第二章讲过，席恩做过的事没有一件因此倒转。</strong></p>
 <hr />
 <p><strong>说这句话的人，是那个记得所有事情的人。</strong></p>
-<p><strong>他记得席恩背叛了罗柏。他记得那两个被烧死的农家孩子。他记得席恩告发了珊莎。</strong></p>
+<p><strong>他记得席恩背叛了罗柏。他记得那两个被烧死的农家孩子。他也记得席恩后来和珊莎一道逃出临冬城。</strong></p>
 <p><strong>他知道得比任何人都多，而他给出的判断是：你是个好人。</strong></p>
 <hr />
 <p><strong>这一刻，那份档案说了一句档案说不出来的话。</strong></p>

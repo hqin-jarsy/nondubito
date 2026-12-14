@@ -6,7 +6,10 @@
   <style>.essay-page-deck{font-family:var(--serif);font-size:1.15rem;line-height:1.45;color:rgba(245,240,232,.78);margin-top:.35rem;max-width:720px}html[data-lang="zh"] .essay-page-deck,html[data-lang="zh-hant"] .essay-page-deck{font-family:var(--cjk),serif}</style>
   <script>
 (function(){
-  var saved=localStorage.getItem('nd_lang')||localStorage.getItem('nondubito-lang')||'zh';
+  var requested=new URLSearchParams(window.location.search).get('lang');
+  var accepted=['en','zh','zh-hant'].includes(requested);
+  var saved=accepted?requested:(localStorage.getItem('nd_lang')||localStorage.getItem('nondubito-lang')||'zh');
+  if(accepted){localStorage.setItem('nd_lang',saved);localStorage.setItem('nondubito-lang',saved);}
   if(['en','zh','zh-hant'].indexOf(saved)===-1) saved='zh';
   document.documentElement.setAttribute('data-lang',saved);
   document.documentElement.lang=saved==='zh-hant'?'zh-Hant':(saved==='zh'?'zh-Hans':'en');
@@ -25,7 +28,7 @@
 <p>Varys asks Tyrion to imagine a room containing a king, a priest, a rich man, and a sellsword. Each great man orders the armed commoner to kill the other two. Who lives? The riddle separates force from the stories that direct force. Power resides where people believe it resides, Varys says; a very small man can cast a very large shadow.</p>
 <p>Littlefinger, Varys, and Tyrion accept that premise but act on it differently. Littlefinger destabilizes belief. Varys tries to manage it for “the realm.” Tyrion works within it, searching for arrangements that can hold.</p>
 <h2>Ladder, realm, bargain</h2>
-<p>Littlefinger knows stable hierarchies will never elevate a minor house far enough. Disorder creates vacancies, so he manufactures suspicion and profits from the movement. His method fails when Sansa and Arya compare accounts. “Chaos is a ladder” works only while other people can be kept from speaking directly to one another.</p>
+<p>Littlefinger knows stable hierarchies will never elevate a minor house far enough. Disorder creates vacancies, so he manufactures suspicion and profits from the movement. His method fails when Sansa and Arya turn the accusations on him and Bran supplies what only he could know. “Chaos is a ladder” works only while other people can be kept from speaking directly to one another.</p>
 <p>Varys is nearly the opposite. He seeks continuity and repeatedly changes rulers in pursuit of it. Yet “the realm” cannot answer him. He decides who should rule, who may be poisoned, and whose death is an acceptable entry in a national ledger. The objective is less selfish than Littlefinger’s; the person being calculated experiences the same absence of consent.</p>
 <p>Tyrion believes problems can be negotiated. His best work finds incentives and compromises, from King’s Landing to Meereen. The method weakens when an opponent does not seek continued coexistence or when trust itself has become strategically irrational. His late failures are not simply stupidity. They reveal the boundary of a craft built for people who still share an account book.</p>
 <h2>Who gets to calculate</h2>
@@ -52,7 +55,7 @@
 <hr />
 <h2>7.2 小指头：混乱是阶梯</h2>
 <p>培提尔·贝里席出身极低。</p>
-<p>他家在指头半岛，一块小得几乎不算封地的地方。他祖父是布拉佛斯来的雇佣兵。他被寄养在徒利家，和凯特琳一起长大。</p>
+<p>他家在指头半岛，一块小得几乎不算封地的地方。他来自一个不起眼的小领主家。他被寄养在徒利家，和凯特琳一起长大。</p>
 <p><strong>他爱上了凯特琳。他为她和布兰登·史塔克决斗，被打得几乎死掉。</strong></p>
 <p>他后来成了君临的财政大臣。</p>
 <hr />
@@ -72,7 +75,7 @@
 <p><strong>所以他的策略不是站在某一边。他的策略是让局面持续动荡。</strong></p>
 <hr />
 <p>回头看他做的事情：</p>
-<p><strong>他向奈德提供了那把匕首的假线索，那是史塔克和兰尼斯特开战的引信。</strong></p>
+<p><strong>他把匕首的来历编给了凯特琳和奈德，那是史塔克和兰尼斯特开战的引信。</strong></p>
 <p><strong>他在奈德最需要人的时候背叛了他——那句"我警告过你不要信我"。</strong></p>
 <p><strong>他促成了乔佛里的毒杀。</strong></p>
 <p><strong>他把珊莎带走，杀了自己的妻子，控制了鹰巢城。</strong></p>
@@ -88,7 +91,7 @@
 <p><strong>"混乱是阶梯"这句话，需要一个前提：所有人都可以被挑动。</strong></p>
 <p>他这一生的每一次成功，都建立在两个人互相猜疑上。史塔克和兰尼斯特，凯特琳和莱莎，乔佛里和提利昂。</p>
 <p><strong>而他死于两个人不猜疑。</strong></p>
-<p>珊莎和艾莉亚之间确实有摩擦，那是真的。而她们做了一件他没有预料到的事：<strong>她们对了一次话。</strong></p>
+<p>珊莎和艾莉亚之间确实有摩擦，那是真的。而她们做了一件他没有预料到的事：<strong>她们最后在同一间大厅里，和布兰一道把各自知道的事摆在了小指头面前。</strong></p>
 <p><strong>他这套东西的解法，不需要比他聪明。只需要两个人愿意先确认一下。</strong></p>
 <hr />
 <h2>7.3 瓦里斯：为了王国</h2>
@@ -104,14 +107,14 @@
 <hr />
 <p><strong>而剧集用八季证明了他是认真的。</strong></p>
 <p>回头看他做的事，看那条线：</p>
-<p><strong>他效力于伊里斯。</strong>伊里斯发疯之后，他不出声。</p>
-<p><strong>他效力于劳勃。</strong>劳勃是个昏君，而他至少让国家安定了十七年。</p>
-<p><strong>他曾经派人去毒杀丹妮莉丝，因为她当时是内战的火种。</strong></p>
+<p><strong>他先后效力于伊里斯和推翻伊里斯的劳勃。</strong></p>
+<p><strong>他效力于劳勃。</strong>王位换了，瓦里斯仍留在宫廷里。</p>
+<p><strong>劳勃要除掉怀孕的丹妮莉丝时，瓦里斯参与了把命令送出去的事。</strong></p>
 <p><strong>后来他转而支持丹妮莉丝，因为他判断她是最好的选择。</strong></p>
 <p><strong>他救了提利昂。</strong>在提利昂被判死刑的那一夜，是瓦里斯打开了那扇门。</p>
 <p><strong>而在最后，他转向了。</strong></p>
 <hr />
-<p>第八季，他判断丹妮莉丝会烧掉君临。</p>
+<p>第八季，他越来越不相信丹妮莉丝会为了城里的百姓收手。</p>
 <p>他做了他这一生一直在做的事：<strong>他开始为下一个人选做准备。</strong></p>
 <p>他被抓了。丹妮莉丝要烧死他。</p>
 <p><strong>他的最后一段话，是对提利昂说的：</strong></p>
@@ -142,11 +145,11 @@
 <p>他在这部剧里做过的实事，比任何一个人都多。</p>
 <p><strong>第二季，他当代理首相，守住了君临。</strong>他清理了那个腐败的班子，他调走了一批人，他在黑水河之战里组织了防御，他亲自带兵冲出去。</p>
 <p><strong>而战后所有的功劳归了他父亲。他被踢出去了，还被人在脸上砍了一刀。</strong></p>
-<p><strong>第五季，他在弥林替丹妮莉丝管城。</strong>他做的是最枯燥的事：谈判、妥协、和奴隶主签一个所有人都不满意的协议。</p>
-<p><strong>第六季之后，他是丹妮莉丝的首相。</strong></p>
+<p><strong>第五季他到了弥林，第六季丹妮莉丝不在城中时，他参与治理。</strong>他做的是最枯燥的事：谈判、妥协、和奴隶主签一个所有人都不满意的协议。</p>
+<p><strong>第六季结束时，丹妮莉丝任命他为女王之手。</strong></p>
 <hr />
 <p><strong>而这一章要说的，是他那套东西的失效。</strong></p>
-<p><strong>从第七季开始，提利昂的每一个建议都是错的。</strong></p>
+<p><strong>第七季起，他的几次重要建议接连出了问题。</strong></p>
 <p>他建议不要直接攻打君临，转而拿下凯岩城；计划本身奏效，联盟却在别处接连遭到重创。</p>
 <p>他建议去长城以北抓一只死人来说服瑟曦，结果是死了一条龙，而夜王有了一条龙。</p>
 <p>他相信瑟曦会守约。这个判断错得非常离谱，而他自己应该是最不该犯这个错的人。</p>
@@ -168,7 +171,7 @@
 <p>现在把三个人放在一起。</p>
 <p><strong>小指头的答案是：权力属于制造混乱的人。</strong>他死于两个人没有互相猜疑。</p>
 <p><strong>瓦里斯的答案是：权力应该服务于王国。</strong>他死于替一个抽象名词做决定，而那个决定被具体的人识破了。</p>
-<p><strong>提利昂的答案是：权力属于把事情做好的人。</strong>他活了下来，而他在最后几季里几乎没有一件事做对。</p>
+<p><strong>提利昂的答案是：权力属于把事情做好的人。</strong>他活了下来，却不得不承认，先前奏效的那套办法救不了眼前的局。</p>
 <hr />
 <p><strong>而回到那个谜语。</strong></p>
 <p>瓦里斯说：权力存在于人们相信它存在的地方。</p>

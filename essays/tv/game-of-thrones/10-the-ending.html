@@ -6,7 +6,10 @@
   <style>.essay-page-deck{font-family:var(--serif);font-size:1.15rem;line-height:1.45;color:rgba(245,240,232,.78);margin-top:.35rem;max-width:720px}html[data-lang="zh"] .essay-page-deck,html[data-lang="zh-hant"] .essay-page-deck{font-family:var(--cjk),serif}</style>
   <script>
 (function(){
-  var saved=localStorage.getItem('nd_lang')||localStorage.getItem('nondubito-lang')||'zh';
+  var requested=new URLSearchParams(window.location.search).get('lang');
+  var accepted=['en','zh','zh-hant'].includes(requested);
+  var saved=accepted?requested:(localStorage.getItem('nd_lang')||localStorage.getItem('nondubito-lang')||'zh');
+  if(accepted){localStorage.setItem('nd_lang',saved);localStorage.setItem('nondubito-lang',saved);}
   if(['en','zh','zh-hant'].indexOf(saved)===-1) saved='zh';
   document.documentElement.setAttribute('data-lang',saved);
   document.documentElement.lang=saved==='zh-hant'?'zh-Hant':(saved==='zh'?'zh-Hans':'en');
@@ -25,12 +28,15 @@
 <p>Ned’s execution does not merely surprise viewers; it selects among them. Anyone requiring a story to distribute outcomes according to visible desert receives an early reason to leave. The Red Wedding, Oberyn’s death, and years of unresolved plots continue the selection. Those who remain learn not to trust self-description, not to assume prominence guarantees survival, and not to demand immediate resolution.</p>
 <p>This is more than taste. It is a competence the series cultivates. Viewers track distant lines, test speeches against behavior, and live between seasons without knowing which interpretation will survive. The show’s relationship with its audience comes to rest on a tacit promise: it will provide the material and leave judgment active.</p>
 <h2>A verdict in a cell</h2>
-<p>After Daenerys burns King’s Landing, Tyrion retells her history to Jon—Astapor, Meereen, the khals, the Tarlys—and concludes that she will never stop. Jon resists, then kills her. The direction of her transformation has long support: punitive symmetry, a liberator’s demand for recognition, the substitution of fear for love. What is missing is not motive but sequence.</p>
-<p>Meereen showed how conquest becomes the difficult work of rule. Westeros provides almost no comparable interval. Advisers able to oppose Daenerys vanish one by one, but the series never gives her the scene in which she notices that nobody in the room says no anymore. Motives accumulate; intermediate choices disappear. Tyrion’s speech must therefore carry work that dramatized time would have let the audience perform.</p>
+<p>After Daenerys burns King’s Landing, Tyrion reminds Jon of the slavers of Astapor, the nobles in Meereen, and the Dothraki khals. He asks whom Jon now has to protect, including his sisters. Jon insists that she is still his queen. He later appeals to Daenerys for mercy in person before killing her. The direction of her transformation has long support: punitive symmetry, a liberator’s demand for recognition, the substitution of fear for love. What is missing is not motive but sequence.</p>
+<p>Meereen showed how conquest becomes the difficult work of rule. Westeros provides almost no comparable interval. Advisers able to oppose Daenerys vanish one by one, but the series gives little time to what the loss of those relationships does to the way she decides. Motives accumulate; intermediate choices disappear. Tyrion’s speech must therefore carry work that dramatized time would have let the audience perform.</p>
 <h2>Compression changes the relationship</h2>
 <p>The last two seasons contain thirteen episodes. Whatever the production history, the narrative result is compression, and the simplest way to compress a process is to state its conclusion. The irony is severe: the viewers most likely to reach the finale are precisely those trained for years to resist a delivered verdict.</p>
 <p>That helps explain why disappointment often sounded like betrayal. A weak ending disappoints; betrayal describes a changed relation. The series had gathered an audience by respecting its unfinished judgment, then ended by summarizing what that judgment should be.</p>
-<p>An ending truer to the earlier practice would not necessarily spare Daenerys or change Jon’s act. It would create enough steps for viewers to arrive without Tyrion’s closing argument and leave room afterward for more than one name—necessity, treason, love, murder—to remain in conflict. A work cannot teach people to judge and then safely withdraw the invitation. The gift changes its recipients; they will use it on the giver too.</p><p style="font-size:.95rem;color:var(--ink-muted);border-top:1px solid var(--cream-border);padding-top:1.5rem;margin-top:3rem;"><em>Game of Thrones, created by David Benioff and D. B. Weiss from George R. R. Martin’s A Song of Ice and Fire, aired from 2011 to 2019 across eight seasons and seventy-three episodes. These essays address the television series rather than the novels or later prequels.</em></p></div><div class="essay-body lang-zh" style="font-family:var(--cjk),serif;"><p style="font-family:var(--sans);font-size:.72rem;letter-spacing:.06em;color:var(--ink-muted);border-bottom:1px solid var(--cream-border);padding-bottom:1.25rem;margin-bottom:2.5rem;"><strong>版本说明：</strong>中文原作；简体与繁体同页切换。正文经逐篇编辑，保留论旨而减少提纲式重复。全剧剧透。</p><h2>10.1 那一剑，再说一次</h2>
+<p>An ending truer to the earlier practice would not necessarily spare Daenerys or change Jon’s act. It would create enough steps for viewers to arrive without Tyrion’s closing argument and leave room afterward for more than one name—necessity, treason, love, murder—to remain in conflict. A work cannot teach people to judge and then safely withdraw the invitation. The gift changes its recipients; they will use it on the giver too.</p>
+<h2>Where the reader takes over</h2>
+<p>Have you ever given someone something they could really use and later asked them to use it your way? If people came to trust you because you left room for their judgment, what would change if you stopped leaving that room?</p>
+<p>And there is one more question for this series. I chose the order of these essays, the scenes to revisit, and the points at which to stop. In the last one I argue that a show once trusted its viewers and later told them what to think. That argument is a conclusion about the show, too. As you read these ten essays, where did you come to your own judgment? Where should I have stopped sooner and let you walk the rest of the way?</p><p style="font-size:.95rem;color:var(--ink-muted);border-top:1px solid var(--cream-border);padding-top:1.5rem;margin-top:3rem;"><em>Game of Thrones, created by David Benioff and D. B. Weiss from George R. R. Martin’s A Song of Ice and Fire, aired from 2011 to 2019 across eight seasons and seventy-three episodes. These essays address the television series rather than the novels or later prequels.</em></p></div><div class="essay-body lang-zh" style="font-family:var(--cjk),serif;"><p style="font-family:var(--sans);font-size:.72rem;letter-spacing:.06em;color:var(--ink-muted);border-bottom:1px solid var(--cream-border);padding-bottom:1.25rem;margin-bottom:2.5rem;"><strong>版本说明：</strong>中文原作；简体与繁体同页切换。正文经逐篇编辑，保留论旨而减少提纲式重复。全剧剧透。</p><h2>10.1 那一剑，再说一次</h2>
 <p>第一章从奈德·史塔克的死开始。</p>
 <p>那一剑做的事情，是取消了一套观看方式：<strong>你不能再根据一个人物的道德位置，推断他的结局。</strong></p>
 <p>从那以后，观众只能去看。</p>
@@ -39,13 +45,13 @@
 <p><strong>它筛选了观众。</strong></p>
 <hr />
 <p><strong>一个想要清楚结论的人，在第一季第九集就走了。</strong></p>
-<p>这不是一个比喻。那一集播出之后，有大量的观众停止追这部剧，理由说得很直接：<strong>这不公平。</strong></p>
-<p><strong>而这句话是准确的。它确实不公平——因为这部剧不打算按"公平"这个原则来分配结局。</strong></p>
+<p>这里说的筛选，不是说能数出那一晚谁走了。那一剑让人看见：如果等的是一个好人总能在最后一刻获救的故事，那就等错了。</p>
+<p><strong>而这句话是准确的。它确实不公平——因为这部剧没有许诺按人的德行分配结局。</strong></p>
 <hr />
 <p><strong>留下来的那批人，是被筛过一遍的。</strong></p>
 <p>而之后的七年里，这个筛子一直在用。</p>
 <p>红色婚礼。<strong>罗柏、凯特琳和怀孕的塔莉莎，在一场婚宴上被杀。</strong>预警没有在最后变成救兵或转机。</p>
-<p>奥柏伦·马泰尔。<strong>他赢了那场决斗，然后因为多说了几句话，头被捏碎了。</strong></p>
+<p>奥柏伦·马泰尔。<strong>他本已占了上风，却坚持要对手开口认罪，最后连命也输了。</strong></p>
 <p><strong>每一次，都有人走。</strong></p>
 <p><strong>而每一次留下来的人，都在这套训练里往前走了一格。</strong></p>
 <hr />
@@ -67,21 +73,21 @@
 <h2>10.3 然后它给了一个结论</h2>
 <p><strong>第八季最后两集里，有一场戏，是这一切的具体位置。</strong></p>
 <p>丹妮莉丝烧掉了君临。提利昂被关起来了。</p>
-<p><strong>乔恩来牢里见他。</strong></p>
+<p><strong>琼恩来牢里见他。</strong></p>
 <p>而提利昂做了一段发言。</p>
 <p><strong>他把丹妮莉丝的一生重述了一遍。</strong></p>
-<p>从阿斯塔波开始：她烧死了那里的主人。渊凯：她钉死了那些人。弥林：一百六十三个。多斯拉克：她烧了整个卡奥的帐篷。塔利父子：她烧了他们。君临：她烧了整座城。</p>
-<p><strong>然后他得出结论：她一直是这样的人。她相信自己在做好事。她永远不会停。</strong></p>
-<p><strong>他说：她必须死。</strong></p>
-<p>乔恩听完了，反驳了几句，然后走了出去。</p>
+<p>提利昂提到阿斯塔波的奴隶主、弥林被钉死的贵族、多斯拉克的卡奥。每一次死的似乎都是坏人，每一次旁人都为她叫好。他问琼恩：如今谁才是百姓最大的威胁？又问，他的两个妹妹怎么办？</p>
+<p>他担心她会继续这样做，恰恰因为她确信自己做的是好事。琼恩仍说她是女王；离开牢房之后，他还去当面求她宽恕别人。</p>
+
+<p>琼恩听完了，反驳了几句，然后走了出去。</p>
 <p><strong>然后他去做了。</strong></p>
 <hr />
 <p><strong>这一场戏，是这部剧对观众做的那件事的具体位置。</strong></p>
-<p><strong>它不是通过乔恩说给乔恩听的。</strong></p>
-<p><strong>它是通过乔恩，说给观众听的。</strong></p>
+<p><strong>琼恩听见的是劝说；观众与此同时也听见了一份对前八季的总结。</strong></p>
+<p><strong>在我看来，这份总结承担了原可以由别的场面来承担的工作。</strong></p>
 <p>因为在那之前，观众还在争。有人认为她做的是对的，有人认为她已经越线了很久，有人认为剧集没有给够过程。</p>
 <p><strong>而那一段发言之后，剧集表态了。</strong></p>
-<p>它给了一个总结陈词，然后让主角照着执行。</p>
+<p>提利昂没有把琼恩接下来要做的事一句话说破，但这场劝说把戏推得很近，接下来的见面也就很难不被当作它的结果。</p>
 <hr />
 <p><strong>而第九章讲过：她的转向，方向是对的。</strong></p>
 <p>一个解放者变成一个征服者，这条线从第一季就在铺，而且铺得很清楚。头衔，斗兽场，那一百六十三个人，"那就让恐惧来吧"。</p>
@@ -91,7 +97,7 @@
 <p><strong>而这两样在观感上完全不同：一堆动机加一个瞬间，观众会觉得被通知了；十几个各自站得住的小决定，观众会觉得自己看着它发生。</strong></p>
 <hr />
 <p><strong>而缺的那些步骤，剧集自己都埋了种子，只是没有长。</strong></p>
-<p><strong>它没有让她真的统治一次维斯特洛。</strong>弥林那几季做对了——她占了城，然后发现统治比征服难得多。那几季被很多人嫌闷，而它恰恰是唯一一段展示了过程的。到了维斯特洛，她一场都没统治过。她登陆，她在龙石岛生气，然后她烧了君临。</p>
+<p><strong>它没有让她真的统治一次维斯特洛。</strong>弥林那几季做对了——她占了城，然后发现统治比征服难得多。那几季被很多人嫌闷，而它恰恰是唯一一段展示了过程的。到了维斯特洛，她一场都没统治过。她登陆之后，马上要处理结盟、作战和继承权。剧里留给她在当地治理的篇幅，远少于弥林那几季。</p>
 <p><strong>它没有展示能对她说不的人是怎么一个一个消失的。</strong>巴利斯坦死了。乔拉死了。达里奥留在了弥林。弥桑黛被斩。提利昂和瓦里斯转向了她的对立面。<strong>这条线剧集全部拍了，而它从来没有把它当成一条线来拍。</strong></p>
 <p>它没有拍过她注意到这件事。<strong>没有拍过某一次她提出一个方案，环视一圈，发现没有人反对，而三年前这个方案会被巴利斯坦当场顶回去。</strong></p>
 <p><strong>"没有人再反对我了"这件事本身，需要一场戏。而它一场都没有。</strong></p>
@@ -114,18 +120,18 @@
 <p><strong>这不是一部烂剧引起的失望。这是一部好剧引起的背叛感。</strong></p>
 <p>失望是对作品的。<strong>背叛感是对关系的。</strong></p>
 <p><strong>因为前七年确实建立了一种关系，而那种关系的内容，就是"我不替你下判断"。</strong></p>
-<p>那份要求重拍最后一季的请愿书，签名超过了一百万。<strong>这个数字不成比例于"结局不好看"。</strong></p>
-<p><strong>它成比例于一件别的事：一批被培养了七年的读者，被通知那个能力不再需要了。</strong></p>
+<p>那份要求重拍最后一季的请愿书，签名超过了一百万。<strong>这个数字能说明不满的规模，不能替一百万个人说出不满的理由。</strong></p>
+<p><strong>我想解释的是，为什么一部分人的不满听起来更像遭到背叛。</strong></p>
 <hr />
 <h2>10.5 它为什么会这样</h2>
 <p><strong>而这一章不打算把它写成一次背叛。</strong></p>
 <p><strong>因为它更可能是一次压缩的必然产物。</strong></p>
 <hr />
-<p><strong>原著没有写完。主创想收工。HBO 给了他们提前结束的自由——他们本可以要更多集，而他们选择了少。</strong></p>
+<p><strong>剧集走完时，原著系列还没有写完。至于制作上的选择，各有说法。我们在成片里能量出来的，是最后两季只有十三集。</strong></p>
 <p><strong>最后两季一共十三集，而它们要走完的路，按前面几季的节奏至少需要两季。</strong></p>
 <hr />
 <p><strong>而"时间不够"和"下发结论"这两件事，在结果上是同一件。</strong></p>
-<p><strong>因为压缩过程的唯一办法，就是直接给结论。</strong></p>
+<p><strong>压缩过程时，直接给结论是最省事的一种办法。</strong></p>
 <p>你要在六集里走完两季的路，你只能跳过步骤。</p>
 <p>跳过步骤之后，观众跟不上。</p>
 <p>跟不上之后，你必须解释。</p>
@@ -134,23 +140,23 @@
 <p><strong>所以提利昂在牢里那段独白，不是一个多余的败笔。</strong></p>
 <p><strong>它是压缩的必然产物。</strong></p>
 <p>一旦决定了要在六集里结束，那段独白就必须存在——<strong>因为没有它，观众会彻底断线。</strong></p>
-<p><strong>剧集知道自己跳过了那些步骤。那段独白是它试图补上的东西。</strong></p>
+<p><strong>在成片里，那段独白担起了此前省掉的那些步骤。</strong></p>
 <p><strong>而补的方式，是告诉你结论。</strong></p>
 <hr />
 <p><strong>这才是最完整的说法：</strong></p>
-<p><strong>它不是选择了下发结论。它是被自己的时间表逼到了那里。</strong></p>
+<p><strong>它的时间表把它推向了这样的收尾。换一种收法，前面的取舍也得跟着变。</strong></p>
 <p><strong>而它的观众，恰恰是最不能接受这个的一批。</strong></p>
 <hr />
 <h2>10.6 那会是什么样子</h2>
 <p><strong>如果留出空间，最后那一集会有什么不同？</strong></p>
 <p><strong>我认为差别不在钟声之后她做了什么，差别在那之后剧集说了什么。</strong></p>
 <p><strong>提利昂那场戏，应该整个删掉。</strong></p>
-<p>乔恩杀她，不解释。<strong>没有人在事后总结她是什么。没有一段把她的一生串起来的独白。</strong></p>
+<p>琼恩杀她，不解释。<strong>没有人在事后总结她是什么。没有一段把她的一生串起来的独白。</strong></p>
 <p>她死在他怀里。画面结束。</p>
 <p><strong>然后剧集不告诉你那是弑君还是弑亲，是必要还是背叛。</strong></p>
 <hr />
-<p><strong>而这样一来，最后那场小议会也不能用现在这个版本。</strong></p>
-<p>现在的版本是：所有人坐下来，冷静地讨论谁该继位，气氛几乎是轻快的。<strong>那场戏的功能，是宣布事情已经解决了。</strong></p>
+<p><strong>而那场决定谁来继位的龙穴会议，也可以另写。</strong></p>
+<p>龙穴里其实有争执：灰虫子不肯放人，珊莎要求北境独立。不过选王一经提出，几家领主很快就表了态。至于后来布兰的小议会，已是另一个场面。<strong>我想让这一场多留下几笔没有谈拢的账。</strong></p>
 <p><strong>它应该是难看的、没定论的、有人当场不服的。</strong></p>
 <hr />
 <p><strong>而这需要多一季，可能两季。</strong></p>

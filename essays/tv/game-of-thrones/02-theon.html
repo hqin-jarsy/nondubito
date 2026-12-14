@@ -6,7 +6,10 @@
   <style>.essay-page-deck{font-family:var(--serif);font-size:1.15rem;line-height:1.45;color:rgba(245,240,232,.78);margin-top:.35rem;max-width:720px}html[data-lang="zh"] .essay-page-deck,html[data-lang="zh-hant"] .essay-page-deck{font-family:var(--cjk),serif}</style>
   <script>
 (function(){
-  var saved=localStorage.getItem('nd_lang')||localStorage.getItem('nondubito-lang')||'zh';
+  var requested=new URLSearchParams(window.location.search).get('lang');
+  var accepted=['en','zh','zh-hant'].includes(requested);
+  var saved=accepted?requested:(localStorage.getItem('nd_lang')||localStorage.getItem('nondubito-lang')||'zh');
+  if(accepted){localStorage.setItem('nd_lang',saved);localStorage.setItem('nondubito-lang',saved);}
   if(['en','zh','zh-hant'].indexOf(saved)===-1) saved='zh';
   document.documentElement.setAttribute('data-lang',saved);
   document.documentElement.lang=saved==='zh-hant'?'zh-Hant':(saved==='zh'?'zh-Hans':'en');
@@ -28,10 +31,10 @@
 <p>Ramsay Bolton uses pain, but pain is not the finished product. He offers escape and revokes it, repeats hope until hope becomes dangerous, then asks a simple question: What is your name? “Reek” must eventually come from Theon’s own mouth.</p>
 <p>Forced action leaves an inner sentence—this is being done to me. Forced self-description tries to remove even that refuge. Once Theon accepts that no self remains beyond Ramsay’s definition, escape becomes almost unintelligible. Running requires someone who can say, I am the person who should leave.</p>
 <h2>Responsibility restores the subject</h2>
-<p>Sansa’s arrival does not awaken him through affection. She confronts him with what he did. Reek has no past and therefore cannot answer for the murdered boys; Theon Greyjoy does. Responsibility becomes the unexpected route back to a name. He helps Sansa escape, returns to Winterfell, and finally chooses to defend Bran.</p>
+<p>Sansa’s arrival does not awaken him through affection. Ramsay makes him apologize to her for her brothers’ deaths. In a later conversation with Sansa, Theon is the one who tells her that the boys he killed were not her brothers. Reek has no past and therefore cannot answer for the murdered boys; Theon Greyjoy does. Responsibility becomes the unexpected route back to a name. He helps Sansa escape, returns to Winterfell, and finally chooses to defend Bran.</p>
 <p>Bran’s last words to him—“Theon, you’re a good man. Thank you”—do not erase betrayal or murder. They refuse a different erasure: the idea that the worst acts have already used up every future description of the person who committed them. Theon dies neither innocent nor reducible to his guilt. He dies as the person who has again become capable of choosing and answering.</p><p style="font-size:.95rem;color:var(--ink-muted);border-top:1px solid var(--cream-border);padding-top:1.5rem;margin-top:3rem;"><em>Game of Thrones, created by David Benioff and D. B. Weiss from George R. R. Martin’s A Song of Ice and Fire, aired from 2011 to 2019 across eight seasons and seventy-three episodes. These essays address the television series rather than the novels or later prequels.</em></p></div><div class="essay-body lang-zh" style="font-family:var(--cjk),serif;"><p style="font-family:var(--sans);font-size:.72rem;letter-spacing:.06em;color:var(--ink-muted);border-bottom:1px solid var(--cream-border);padding-bottom:1.25rem;margin-bottom:2.5rem;"><strong>版本说明：</strong>中文原作；简体与繁体同页切换。正文经逐篇编辑，保留论旨而减少提纲式重复。全剧剧透。</p><h2>2.1 一个从来没有位置的人</h2>
 <p>席恩·葛雷乔伊在临冬城长大，而他不是史塔克家的人。</p>
-<p>他九岁那年，他父亲起兵反叛，败了。作为条件之一，他被送到奈德·史塔克手里，当人质。</p>
+<p>他父亲巴隆起兵反叛失败之后，席恩还是个孩子，就被送到奈德手里，当了人质。</p>
 <p><strong>这个安排的性质，剧集交代得很清楚：如果葛雷乔伊家再反，奈德就杀了他。</strong></p>
 <p>而奈德没有把他当囚犯养。他和罗柏一起长大，一起练剑，一起打猎，一起去妓院。他叫奈德"大人"，而实际相处是家人。</p>
 <p><strong>十年。</strong></p>
@@ -48,7 +51,7 @@
 <p><strong>这是他一生中第一次被派去做一件重要的事。</strong></p>
 <p>他回去了。他见到了他父亲。</p>
 <p><strong>而他父亲的第一句话，是嘲笑他的衣服。</strong></p>
-<p>他穿的是绿石地的样式。他父亲说：你穿得像个南方人。</p>
+<p>他父亲一见衣服，就讥他打扮得像个外人。</p>
 <p>他姐姐雅拉——他不认识她——在路上骗了他，让他当众出丑。</p>
 <p>他父亲说的那句最狠：<strong>你不是我的儿子了。史塔克家养的你。</strong></p>
 <hr />
@@ -74,7 +77,7 @@
 <p><strong>折磨是手段。拉姆齐真正在做的，是另一件事。</strong></p>
 <p>看那个流程：</p>
 <p><strong>第一步，他先给了席恩希望。</strong>他假扮成一个来救他的人，把他从架子上放下来，带着他骑马逃跑，跑了很远——然后把他带回了原来那个地方。</p>
-<p><strong>第二步，他反复这样做。</strong>放开，抓回来。给一次希望，再收走。</p>
+<p>跑出去又回到原处。从此再有人说要带他走，他很难相信那是条出路。</p>
 <p><strong>第三步，他开始改造席恩的自我描述。</strong></p>
 <p>他给了他一个新名字：<strong>臭佬。</strong></p>
 <p>然后他一遍一遍地问：</p>
@@ -104,15 +107,15 @@
 <hr />
 <p>而这一段的转折，不是他忽然醒了。</p>
 <p><strong>是珊莎需要他。</strong></p>
-<p>她被囚禁、被强奸、被拉姆齐每天带去看，而她一次一次要求他帮忙。他一次一次拒绝，一次一次告发她。</p>
+<p>她被囚禁之后，请席恩帮她点一支求救的蜡烛。席恩没去，反倒把这件事告诉了拉姆齐。</p>
 <p><strong>他甚至把她想要求救的事告诉了拉姆齐，而拉姆齐把那个替她传消息的老太太剥了皮，挂出来给她看。</strong></p>
 <hr />
 <p><strong>改变发生在一个非常具体的时刻。</strong></p>
 <p>拉姆齐当着他的面，说他准备要一个继承人；而席恩站在旁边，被要求向珊莎道歉——为他杀了她两个弟弟这件事。</p>
 <p>他照做了。他念了那段道歉。</p>
-<p><strong>然后珊莎告诉他：那两个孩子不是布兰和瑞肯。</strong></p>
-<p><strong>他杀的是两个农家的孩子。</strong></p>
-<p>而她说的时候，语气是恨的。</p>
+<p>后来两人单独说话，倒是席恩自己说出了实情：他杀的不是布兰和瑞肯。</p>
+<p>代替他们的是两个农家的孩子。</p>
+
 <hr />
 <p><strong>那一刻他脸上发生的事情，是这个人物的转折点。</strong></p>
 <p>不是他被感动了。</p>
@@ -121,27 +124,27 @@
 <p><strong>而杀那两个孩子的人，是席恩·葛雷乔伊。</strong></p>
 <p><strong>要认那件事，他必须先把那个名字拿回来。</strong></p>
 <hr />
-<p>后来是那次逃跑。拉姆齐的女人在城墙上拿弓瞄准珊莎。</p>
+<p>后来是那次逃跑。米兰达在城墙上用弓指着珊莎。</p>
 <p><strong>席恩把她推了下去。</strong></p>
 <p>然后他抓住珊莎的手，两个人从城墙上跳进了雪里。</p>
 <hr />
-<p>而他真正把那句话说出来，是在更后面。</p>
-<p>雅拉找到了他。她要他跟她走，要他重新做一个葛雷乔伊。</p>
-<p>而他说不出话，做不了决定，一直在发抖。</p>
-<p>后来在船上，在议会上，在他叔叔攸伦面前——<strong>他一次一次地被推回那个测试。</strong></p>
-<p><strong>最后一次是他自己说的：</strong></p>
-<p><strong>我叫席恩·葛雷乔伊。</strong></p>
+<p>后来在龙石岛，席恩告诉琼恩，他一直想在葛雷乔伊和史塔克之间选一个。琼恩说，他不必选。</p>
+
+
+
+
+
 <hr />
 <h2>2.5 布兰说的那句</h2>
-<p>第八季，临冬城之战的前夜。</p>
+<p>第八季，临冬城之战快打起来的时候。</p>
 <p>席恩回来了。他带着铁民，来守临冬城。</p>
 <p>而他被安排在神木林，保护布兰——因为夜王要来杀布兰。</p>
 <hr />
 <p>那一夜，两个人在树下。</p>
 <p>布兰坐在轮椅里。席恩站在旁边，握着一把弓。</p>
-<p>天快亮了。</p>
-<p>席恩开口，说他想说一句话。他说：<strong>我很抱歉。</strong></p>
-<p>他说的是他做过的所有事——背叛，攻城，那两个孩子。</p>
+
+<p>开战前，席恩想向布兰道歉，布兰说，他做过的一切把他带回了该在的地方：家。等到神木林里只剩他挡在夜王面前，布兰又说了一句。</p>
+
 <hr />
 <p><strong>布兰说的那句，是这部剧写给这个人物的判决。</strong></p>
 <p>他说：</p>
