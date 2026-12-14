@@ -6,7 +6,10 @@
   <style>.essay-page-deck{font-family:var(--serif);font-size:1.15rem;line-height:1.45;color:rgba(245,240,232,.78);margin-top:.35rem;max-width:720px}html[data-lang="zh"] .essay-page-deck,html[data-lang="zh-hant"] .essay-page-deck{font-family:var(--cjk),serif}</style>
   <script>
 (function(){
-  var saved=localStorage.getItem('nd_lang')||localStorage.getItem('nondubito-lang')||'zh';
+  var requested=new URLSearchParams(window.location.search).get('lang');
+  var accepted=['en','zh','zh-hant'].includes(requested);
+  var saved=accepted?requested:(localStorage.getItem('nd_lang')||localStorage.getItem('nondubito-lang')||'zh');
+  if(accepted){localStorage.setItem('nd_lang',saved);localStorage.setItem('nondubito-lang',saved);}
   if(['en','zh','zh-hant'].indexOf(saved)===-1) saved='zh';
   document.documentElement.setAttribute('data-lang',saved);
   document.documentElement.lang=saved==='zh-hant'?'zh-Hant':(saved==='zh'?'zh-Hans':'en');
@@ -104,11 +107,11 @@
 <h2>4.4 利普顿</h2>
 <p><strong>而这一节要讲那个把这件事做到了的人。</strong></p>
 <p><strong>卡伍德·利普顿是 E 连的一等军士。</strong></p>
-<p>他不是军官。他没有指挥权。</p>
+<p>他不是连长，但一等军士自有职责，要管人，也要把人照应到。</p>
 <p><strong>而在巴斯托涅那几个星期里，实际上把这个连维持住的人是他。</strong></p>
 <hr />
 <p><strong>他做的事情，剧集拍得非常琐碎：</strong></p>
-<p><strong>他一个坑一个坑地走。</strong>每天，绕完全连。</p>
+<p><strong>他一个坑一个坑地走。</strong>剧集让我们看到，他一次次到人身边去。</p>
 <p><strong>他记住每一个人的名字，和每一个人当天的状态。</strong></p>
 <p><strong>他在一个人快要撑不住的时候，坐下来说几句话，然后走。</strong></p>
 <p><strong>他把新来的补充兵分给老兵带。</strong></p>
@@ -117,8 +120,8 @@
 <p><strong>而他做这些事的时候，连里没有一个称职的军官。</strong></p>
 <p><strong>戴克中尉——第五章的主角——几乎不出现。他在需要做决定的时候找不到人。</strong></p>
 <hr />
-<p><strong>利普顿后来的原话大意是：他们不知道那时候没有人在管，因为看起来一直有人在管。</strong></p>
-<p><strong>而那个看起来在管的人，是他自己，用一个军士的身份，做了几个星期的连长。</strong></p>
+<p><strong>福伊之后，斯皮尔斯当面告诉利普顿：温特斯调去营部之后，是他一直在带着这个连。</strong></p>
+<p><strong>斯皮尔斯还告诉他，温特斯报上去的战地委任已经获批。这份工作有人看见了，话是别人对他说的。</strong></p>
 <hr />
 <h2>4.5 那不是精神，是具体动作</h2>
 <p><strong>这一节要说清楚一件事，因为它容易被读成一句赞美。</strong></p>
@@ -135,7 +138,7 @@
 <p><strong>在一个把人当消耗品的处境里，这件事的作用，比任何一次讲话都大。</strong></p>
 <hr />
 <p><strong>而它需要的东西也很具体：他必须记住每一个人的名字，和每一个人的具体情况。</strong></p>
-<p><strong>四十几个人，几个星期，每天。</strong></p>
+<p><strong>难就难在，这份留心要在日复一日的寒冷里继续。</strong></p>
 <hr />
 <h2>4.6 瓜奈里和托伊</h2>
 <p><strong>这一章最后要放一件事，因为不放它，这一章会太干净。</strong></p>
