@@ -224,7 +224,7 @@ def format_rss_xml(items_data: list[dict[str, str]]) -> str:
         "  <channel>",
         "    <title>Non Dubito — 한국어 에세이·철학·고전 번역</title>",
         f"    <link>{SITE_ORIGIN}/essays/ko/</link>",
-        "    <description>한친(Han Qin, 秦汉)의 한국어 인문·철학 에세이, 창작 작품, 『홍루몽』 120회 한국어 완역 및 『논어』·『도덕경』·『장자』 평설 아카이브.</description>",
+        "    <description>한친(Han Qin, 秦汉)의 한국어 인문·철학 에세이, 창작 작품, 『홍루몽』 1–110회 한국어판 (81–110회는 한친의 창작 속편) 및 『논어』·『도덕경』·『장자』 평설 아카이브.</description>",
         "    <language>ko</language>",
         f"    <lastBuildDate>{build_dt}</lastBuildDate>",
         f'    <atom:link href="{SITE_ORIGIN}/rss-ko.xml" rel="self" type="application/rss+xml"/>',

@@ -84,6 +84,14 @@ def language_menu(lang, filename):
 
 @tracked_html
 def render():
+    if PUBLICATION.get('edition_revision') == 'r57':
+        from build_hongloumeng_r57 import render_release
+        return render_release(preview=False)
+    return render_legacy()
+
+
+def render_legacy():
+    """Render archived pre-r57 editions for reproducibility checks."""
     manuscripts = {stem: manuscript(stem) for stem in CHAPTERS}
     released_088 = ch088_multilingual(PUBLICATION)
     released_089 = ch089_multilingual(PUBLICATION)

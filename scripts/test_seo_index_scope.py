@@ -2,6 +2,8 @@
 """Regression checks for the active search-engine indexing scope and Naver ko feeds."""
 from __future__ import annotations
 
+import json
+
 import email.utils
 import unittest
 import xml.etree.ElementTree as ET
@@ -84,7 +86,13 @@ class SeoIndexScopeTests(unittest.TestCase):
             for node in ET.parse(ROOT / "sitemap.xml").findall("s:url/s:loc", ns)
             if node.text
         ]
-        self.assertEqual(len(urls), 6676)
+        publication = json.loads((ROOT / 'data/originals/hongloumeng/publication.json').read_text())
+        released = [n for n in publication['published_chapters'] if n > 90]
+        self.assertEqual(len(urls), 6676 + 4 * len(released))
+        self.assertEqual(len(urls), len(set(urls)))
+        for n in released:
+            for folder in ('', 'zh-hant/', 'en/', 'ja/'):
+                self.assertIn(f'https://nondubito.net/originals/hongloumeng/{folder}ch{n:03d}.html', urls)
         for url in urls:
             self.assertFalse(should_noindex_url(url), f"Pruned URL still in sitemap.xml: {url}")
             parts = url.removeprefix("https://nondubito.net/").split("/")

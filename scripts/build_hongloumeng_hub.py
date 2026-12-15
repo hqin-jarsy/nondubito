@@ -321,6 +321,14 @@ def render(*, include_first80=None, first80_date=None, include_traditional=None,
     from build_hongloumeng_guide_expansions import DATA, primary_hub
     if DATA.is_file():
         pages={p:primary_hub(s,p.parent.name if p.parent.name in ('en','zh-hant') else 'zh') for p,s in pages.items()}
+    if pub.get('edition_revision') == 'r57' and include_ch087 and include_first80_translations:
+        from hongloumeng_r57_hub import hub
+        modified = pub['edition_revision_date']
+        for path, content in pages.items():
+            language = path.parent.name if path.parent.name in ('en','zh-hant') else 'zh'
+            content = hub(content,language)
+            content = re.sub(r'("dateModified": )"\d{4}-\d{2}-\d{2}"',lambda m:m[1]+f'"{modified}"',content,count=1)
+            pages[path] = content
     return pages
 
 

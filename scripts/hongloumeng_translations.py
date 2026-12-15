@@ -231,7 +231,8 @@ def render_foreign(editions, language_menu, origin, target):
     has_ch088 = ch088_multilingual(publication)
     has_ch089 = ch089_multilingual(publication)
     has_ch090 = ch090_multilingual(publication)
-    all_chapters = tuple(f'ch{n:03}' for n in publication['published_chapters'])
+    # The archived translation pipeline is intentionally bounded by the last pre-r57 chapter.
+    all_chapters = tuple(f'ch{n:03}' for n in publication['published_chapters'] if n <= 90)
     for lang, ui in FOREIGN.items():
         chapters = tuple(ch for ch in all_chapters
                          if lang in publications.get(ch, {}).get('languages', FOREIGN))
