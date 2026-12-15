@@ -23,6 +23,9 @@ ZH_EDITS = (
     (2, '不能知也。&quot;子兴', '不能知也。&quot;子興', '不能知也。”子兴', '不能知也。”子興'),
     (4, "皆亲名达部", "皆親名達部", "皆报名达部", "皆報名達部"),
     (9, "呦呦鹿呜，荷叶浮萍", "呦呦鹿嗚，荷葉浮萍", "呦呦鹿鸣，荷叶浮萍", "呦呦鹿鳴，荷葉浮萍"),
+    (9, '乃是贾蓝贾菌', '乃是賈藍賈菌', '乃是贾兰贾菌', '乃是賈蘭賈菌'),
+    (9, '贾菌与贾蓝最好', '賈菌與賈藍最好', '贾菌与贾兰最好', '賈菌與賈蘭最好'),
+    (9, '贾蓝是个省事的', '賈藍是個省事的', '贾兰是个省事的', '賈蘭是個省事的'),
     (6, '作官的朋友，做官的朋友，', '作官的朋友，做官的朋友，', '作官的朋友，', '作官的朋友，'),
     (8, '狼犺蠢大之物等语之谤', '狼犺蠢大之物等語之謗', '狼犺蠢大之物”等语之谤', '狼犺蠢大之物”等語之謗'),
     (16, '贾琏点头道：”这个主意好。“凤姐', '賈璉點頭道：”這個主意好。“鳳姐',
@@ -87,7 +90,7 @@ TRANSLATIONS = {
 TRANSLATION_EDITS = {
     'en': ((70, 'Jiao-hong', 'Carmine'), (33, 'Jia Lian, Lai Da and Lai Xing', 'Jia Lian, Lai Da and Joker'), (49, 'apart from Li Wan, the eldest, the other twelve', 'apart from Li Wan and Xi-feng, the eldest, the other eleven')),
     'ja': ((70, '嬌紅', '嫣紅'), (33, '賈璉、頼大、来興', '賈璉、頼大、興児'), (49, '一番上の李紈を除く十二人', '年長の李紈と鳳姐を除く十一人')),
-    'fr': ((70, 'Jiaohong', 'Yanhong'), (33, 'Jia Lian, Lai Da et Lai Xing', 'Jia Lian, Lai Da et Xing’er'), (49, 'Li Wan seule était nettement l’aînée ; les douze autres', 'Li Wan et Phénix étaient les deux aînées ; les onze autres'), (49, 'Le texte donne ici aux douze plus jeunes quinze, seize ou dix-sept ans ; cette indication est conservée sans harmoniser les âges avec d’autres passages. « Fille adoptive »', '« Fille adoptive »')),
+    'fr': ((9, 'Jia Lan est écrit 贾蓝 dans le texte chinois suivi ici ; son nom français reste identique à celui employé ailleurs dans le projet.', 'Le manuscrit de base donne ici la graphie 贾蓝 ; le texte chinois de cette édition retient 贾兰 (賈蘭 en caractères traditionnels), comme dans le reste du récit.'), (70, 'Jiaohong', 'Yanhong'), (33, 'Jia Lian, Lai Da et Lai Xing', 'Jia Lian, Lai Da et Xing’er'), (49, 'Li Wan seule était nettement l’aînée ; les douze autres', 'Li Wan et Phénix étaient les deux aînées ; les onze autres'), (49, 'Le texte donne ici aux douze plus jeunes quinze, seize ou dix-sept ans ; cette indication est conservée sans harmoniser les âges avec d’autres passages. « Fille adoptive »', '« Fille adoptive »')),
     'de': ((70, 'Jiaohong', 'Yanhong'), (33, 'Jia Lian, Lai Da und Lai Xing', "Jia Lian, Lai Da und Xing'er"), (49, 'war nur Li Wan älter; die übrigen zwölf', 'waren Li Wan und Phönix die Ältesten; die übrigen elf')),
     'es': ((70, 'Jiaohong', 'Yanhong'), (33, 'Jia Lian, Lai Da y Lai Xing', 'Jia Lian, Lai Da y Xinger'), (49, 'salvo Li Wan, la mayor, los otros doce', 'salvo Li Wan y Xifeng, las mayores, los otros once')),
     'ko': ((70, '교홍', '언홍'), (33, '가련과 뇌대, 내흥', '가련과 뇌대, 흥아'), (49, '가장 연장자인 이환을 빼고 열두 사람', '연장자인 이환과 희봉을 빼고 열한 사람')),
