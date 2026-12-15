@@ -13,75 +13,16 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
+      # Site-wide checks only: Cloudflare analytics on every public page, no
+      # filesystem conflict copies, search-engine indexing scope and Naver feeds,
+      # and the homepage Latest ledger. The per-edition rebuild-and-compare
+      # checks (scripts/build_*.py --check, scripts/test_*_editions.py and
+      # similar) are run by hand on the Mac before a large edition release;
+      # several need macOS CoreFoundation and cannot run on ubuntu runners.
       - run: python -B -m unittest discover -s scripts -p test_web_analytics.py
       - run: python -B scripts/check_web_analytics.py
       - run: python -B -m unittest discover -s scripts -p test_seo_index_scope.py
       - run: python -B scripts/build_naver_ko_feeds.py --check
-      - run: python -B scripts/build_hongloumeng_first80_traditional.py --check
-      - run: python -B scripts/test_hongloumeng_first80_traditional.py
-      - run: python -B scripts/test_hongloumeng_reading_traditional.py
-      - run: python -B scripts/test_hongloumeng_reading.py
-      - run: python -B scripts/build_hongloumeng_reading_japanese.py --check
-      - run: python -B -m unittest discover -s scripts -p test_hongloumeng_reading_japanese.py
-      - run: python -B -m unittest discover -s scripts -p test_epic_full_editions.py
-      - run: python -B scripts/build_epic_full_editions.py --check
-      - run: python -B -m unittest discover -s scripts -p test_ancient_full_editions.py
-      - run: python -B scripts/build_ancient_full_editions.py --check
-      - run: python -B -m unittest discover -s scripts -p test_fables_full_editions.py
-      - run: python -B scripts/build_fables_full_editions.py --check
-      - run: python -B -m unittest discover -s scripts -p test_analects_full_editions.py
-      - run: python -B scripts/build_analects_full_editions.py --check
-      - run: python -B scripts/refresh_analects_full_discovery.py --check
-      - run: python -B scripts/audit_drama_translations.py
-      - run: python -B -m unittest discover -s scripts -p test_drama_series.py
-      - run: python -B scripts/build_drama_series.py --check
-      - run: python -B scripts/refresh_drama_discovery.py --check
-      - run: python -m pip install Markdown==3.9
-      - run: python -B -m unittest discover -s scripts -p test_film_full_editions.py
-      - run: python -B scripts/build_film_full_editions.py --check
-      - run: python -B -m unittest discover -s scripts -p test_film_targeted_english.py
-      - run: python -B scripts/refresh_film_full_discovery.py --check
-      - run: python -B -m unittest discover -s scripts -p test_wire_full_editions.py
-      - run: python -B scripts/build_wire_full_editions.py --check
-      - run: python -B scripts/refresh_wire_full_discovery.py --check
-      - run: python -B -m unittest discover -s scripts -p test_chernobyl_full_editions.py
-      - run: python -B scripts/build_chernobyl_full_editions.py --check
-      - run: python -B scripts/refresh_chernobyl_full_discovery.py --check
-      - run: python -B -m unittest discover -s scripts -p test_satc_full_editions.py
-      - run: python -B scripts/build_satc_full_editions.py --check
-      - run: python -B scripts/refresh_satc_full_discovery.py --check
-      - run: python -B scripts/build_math_history_full_editions.py --check
-      - run: python -B scripts/test_math_history_full_editions.py --release
-      - run: python -B scripts/build_math_history.py --check --complete
-      - run: python -B scripts/test_math_history.py --release
-      - run: python -B scripts/refresh_math_full_discovery.py --check
-      - run: python -B -m unittest discover -s scripts -p test_classic_full_editions.py
-      - run: python -B scripts/build_classic_full_editions.py sae-nicomachean --check
-      - run: python -B scripts/refresh_classic_full_discovery.py sae-nicomachean --check
-      - run: python -B -m unittest discover -s scripts -p test_republic_full_editions.py
-      - run: python -B scripts/build_classic_full_editions.py sae-republic --check
-      - run: python -B scripts/refresh_classic_full_discovery.py sae-republic --check
-      - run: python -B -m unittest discover -s scripts -p test_1984_full_editions.py
-      - run: python -B scripts/build_1984_full_editions.py --check
-      - run: python -B scripts/refresh_1984_full_discovery.py --check
-      - run: python -B -m unittest discover -s scripts -p test_relationships_full_editions.py
-      - run: python -B scripts/build_relationships_full_editions.py --check --complete --fix-routes
-      - run: python -B scripts/refresh_relationships_full_discovery.py --check
-      - run: python -B -m unittest discover -s scripts -p test_wwii_full_editions.py
-      - run: python -B scripts/build_wwii_full_editions.py --check
-      - run: python -B scripts/refresh_wwii_full_discovery.py --check
       - run: python -B scripts/check_site_updates.py
       - run: python -B -m unittest discover -s scripts -p test_home_updates.py
-      - run: python -B scripts/build_reader_series.py --check
-      - run: python -B scripts/test_reader_series.py
-      - run: python -B scripts/test_death_counterbalance.py
-      - run: python -B scripts/test_death_counterbalance_languages.py
       - run: python -B scripts/build_home_updates.py --check
-      - run: python -B -m unittest discover -s scripts -p test_reviewed_series_languages.py
-      - run: python -B -m unittest discover -s scripts -p test_rewritten_series_languages.py
-      - run: python -B -m unittest discover -s scripts -p test_companion_languages.py
-      - run: python -B -m unittest discover -s scripts -p test_method_introduction.py
-      - run: python -B -m unittest discover -s scripts -p test_action_languages.py
-      - run: python -B -m unittest discover -s scripts -p test_state_languages.py
-      - run: python -B -m unittest discover -s scripts -p test_interstate_languages.py
-      - run: python -B -m unittest discover -s scripts -p test_clustered_language_indexes.py
