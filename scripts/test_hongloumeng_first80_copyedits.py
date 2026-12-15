@@ -21,7 +21,7 @@ class CopyeditsTest(unittest.TestCase):
         for renderer, directory, lang in ((simplified, '', 'zh-Hans'), (traditional, 'zh-hant', 'zh-Hant')):
             reading, manifest = renderer.load()
             pages = renderer.render(reading, manifest, mode='release', assets={}, bilingual=False)
-            for n in CHAPTERS | {3}:
+            for n in CHAPTERS | {3, 33}:
                 with self.subTest(language=lang, chapter=n):
                     name = f'ch{n:03d}.html'
                     installed = (READER / directory / name).read_text(encoding='utf-8')
@@ -44,6 +44,23 @@ class CopyeditsTest(unittest.TestCase):
                     self.assertNotIn(old, page)
                     self.assertEqual(page.count(new), 1)
                     self.assertEqual(apply(page, n, lang), page)
+
+    def test_ch33_keeps_lai_xing_distinct_from_xinger(self):
+        readings = {
+            '': ('贾琏、赖大、兴儿', '贾琏、赖大、来兴'),
+            'zh-hant': ('賈璉、賴大、興兒', '賈璉、賴大、來興'),
+            'en': ('Jia Lian, Lai Da and Joker', 'Jia Lian, Lai Da and Lai Xing'),
+            'ja': ('賈璉、頼大、興児', '賈璉、頼大、来興'),
+            'fr': ('Jia Lian, Lai Da et Xing’er', 'Jia Lian, Lai Da et Lai Xing'),
+            'de': ("Jia Lian, Lai Da und Xing'er", 'Jia Lian, Lai Da und Lai Xing'),
+            'es': ('Jia Lian, Lai Da y Xinger', 'Jia Lian, Lai Da y Lai Xing'),
+            'ko': ('가련과 뇌대, 흥아', '가련과 뇌대, 내흥'),
+        }
+        for directory, (rejected, expected) in readings.items():
+            with self.subTest(language=directory or "zh-Hans"):
+                page = (READER / directory / "ch033.html").read_text(encoding="utf-8")
+                self.assertEqual(page.count(expected), 1)
+                self.assertNotIn(rejected, page)
 
     def test_translations_with_duplicate_phrase_are_corrected(self):
         for directory, (old, new) in TRANSLATIONS.items():
