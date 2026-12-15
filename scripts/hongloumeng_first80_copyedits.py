@@ -9,6 +9,10 @@ import re
 P = '</p><p class="prose">'
 Q = '&quot;'
 ZH_EDITS = (
+    (5, '堪叹优伶有福', '堪嘆優伶有福', '堪羡优伶有福', '堪羨優伶有福'),
+    (5, '堪叹咏絮才', '堪嘆詠絮才', '堪怜咏絮才', '堪憐詠絮才'),
+    (5, '三春争及初春景', '三春爭及初春景', '三春争及初春好', '三春爭及初春好'),
+    (5, '势败休云贵', '勢敗休云貴', '事败休云贵', '事敗休云貴'),
     (8, '一除邪崇', '一除邪崇', '一除邪祟', '一除邪祟'),
     (26, '姑娘醒了，进来伺侯', '姑娘醒了，進來伺侯', '姑娘醒了，进来伺候', '姑娘醒了，進來伺候'),
     (70, '娇红姑娘', '嬌紅姑娘', '嫣红姑娘', '嫣紅姑娘'),
@@ -87,12 +91,12 @@ TRANSLATIONS = {
 }
 
 TRANSLATION_EDITS = {
-    'en': ((70, 'Jiao-hong', 'Carmine'), (49, 'apart from Li Wan, the eldest, the other twelve', 'apart from Li Wan and Xi-feng, the eldest, the other eleven')),
-    'ja': ((70, '嬌紅', '嫣紅'), (49, '一番上の李紈を除く十二人', '年長の李紈と鳳姐を除く十一人')),
-    'fr': ((9, 'Jia Lan est écrit 贾蓝 dans le texte chinois suivi ici ; son nom français reste identique à celui employé ailleurs dans le projet.', 'Le manuscrit de base donne ici la graphie 贾蓝 ; le texte chinois de cette édition retient 贾兰 (賈蘭 en caractères traditionnels), comme dans le reste du récit.'), (70, 'Jiaohong', 'Yanhong'), (49, 'Li Wan seule était nettement l’aînée ; les douze autres', 'Li Wan et Phénix étaient les deux aînées ; les onze autres'), (49, 'Le texte donne ici aux douze plus jeunes quinze, seize ou dix-sept ans ; cette indication est conservée sans harmoniser les âges avec d’autres passages. « Fille adoptive »', '« Fille adoptive »')),
-    'de': ((70, 'Jiaohong', 'Yanhong'), (49, 'war nur Li Wan älter; die übrigen zwölf', 'waren Li Wan und Phönix die Ältesten; die übrigen elf')),
-    'es': ((70, 'Jiaohong', 'Yanhong'), (49, 'salvo Li Wan, la mayor, los otros doce', 'salvo Li Wan y Xifeng, las mayores, los otros once')),
-    'ko': ((70, '교홍', '언홍'), (49, '가장 연장자인 이환을 빼고 열두 사람', '연장자인 이환과 희봉을 빼고 열한 사람')),
+    'en': ((70, 'Jiao-hong', 'Carmine'), (49, 'apart from Li Wan, the eldest, the other twelve', 'apart from Li Wan and Xi-feng, the eldest, the other eleven'), (5, 'Alas, an actor is the fortunate one;', 'How enviable the actor’s good fortune;'), (5, 'Alas for the wit that sang of willow fluff!', 'What a pity for the wit that sang of willow fluff!'), (5, 'How can the three springs rival the first spring’s splendour?', 'How can the three springs rival the first?'), (5, 'When power fails, speak no more of rank;', 'When the undertaking fails, speak no more of rank;')),
+    'ja': ((70, '嬌紅', '嫣紅'), (49, '一番上の李紈を除く十二人', '年長の李紈と鳳姐を除く十一人'), (5, '嘆かわしい、役者にこそ福があろうとは、', '羨ましや、役者にこそ福があろうとは、'), (5, '三つの春も、どうして初春の景色に及ぼう、', '三つの春も、どうして初春に及ぼう、'), (5, '勢いが衰えれば、貴い身だと言うな、', '事が破れれば、貴い身だと言うな、')),
+    'fr': ((9, 'Jia Lan est écrit 贾蓝 dans le texte chinois suivi ici ; son nom français reste identique à celui employé ailleurs dans le projet.', 'Le manuscrit de base donne ici la graphie 贾蓝 ; le texte chinois de cette édition retient 贾兰 (賈蘭 en caractères traditionnels), comme dans le reste du récit.'), (70, 'Jiaohong', 'Yanhong'), (49, 'Li Wan seule était nettement l’aînée ; les douze autres', 'Li Wan et Phénix étaient les deux aînées ; les onze autres'), (49, 'Le texte donne ici aux douze plus jeunes quinze, seize ou dix-sept ans ; cette indication est conservée sans harmoniser les âges avec d’autres passages. « Fille adoptive »', '« Fille adoptive »'), (5, 'Hélas, le comédien sera l’heureux élu ;', 'Quel enviable bonheur pour le comédien ;'), (5, 'Hélas, le talent qui chante les flocons de saule !', 'Pitié pour le talent qui chante les flocons de saule !'), (5, 'Quand le pouvoir s’effondre, ne parlez plus de noblesse ;', 'Quand l’affaire échoue, ne parlez plus de noblesse ;')),
+    'de': ((70, 'Jiaohong', 'Yanhong'), (49, 'war nur Li Wan älter; die übrigen zwölf', 'waren Li Wan und Phönix die Ältesten; die übrigen elf'), (5, 'Ach, dem Schauspieler fällt das Glück zu;', 'Wie beneidenswert das Glück des Schauspielers;'), (5, 'Ist die Macht zerfallen, sprich nicht mehr von hohem Stand;', 'Scheitert das Vorhaben, sprich nicht mehr von hohem Stand;')),
+    'es': ((70, 'Jiaohong', 'Yanhong'), (49, 'salvo Li Wan, la mayor, los otros doce', 'salvo Li Wan y Xifeng, las mayores, los otros once'), (5, '¡Quién dijera que el actor tendría esa fortuna,', '¡Quién dijera que al actor le tocaría una fortuna tan envidiable,'), (5, 'digno de pesar, el talento que canta los copos de sauce.', 'qué lástima de talento, el que canta los copos de sauce.'), (5, 'Cuando cae el poder, no habléis de nobleza;', 'Cuando fracasa el empeño, no habléis de nobleza;')),
+    'ko': ((70, '교홍', '언홍'), (49, '가장 연장자인 이환을 빼고 열두 사람', '연장자인 이환과 희봉을 빼고 열한 사람'), (5, '탄식하노니 배우에게는 복이 있건만,', '부럽구나, 배우에게는 복이 있건만,'), (5, '버들솜을 읊던 재주 탄식스럽네.', '버들솜을 읊던 재주 가엾어라.'), (5, '세 봄이 어찌 첫봄 풍경에 미치랴,', '세 봄이 어찌 첫봄만 하랴,'), (5, '세력이 기울거든 귀함을 말하지 말고,', '일이 어그러지거든 귀함을 말하지 말고,')),
 }
 
 CHAPTERS = frozenset(n for n, *_ in ZH_EDITS + ZH_SPANS)
