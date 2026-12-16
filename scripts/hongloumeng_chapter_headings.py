@@ -179,7 +179,18 @@ HEADINGS_57 = {
     'es': (('al imprudente Baoyu con palabras de afecto',), ('a Baoyu, «Atareado sin Nada que Hacer», con palabras de afecto',)),
 }
 
-HEADINGS = {18: HEADINGS_18, 57: HEADINGS_57, 64: HEADINGS_64, 66: HEADINGS_66,
+HEADINGS_50 = {
+    'zh-Hans': (('芦雪庵争联即景诗', '暖香坞雅制春灯谜'), ('芦雪广争联即景诗', '暖香坞创制春灯谜')),
+    'zh-Hant': (('蘆雪庵爭聯即景詩', '暖香塢雅制春燈謎'), ('蘆雪广爭聯即景詩', '暖香塢創制春燈謎')),
+    'en': (('fashion elegant lantern riddles',), ('devise spring lantern riddles',)),
+    'ja': (('蘆雪庵に即景の詩を競い継ぎ', '春の灯謎を雅やかに作る'), ('蘆雪广に即景の詩を競い継ぎ', '春の灯謎を考案する')),
+    'ko': (('로설암에서 눈앞', '봄 등롱 수수께끼를 우아하게 짓다'), ('로설엄(蘆雪广)에서 눈앞', '봄 등롱 수수께끼를 새로 짓다')),
+    'es': (('componen elegantes adivinanzas',), ('inventan adivinanzas',)),
+    'fr': (('compose avec art des énigmes de lanternes',), ('invente des énigmes pour les lanternes du printemps',)),
+    'de': (('entstehen kunstvolle Laternenrätsel',), ('entstehen neue Rätsel zu den Frühlingslaternen',)),
+}
+
+HEADINGS = {18: HEADINGS_18, 50: HEADINGS_50, 57: HEADINGS_57, 64: HEADINGS_64, 66: HEADINGS_66,
             67: {lang: ((old,), (new,)) for lang, (old, new) in HEADINGS_67.items()},
             80: HEADINGS_80}
 
