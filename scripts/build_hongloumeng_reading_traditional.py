@@ -134,6 +134,8 @@ def render(reading, manifest, mode='draft', assets=None, bilingual=True):
         apply_chapter_headings(pages, 'zh-Hant')
         from hongloumeng_author_adaptations import apply_pages as apply_author_adaptations
         apply_author_adaptations(pages, 'zh-Hant')
+        from hongloumeng_chapter_endnotes import apply_pages as apply_endnotes
+        apply_endnotes(pages, 'zh-Hant')
     pages['reader.css'] = CSS
     pages['reader.js'] = JS
     pages.update(load_assets() if assets is None else assets)
