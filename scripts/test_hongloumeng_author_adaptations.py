@@ -36,10 +36,12 @@ for l,folder in LANGS.items():
   vc=sum(bool(re.search('verse|poem',attrs)) for attrs,_ in pars);assert vc==(15 if n==64 else 0),(l,n,vc)
   if l=='zh-hans':assert [t for _,t in pars]==expected[n]
   if l=='zh-hant':assert [len(t) for _,t in pars]==[len(t) for t in expected[n]]
+  # Keep surviving published paragraph anchors when the chapter 67 garden digression is cut.
+  block_ids = [i for i in range(1, 160) if not 92 <= i <= 103] if n == 67 else list(range(1, len(pars)+1))
   if l in ('fr','es','de','ko'):
-   assert [int(get(r'data-source-block="(\d+)"',attrs)) for attrs,_ in pars]==list(range(1,len(pars)+1))
+   assert [int(get(r'data-source-block="(\d+)"',attrs)) for attrs,_ in pars]==block_ids
   elif l=='en':
-   assert [int(get(r'id="hlm-c\d+-b(\d+)-s1"',attrs)) for attrs,_ in pars]==list(range(1,len(pars)+1))
+   assert [int(get(r'id="hlm-c\d+-b(\d+)-s1"',attrs)) for attrs,_ in pars]==block_ids
   assert all(x in s for x in notes[l]),(l,n,'missing adaptation note')
   assert not re.search(r'\b(?:TODO|FIXME|PLACEHOLDER)\b|\[text missing\]',a),(l,n,'placeholder')
   links=Links();links.feed(s);assert len(links.ids)==len(set(links.ids)),(l,n,'duplicate ID')
