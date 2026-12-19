@@ -13,7 +13,7 @@ from urllib.parse import urlsplit
 
 from build_language_writing import ROOT, loc, page, prose
 from build_long_consensus import ConsensusTraditionalConverter
-from reader_supplements import parent_backlink
+from reader_supplements import parent_backlink, render_parent_extensions
 
 
 class ReaderTraditionalConverter(ConsensusTraditionalConverter):
@@ -180,7 +180,10 @@ def landing(s,items,conv):
         # Reuse the established card typography without changing other series.
         shelves = '<style>.sae-group .lw-card h3{font-size:1.4rem;font-weight:400;line-height:1.6;margin-bottom:.9rem}.sae-group .lw-card:hover h3{color:var(--green)}</style>'+shelves
     content = '<main class="lw-wrap">'+breadcrumb(s,conv)+'<section class="lw-hero"><p class="lw-kicker">Non Dubito · SAE</p>'+loc(s['en'],s['zh'],conv,'h1')+loc(s['deck_en'],s['deck_zh'],conv,'p','lw-deck lw-search-deck')+loc(f'{s["count"]} complete {"essay" if s["count"] == 1 else "essays"} · {editions_en}',f'{s["count"]} 篇完整散文 · {editions_zh}',conv,'p','lw-meta')+'</section><aside class="lw-opening">'+loc(s['opening_en'],s['opening_zh'],conv,'p')+'<a href="ep01.html">'+loc('Begin here →','从第一篇开始 →',conv)+'</a></aside>'+shelves+reading_note(s,conv)+related(s,conv)+'</main>'
-    return connect_languages(page(content,s['en'],s['deck_en'],f'essays/{s["slug"]}/index.html',conv,publication_date=s['date']),s['slug'],'index')
+    path = f'essays/{s["slug"]}/index.html'
+    result = connect_languages(page(content,s['en'],s['deck_en'],path,conv,publication_date=s['date']),s['slug'],'index')
+    # Rebuild registered extensions after the primary language switcher.
+    return render_parent_extensions(result,path,series=registry(),item_loader=load_items,converter=conv)
 
 
 def article(s,item,items,conv):
