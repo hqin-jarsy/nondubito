@@ -126,7 +126,10 @@ class ReaderSeriesPublication(unittest.TestCase):
                     item = items[0] if standalone_article else items[int(path.stem[2:])-1]
                     self.assertEqual(schema['@type'],'Article')
                     self.assertEqual(schema['citation'],[r['url'] for r in item['references']] if s.get('source_kind') == 'case-records' else item['source_url'])
-                    self.assertEqual(schema['datePublished'],s['date'])
+                    expected_date = item.get('published',s['date']) if s.get('source_kind')=='case-records' else s['date']
+                    self.assertEqual(schema['datePublished'],expected_date)
+                    if 'published' in item:
+                        self.assertIn(f'<time datetime="{expected_date}">{expected_date}</time>',text)
                     collection = 'sae' if standalone_article else s["slug"]
                     self.assertEqual(schema['isPartOf']['url'],f'https://nondubito.net/essays/{collection}/')
                     self.assertEqual(len(item['body_hant']),len(item['body_zh']))
@@ -153,6 +156,18 @@ class ReaderSeriesPublication(unittest.TestCase):
         cards = {re.search(r'href="([^"]+)"',m[0])[1]:m[0] for m in CARD.finditer(block)}
         groups = json.loads((ROOT/'data/sae-reading-map.json').read_text())['groups']
         self.assertEqual(len(groups),6)
+        # An approved case extension replaces only its own former catalogue card.
+        # Chain exact digests so earlier series keep their original receipts.
+        revisions = {}
+        for case in registry():
+            if case.get('source_kind') != 'case-records':
+                continue
+            url = f'essays/{case["slug"]}/index.html'
+            history = json.loads((ROOT/f'data/{case["slug"]}/publication.json').read_text())
+            revisions[url] = [e['card_revision'] for e in history['extensions'] if 'card_revision' in e]
+            if revisions[url]:
+                self.assertEqual(cards[url],library_card(case,None))
+                self.assertEqual(hashlib.sha256(cards[url].encode()).hexdigest(),revisions[url][-1]['after'])
         for s in registry():
             receipt = json.loads((ROOT/f'data/{s["slug"]}/publication.json').read_text())
             for url,digest in receipt['preceding_library_cards'].items():
@@ -161,6 +176,9 @@ class ReaderSeriesPublication(unittest.TestCase):
                     # Later approved language editions update only their own card.
                     self.assertEqual(cards[url],library_card(translated,None),url)
                 else:
+                    for change in revisions.get(url, []):
+                        if digest == change['before']:
+                            digest = change['after']
                     self.assertEqual(hashlib.sha256(cards[url].encode()).hexdigest(),digest,url)
             url = f'essays/{s["slug"]}/index.html'
             if is_standalone(s):

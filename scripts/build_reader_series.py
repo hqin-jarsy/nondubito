@@ -188,6 +188,8 @@ def landing(s,items,conv):
 
 def article(s,item,items,conv):
     is_case = s.get('source_kind') == 'case-records'
+    if is_case and 'published' in item:
+        s = dict(s, date=item['published'])
     render_prose = (lambda body: case_prose(body, item['references'])) if is_case else prose
     bodies = ''.join(f'<div class="essay-body lw-prose lang-{lang}" lang="{native}">{render_prose(item["body_hant"] if lang=="hant" else item["body_"+lang])}</div>' for lang,native in (('en','en'),('zh','zh-Hans'),('hant','zh-Hant')))
     if is_case:

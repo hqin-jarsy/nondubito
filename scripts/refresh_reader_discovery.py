@@ -54,7 +54,13 @@ def render(slug):
         if 'noindex' in meta.robots:
             entries.pop(canonical,None)
             continue
-        entries[canonical]=max(entries.get(canonical,date),date)
+        modified = date
+        if s.get('source_kind') == 'case-records':
+            if path.parent == ROOT/'essays'/slug and path.name != 'index.html':
+                modified = json.loads((ROOT/f'data/{slug}/{path.stem}.json').read_text()).get('published', date)
+            else:
+                modified = s.get('updated', date)
+        entries[canonical]=max(entries.get(canonical,modified),modified)
     outputs[sitemap]=sitemap_xml(list(entries.items()))
     return outputs
 
