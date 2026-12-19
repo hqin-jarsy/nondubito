@@ -16,7 +16,7 @@ class OriginalTests(unittest.TestCase):
     CH083_PROCESSION_AFTER = "When the funeral procession for Master Rong's wife left the Ning mansion"
 
     def historical_pages(self):
-        if build.PUBLICATION.get('edition_revision') == 'r57':
+        if build.PUBLICATION.get('edition_revision') in ('r57','r58'):
             return build.tracked_html(build.render_legacy)()
         return build.render()
 
@@ -68,7 +68,7 @@ class OriginalTests(unittest.TestCase):
         self.assertEqual(current_pages[target].count(before), 0)
         self.assertEqual(current_pages[target].count(after), 1)
         self.assertEqual(current_pages[target], previous_pages[target].replace(before, after, 1))
-        if build.PUBLICATION.get('edition_revision') != 'r57':
+        if build.PUBLICATION.get('edition_revision') not in ('r57','r58'):
             for path, rendered in current_pages.items():
                 self.assertEqual(path.read_text(), rendered, str(path))
 
@@ -104,7 +104,7 @@ class OriginalTests(unittest.TestCase):
 
     def test_final_manuscript_and_generated_pages(self):
         for p,s in self.historical_pages().items():
-            if build.PUBLICATION.get("edition_revision") != "r57":
+            if build.PUBLICATION.get("edition_revision") not in ('r57','r58'):
                 self.assertEqual(p.read_text(),s)
             if p.stem in build.CHAPTERS and p.parent.name not in FOREIGN:
                 lines=build.manuscript(p.stem)
@@ -194,7 +194,7 @@ class OriginalTests(unittest.TestCase):
 
     def test_complete_foreign_text_and_verse(self):
         normalize=lambda value: re.sub(r'\s+','',value.replace('*',''))
-        historical = self.historical_pages() if build.PUBLICATION.get('edition_revision') == 'r57' else None
+        historical = self.historical_pages() if build.PUBLICATION.get('edition_revision') in ('r57','r58') else None
         for lang in FOREIGN:
             for stem in build.CHAPTERS:
                 if lang not in build.page_editions(stem+'.html'): continue

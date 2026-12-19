@@ -84,6 +84,9 @@ def language_menu(lang, filename):
 
 @tracked_html
 def render():
+    if PUBLICATION.get('edition_revision') == 'r58':
+        from build_hongloumeng_r58 import render_release
+        return render_release()
     if PUBLICATION.get('edition_revision') == 'r57':
         from build_hongloumeng_r57 import render_release
         return render_release(preview=False)

@@ -21,7 +21,7 @@ class Chapter90Tests(unittest.TestCase):
         self.assertFalse(ch090_multilingual(partial))
 
     def test_eight_readers_with_reciprocal_links_and_verse(self):
-        r57 = build.PUBLICATION.get('edition_revision') == 'r57'
+        r57 = build.PUBLICATION.get('edition_revision') in ('r57','r58')
         base = 'originals/hongloumeng/'
         targets = {c: base+d+'ch090.html' for d,c,_ in build.EDITIONS.values()}
         sitemap = ET.parse(build.ROOT/'sitemap.xml')
