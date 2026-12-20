@@ -94,6 +94,7 @@ ROOT_PAGES = (
 
 DOMAIN_PREFIXES = (
     ("essays/public-decisions/", "history"),
+    ("essays/becoming-oneself/", "history"),
     ("essays/death-treatise/", "sae-philosophy"),
     ("essays/counterbalance/", "sae-philosophy"),
     ("essays/relations-turn-toxic/", "sae-philosophy"),
