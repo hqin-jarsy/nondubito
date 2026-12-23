@@ -95,7 +95,15 @@ def render_release():
     for key, heading, after in author_chapters(source):
         r = records[key]
         before = list(r["numbered_source"].values())
-        assert heading == r["raw_author_heading"], (key,heading)
+        overrides = manifest.get("heading_overrides", {}).get(key)
+        if overrides:
+            assert set(overrides) == set(LANGS)
+            r["raw_author_heading"] = heading
+            for lang, parts in overrides.items():
+                assert len(parts) == 3
+                r["locale_proofs"][lang]["heading_parts"] = parts
+        else:
+            assert heading == r["raw_author_heading"], (key,heading)
         if before == after:
             assert not any(key in p for p in patches.values())
             continue
@@ -121,7 +129,12 @@ def render_release():
                 k:before_schema[k] for k in ("url","datePublished","dateModified")
             })
             pages[path] = r57.render_page(lang, chapter, records, 110,
-                                          manifest["planned_release_date"], shells, False)
+                                          manifest.get("chapter_revision_dates", {}).get(key, manifest["planned_release_date"]), shells, False)
+    if manifest.get("heading_overrides"):
+        date = max(manifest.get("chapter_revision_dates", {}).values())
+        for lang in r57.LANG:
+            path = r57.ROOT_DIR/"originals"/"hongloumeng"/r57.subdir(lang)/"index.html"
+            pages[path] = r57.render_page(lang, None, records, 110, date, shells, False)
     assert updated == manifest["changed_chapters"]
     assert all(set(x)==set(updated) for x in patches.values())
     return pages

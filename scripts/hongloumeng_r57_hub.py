@@ -14,7 +14,7 @@ def sub(l): return '' if l=='zh' else l+'/'
 def hub(s,l,revision='r57'):
     cap,copy,*labels=HUB_COPY[l]
     if revision == 'r58':
-        copy = {'zh': '秦汉原创续写后三十回八语齐备。现行正文为 r58，原有回目和网址不变。可从第八十一回读起，也可直接续读第九十一回。', 'zh-hant': '秦漢原創續寫後三十回八語齊備。現行正文為 r58，原有回目和網址不變。可從第八十一回讀起，也可直接續讀第九十一回。', 'en': 'All thirty chapters of Han Qin’s original continuation are available in eight languages. This is the revised r58 text, with the same chapter numbers and reading links. Start at chapter 81 or pick up at chapter 91.'}[l]
+        copy = {'zh': '秦汉原创续写后三十回八语齐备。现行正文为 r58，原有回数和网址不变。可从第八十一回读起，也可直接续读第九十一回。', 'zh-hant': '秦漢原創續寫後三十回八語齊備。現行正文為 r58，原有回數和網址不變。可從第八十一回讀起，也可直接續讀第九十一回。', 'en': 'All thirty chapters of Han Qin’s original continuation are available in eight languages. This is the revised r58 text, with the same chapter numbers and reading links. Start at chapter 81 or pick up at chapter 91.'}[l]
     start='<section id="continuation">'
     body,rest=s.split(start,1)
     if '<section id="first80">' in body:

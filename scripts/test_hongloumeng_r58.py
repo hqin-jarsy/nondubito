@@ -22,8 +22,8 @@ class R58Continuation(unittest.TestCase):
     def test_reproducibility_and_scope(self):
         self.assertEqual(len(self.after),248)
         differences = {p for p,s in self.after.items() if s != self.before[p]}
-        self.assertEqual(len(differences),152)
-        self.assertEqual({p.stem for p in differences},set(self.manifest["changed_chapters"]))
+        self.assertEqual(len(differences),152 + (8 if self.manifest.get("heading_overrides") else 0))
+        self.assertEqual({p.stem for p in differences if p.stem != "index"},set(self.manifest["changed_chapters"]))
         for path, content in self.after.items():
             self.assertEqual(path.read_text(),content,str(path))
             self.assertNotIn("noindex,nofollow",content,str(path))
@@ -58,9 +58,15 @@ class R58Continuation(unittest.TestCase):
             old_schema, new_schema = (json.loads(re.search(
                 r'<script type="application/ld\+json">(.*?)</script>',x,re.S)[1])
                 for x in (self.before[p],s))
-            for k in ("url","name","datePublished","inLanguage","position"):
+            for k in ("url","datePublished","inLanguage","position"):
                 self.assertEqual(old_schema[k],new_schema[k],(p,k))
-            self.assertEqual(new_schema["dateModified"],self.manifest["planned_release_date"])
+            if key not in self.manifest.get("heading_overrides", {}):
+                self.assertEqual(old_schema["name"],new_schema["name"])
+            else:
+                idx = self.after[p.with_name("index.html")]
+                idx_schema=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',idx,re.S)[1])
+                self.assertEqual(next(x["name"] for x in idx_schema["hasPart"] if x["url"]==new_schema["url"]),new_schema["name"])
+            self.assertEqual(new_schema["dateModified"],self.manifest.get("chapter_revision_dates",{}).get(key,self.manifest["planned_release_date"]))
             self.assertEqual(re.findall(r'<link rel="alternate"[^>]*>',s),
                              re.findall(r'<link rel="alternate"[^>]*>',self.before[p]))
 
