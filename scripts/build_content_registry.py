@@ -169,6 +169,7 @@ DOMAIN_PREFIXES = (
     ("essays/paleontology/", "history"),
     ("essays/ai-history/", "history"),
     ("essays/hominins/", "history"),
+    ("essays/physics-history/", "history"),
     ("essays/sae-", "sae-philosophy"),
     ("essays/method/", "sae-philosophy"),
     ("essays/meaning/", "sae-philosophy"),
@@ -372,7 +373,7 @@ def language_from_directory(relative: Path, root: Path) -> tuple[str | None, Pat
             return LANGUAGE_CODES[parts[2]], candidate
 
     # These series give all eight editions their own static URL, including EN/Hant.
-    if len(parts) == 4 and parts[0] == "essays" and parts[1] in {"paleontology", "ai-history", "hominins"}:
+    if len(parts) == 4 and parts[0] == "essays" and parts[1] in {"paleontology", "ai-history", "hominins", "physics-history"}:
         language = LANGUAGE_CODES.get(parts[2])
         candidate = Path("essays", parts[1], parts[3])
         if language and (root / candidate).exists():
@@ -492,7 +493,7 @@ def infer_record_type(relative: Path) -> str:
         return 'series-index'
     if relative.as_posix() in ('classics/hongloumeng/edition.html', 'classics/hongloumeng/zh-hant/edition.html', 'classics/hongloumeng/en/edition.html', 'classics/hongloumeng/ja/edition.html', 'classics/hongloumeng/fr/edition.html', 'classics/hongloumeng/de/edition.html', 'classics/hongloumeng/es/edition.html', 'classics/hongloumeng/ko/edition.html'):
         return 'site-page'
-    if relative.parts[:2] in {("essays", "paleontology"), ("essays", "ai-history"), ("essays", "hominins")} and relative.name == "index.html":
+    if relative.parts[:2] in {("essays", "paleontology"), ("essays", "ai-history"), ("essays", "hominins"), ("essays", "physics-history")} and relative.name == "index.html":
         return "series-index"
     if relative.parts and relative.parts[0] == "originals":
         if relative.name != "index.html":
