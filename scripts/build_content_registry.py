@@ -109,6 +109,7 @@ DOMAIN_PREFIXES = (
     ("essays/judgment-emotion/", "sae-philosophy"),
     ("essays/propaganda/", "sae-philosophy"),
     ("essays/checks-balances/", "sae-philosophy"),
+    ("essays/regulation/", "sae-philosophy"),
     ("essays/friendship/", "sae-philosophy"),
     ("essays/fairness/", "sae-philosophy"),
     ("essays/political-economy/", "sae-philosophy"),
