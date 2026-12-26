@@ -12,6 +12,7 @@ from full_series_languages import (ROOT,profile,load_language,render,upgrade_pri
 from prepare_original_series_review import prepare
 from test_companion_languages import Node,Parsed,plain_markdown
 from web_analytics import TOKEN
+from seo_index_scope import should_noindex_relpath
 
 SERIES='sae-second-critique'
 BASE=ROOT/'data'/SERIES/'multilingual'
@@ -177,7 +178,20 @@ class SecondCritiqueLanguages(unittest.TestCase):
             for slug in spec['slugs']:
                 url='essays/'+SERIES+'/'+language+'/'+slug+'.html'
                 self.assertEqual(sum(r['u']==url for r in records),1)
-                self.assertEqual(urls.count('https://nondubito.net/'+url),1)
+                expected = 0 if should_noindex_relpath(url) else 1
+                self.assertEqual(urls.count('https://nondubito.net/'+url),expected,url)
+
+    def test_edition_notes_stay_outside_the_historical_text(self):
+        citing = {1, 2, 3, 4, 6, 7, 9, 12}
+        for lang in ('', *FOREIGN):
+            for n in range(1, 13):
+                page = (ROOT/'essays'/SERIES/lang/f'ep{n:02}.html').read_text()
+                main, tail = page.split('</main>')
+                self.assertNotIn('class="own-law-note"', main)
+                self.assertEqual(tail.count('class="own-law-note"'), int(n in citing))
+                if n in citing:
+                    self.assertIn('https://doi.org/10.5281/zenodo.19037567', tail)
+                    self.assertIn('https://self-as-an-end.net/papers/sae-critique-ethics.html', tail)
 
 
 if __name__=='__main__':unittest.main(verbosity=2)

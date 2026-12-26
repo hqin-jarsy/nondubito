@@ -384,7 +384,11 @@ def upgrade_primary(text, series, slug):
     if slug in spec.get('modern_slugs',[]):
         return upgrade_mixed_modern_primary(text,spec,slug)
     if spec.get('source_format') == 'legacy-html':
-        return upgrade_legacy_primary(text,spec,slug)
+        result = upgrade_legacy_primary(text,spec,slug)
+        if series == 'sae-second-critique':
+            from own_law_revision import annotate
+            return annotate(result, slug)
+        return result
     links = ''.join(f'<a href="{code}/{slug}.html" lang="{code}">{LABELS[code]}</a>' for code in spec['languages'])
     for label in ('繁體中文', '繁體'):
         pattern = r'<button\b(?=[^>]*data-set-language="zh-hant")[^>]*>'+label+r'</button>'
@@ -722,6 +726,9 @@ def render(series):
             place=('<p class="lw-meta st-history-place">'+E(article['place'])+'</p>') if spec.get('historical_places') else ''
             content = f'<nav class="lw-crumb"><a href="index.html">← {E(title["title"])}</a></nav><article class="lw-article"><div class="lw-head"><p class="lw-kicker">{E(kicker)}</p><h1{heading_style}>{E(article["title"])}</h1>{place}{deck}<p class="lw-meta">Han Qin · <time datetime="{spec["date"]}">{spec["date"]}</time></p>{notice}</div><div class="essay-body lw-prose" lang="{language}">{body}</div>{optional_book_aside(spec,data,article)}{closing_invitation(spec,data,article)}{theory_companions(spec,data,article)}{case_theory_route(spec,data,article)}{sources(spec,data,article)}<nav class="lw-series-nav">'+''.join(nav)+'</nav>'+related(spec,data)+'</article>'
             pages[target/(article['slug']+'.html')] = document(spec, data, article['slug'], content, article)
+    if series == 'sae-second-critique':
+        from own_law_revision import annotate
+        pages = {p: annotate(t, p.stem, p.parent.name) for p, t in pages.items()}
     return {path: apply_robots_policy(path, text, ROOT) for path, text in pages.items()}
 
 
