@@ -130,6 +130,24 @@ def breadcrumb(s,conv,article=False):
     return out+'</nav>'
 
 
+def red_chamber_link(chapter=None):
+    base = 'essays/literature/hlm'
+    filename = 'index.html'
+    labels = ('Dream of the Red Chamber', '红楼梦专题', '紅樓夢專題')
+    if chapter is not None:
+        assert isinstance(chapter,int) and 1 <= chapter <= 110
+        base = ('classics' if chapter <= 80 else 'originals') + '/hongloumeng'
+        filename = f'ch{chapter:03}.html'
+        labels = (f'Read Chapter {chapter} →', f'回看小说第 {chapter} 回 →', f'回看小說第 {chapter} 回 →')
+    links = []
+    for mode,directory,label in zip(('en','zh','hant'),('en/','','zh-hant/'),labels):
+        path = f'{base}/{directory}{filename}'
+        assert (ROOT/path).is_file(), path
+        query = '?lang=zh' if mode == 'zh' and chapter is None else ''
+        links.append(f'<a class="lang-{mode}" href="../../{path}{query}">{label}</a>')
+    return ''.join(links)
+
+
 def related(s,conv):
     links = []
     for target in s.get('related',[]):
@@ -137,7 +155,10 @@ def related(s,conv):
         assert (ROOT/path).is_file() or any(
             path == f'essays/{other["slug"]}/index.html' for other in registry()
         ), f'Unpublished related target: {path}'
-        links.append(f'<a href="../../{path}">{loc(en,zh,conv)}</a>')
+        if path == 'essays/literature/hlm/index.html':
+            links.append(red_chamber_link())
+        else:
+            links.append(f'<a href="../../{path}">{loc(en,zh,conv)}</a>')
     links.append('<a href="../sae/index.html">'+loc('SAE reading map','SAE 阅读地图',conv)+'</a>')
     return '<aside class="lw-related">'+loc('Keep exploring','继续读',conv,'h2')+''.join(links)+'</aside>'
 
@@ -158,6 +179,8 @@ def reading_note(s,conv,item=None):
             'Records & reading note', '史料与阅读说明', conv) + '</summary>' + note + '</details>'
     if item:
         note += f'<p><a href="{html.escape(item["source_url"],quote=True)}">'+loc('Read the source paper ↗','阅读原论文 ↗',conv)+'</a></p>'
+        if 'red_chamber_chapter' in item:
+            note += '<p>'+red_chamber_link(item['red_chamber_chapter'])+'</p>'
         for ref in item.get('references',[]):
             assert ref['url'].startswith('https://')
             note += f'<p><a href="{html.escape(ref["url"],quote=True)}">'+loc(ref['en'],ref['zh'],conv)+' ↗</a></p>'

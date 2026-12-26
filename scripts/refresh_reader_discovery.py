@@ -26,6 +26,7 @@ def render(slug):
         paths += [ROOT/f'essays/{language}/index.html' for language in spec['languages']]
     paths += [ROOT/p for p in ('index.html','library.html','essays/sae/index.html')]
     paths += parent_discovery_paths(s,ROOT)
+    paths += [ROOT/p for p in s.get('discovery_pages', [])]
     scope = {p.relative_to(ROOT).as_posix() for p in paths}
     with patch.object(search,'collect_pages',lambda:paths):
         _,fresh = search.build()
