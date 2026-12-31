@@ -514,6 +514,21 @@ def sources(spec, data, article=None):
     return f'<details class="lw-sources"><summary>{E(ui["sources"])}</summary>{paragraphs}<p><a href="{E(url)}">{E(ui["paper"])} ↗</a></p>{references}</details>'
 
 
+def reader_index_supplements(spec,data):
+    if not spec.get('index_supplement_children'):
+        return ''
+    language=data['language']
+    root='../'*(len(Path(spec['directory']).parts)+1)
+    title={'ja':'関連する随筆','ko':'더 읽을 에세이','fr':'Essais complémentaires','de':'Weiterführende Essays','es':'Ensayos complementarios'}[language]
+    groups=[]
+    for child in spec['index_supplement_children']:
+        cs,cd=load_language(child,language)
+        base=root+cs['directory']+'/'+language+'/'
+        links=''.join('<a href="'+E(base+a['slug']+'.html')+'">'+E(a['title'])+'</a>' for a in cd['articles'])
+        groups.append('<div><p><a href="'+E(base+'index.html')+'">'+E(cd['series']['title'])+'</a></p><p>'+E(cd['series']['deck'])+'</p>'+links+'</div>')
+    return '<aside class="lw-related reader-extensions"><h2>'+E(title)+'</h2>'+''.join(groups)+'</aside>'
+
+
 def reader_guides(spec,data,article):
     if not spec.get('preserve_reader_guides') or not article.get('guides'):
         return ''
@@ -714,7 +729,7 @@ def render(series):
         index_lead='<section class="lw-note">'+render_prose(context[:lead_units])+'</section>' if lead_units else ''
         index_context='<section class="lw-note">'+render_prose(context[lead_units:])+'</section>' if context[lead_units:] else ''
         subtitle=('<p class="lw-deck">'+E(title['subtitle'])+'</p>') if spec.get('index_subtitle') else ''
-        content = f'<section class="lw-hero"><p class="lw-kicker">Non Dubito · {E(ui["series"])}</p><h1{heading_style}>{E(title["title"])}</h1>{subtitle}<p class="lw-deck">{E(title["deck"])}</p><p class="lw-meta">{E(count)}</p>{notice}</section>'+case_theory_route(spec,data)+f'<aside class="lw-opening"><p>{E(title["intro"])}</p><a href="{data["articles"][0]["slug"]}.html">{E(ui["read"])} →</a></aside>{index_lead}{grid}<section class="lw-note"><p>{E(title["scope"])}</p></section>'+index_context+theory_case_route(spec,data)+sources(spec, data)+related(spec, data)
+        content = f'<section class="lw-hero"><p class="lw-kicker">Non Dubito · {E(ui["series"])}</p><h1{heading_style}>{E(title["title"])}</h1>{subtitle}<p class="lw-deck">{E(title["deck"])}</p><p class="lw-meta">{E(count)}</p>{notice}</section>'+case_theory_route(spec,data)+f'<aside class="lw-opening"><p>{E(title["intro"])}</p><a href="{data["articles"][0]["slug"]}.html">{E(ui["read"])} →</a></aside>{index_lead}{grid}<section class="lw-note"><p>{E(title["scope"])}</p></section>'+index_context+theory_case_route(spec,data)+reader_index_supplements(spec,data)+sources(spec, data)+related(spec, data)
         target = ROOT/spec['directory']/language
         if not spec.get('append_only'):
             pages[target/'index.html'] = document(spec, data, 'index', content)
