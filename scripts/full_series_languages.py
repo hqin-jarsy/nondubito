@@ -230,6 +230,15 @@ def load_language(series, language):
             actual = article.get('references', [])
             assert [r['url'] for r in actual] == [r['url'] for r in expected], (series, language, article['slug'], 'changed reference links')
             assert all(isinstance(r.get('title'), str) and r['title'].strip() for r in actual)
+        if spec.get('reader_reference_ids'):
+            assert [(r['id'],r['url']) for r in article.get('references',[])] == [(r['id'],r['url']) for r in original.get('references',[])], (series,language,article['slug'],'reference identifiers')
+            assert all(r.get('scope','').strip() for r in article.get('references',[]))
+            for p,q in zip(original['body_zh'],article['body']):
+                assert re.findall(r'\[(\d+)\]',p)==re.findall(r'\[(\d+)\]',q),(series,language,article['slug'],'reference number moved or lost')
+        if spec.get('preserve_reader_guides'):
+            assert [g['path'] for g in article.get('guides',[])] == [g[0] for g in original.get('guides',[])],(series,language,article['slug'],'guide paths')
+            assert all(g['title'].strip() and g['deck'].strip() for g in article.get('guides',[]))
+            assert data['ui']['guide_heading'].strip()
         source = original['body_zh']
         assert len(article['body']) == len(source), (language, article['slug'], 'missing argument units')
         assert len(article['coverage']) == len(source)
@@ -497,9 +506,26 @@ def sources(spec, data, article=None):
         refs='<ol class="st-source-list">'+''.join('<li><a href="'+E(s['url'])+'">'+E(s['title'])+'</a><p>'+inline_markdown(s['note'])+'</p></li>' for s in article['sources'])+'</ol>'
         return f'<details class="lw-sources"><summary>{E(ui["sources"])}</summary>{paragraphs}{refs}<p><a href="{E(spec["source"])}">{E(ui["paper"])} ↗</a></p></details>'
     references = ''
+    if spec.get('reader_reference_ids') and article:
+        references = '<ol class="st-source-list">'+''.join('<li><a href="'+E(r['url'],quote=True)+'">'+E(r['title'])+' ↗</a><p>'+inline_markdown(r['scope'])+'</p></li>' for r in article.get('references',[]))+'</ol>'
+        return f'<details class="lw-sources"><summary>{E(ui["sources"])}</summary>{paragraphs}{references}</details>'
     if spec.get('preserve_reader_references') and article:
         references = ''.join('<p><a href="'+E(r['url'],quote=True)+'">'+E(r['title'])+' ↗</a></p>' for r in article.get('references', []))
     return f'<details class="lw-sources"><summary>{E(ui["sources"])}</summary>{paragraphs}<p><a href="{E(url)}">{E(ui["paper"])} ↗</a></p>{references}</details>'
+
+
+def reader_guides(spec,data,article):
+    if not spec.get('preserve_reader_guides') or not article.get('guides'):
+        return ''
+    root='../'*(len(Path(spec['directory']).parts)+1)
+    links=[]
+    for g in article['guides']:
+        route=g.get('localized_path',g['path'])
+        dest=(ROOT/route).resolve()
+        assert dest.is_relative_to((ROOT/'essays').resolve()) and dest.is_file(),route
+        label='' if route != g['path'] else ' · EN / 中文'
+        links.append('<p><a href="'+E(root+route)+'">'+E(g['title']+label)+'</a><br>'+E(g['deck'])+'</p>')
+    return '<aside class="lw-related"><h2>'+E(data['ui']['guide_heading'])+'</h2>'+''.join(links)+'</aside>'
 
 
 def inline_markdown(text):
@@ -693,7 +719,7 @@ def render(series):
         if not spec.get('append_only'):
             pages[target/'index.html'] = document(spec, data, 'index', content)
         for n, article in enumerate(data['articles']):
-            citations = {s['id']:s['url'] for s in article['sources']} if spec.get('numbered_sources') else None
+            citations = {s['id']:s['url'] for s in article['sources']} if spec.get('numbered_sources') else ({r['id']:r['url'] for r in article.get('references',[])} if spec.get('reader_reference_ids') else None)
             body = render_prose(article['body'],citations,ui['sources'])
             deck = '<p class="lw-deck">'+E(article['deck'])+'</p>' if article.get('show_deck',True) else ''
             nav = []
@@ -724,7 +750,7 @@ def render(series):
                 if len(nav)<2:nav.append(f'<a href="index.html"><small>{E(ui["contents"])}</small>{E(title["title"])}</a>')
             kicker = label if label == ui["series"] or label.startswith(ui["series"]+" · ") else ui["series"]+" · "+label
             place=('<p class="lw-meta st-history-place">'+E(article['place'])+'</p>') if spec.get('historical_places') else ''
-            content = f'<nav class="lw-crumb"><a href="index.html">← {E(title["title"])}</a></nav><article class="lw-article"><div class="lw-head"><p class="lw-kicker">{E(kicker)}</p><h1{heading_style}>{E(article["title"])}</h1>{place}{deck}<p class="lw-meta">Han Qin · <time datetime="{spec["date"]}">{spec["date"]}</time></p>{notice}</div><div class="essay-body lw-prose" lang="{language}">{body}</div>{optional_book_aside(spec,data,article)}{closing_invitation(spec,data,article)}{theory_companions(spec,data,article)}{case_theory_route(spec,data,article)}{sources(spec,data,article)}<nav class="lw-series-nav">'+''.join(nav)+'</nav>'+related(spec,data)+'</article>'
+            content = f'<nav class="lw-crumb"><a href="index.html">← {E(title["title"])}</a></nav><article class="lw-article"><div class="lw-head"><p class="lw-kicker">{E(kicker)}</p><h1{heading_style}>{E(article["title"])}</h1>{place}{deck}<p class="lw-meta">Han Qin · <time datetime="{spec["date"]}">{spec["date"]}</time></p>{notice}</div><div class="essay-body lw-prose" lang="{language}">{body}</div>{optional_book_aside(spec,data,article)}{closing_invitation(spec,data,article)}{theory_companions(spec,data,article)}{case_theory_route(spec,data,article)}{reader_guides(spec,data,article)}{sources(spec,data,article)}<nav class="lw-series-nav">'+''.join(nav)+'</nav>'+related(spec,data)+'</article>'
             pages[target/(article['slug']+'.html')] = document(spec, data, article['slug'], content, article)
     if series == 'sae-second-critique':
         from own_law_revision import annotate
